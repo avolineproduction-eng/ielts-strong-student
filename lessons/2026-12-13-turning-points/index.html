@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What If…? Turning Points</title>
+<meta name="claude:search" content="An interactive English lesson about alternative history and turning points, run as a time-machine console with a spinning year dial. Twelve timed stages practise advanced conditionals: vocabulary matching, collocations, a grammar quiz, sentence transformations, error correction, history readings, a ripple-effect chain, a ranking debate, role-play cards, a speaking storm and a newspaper front page that builds itself as you type.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=IBM+Plex+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0d2229;--bg2:#12303a;--ink:#eef6f7;--mute:#b9d0d4;--cu:#d0803f;--cu2:#f0a865;--cy:#4fe3e8;--ok:#5fd68a;--bad:#ff7a6b;--paper:#f6f1e7}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:150px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Big Shoulders Display",Impact,sans-serif;letter-spacing:.01em}
+h2{font-size:clamp(34px,5vw,52px);line-height:1.02;margin:6px 0 10px;text-wrap:balance}
+h3{font-size:28px;margin:0 0 8px;line-height:1.1}
+button{font:inherit;cursor:pointer}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
+.btn{min-height:44px;padding:10px 20px;border-radius:10px;border:0;background:var(--cu);color:#1a0f05;font-weight:700}
+.btn:hover{background:var(--cu2)}
+.btn.cy{background:var(--cy);color:#06272a}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid #3e6b76}
+.btn.dark{background:#1d2a2e;color:var(--paper)}
+#intro{position:fixed;inset:0;z-index:50;display:grid;place-items:center;text-align:center;padding:24px;background:linear-gradient(rgba(8,22,27,.72),rgba(8,22,27,.93)),url(img/fork.jpg) center/cover}
+#intro h1{font-size:clamp(56px,11vw,132px);line-height:.9;margin:0;color:var(--paper)}
+#intro h1 span{color:var(--cy)}
+#intro p{max-width:600px;margin:16px auto 26px;color:var(--mute);font-size:19px}
+#intro .year{font-size:clamp(26px,4vw,40px);color:var(--cu2)}
+.bar{position:sticky;top:0;z-index:20;background:#0a1b20;border-bottom:2px solid #24505c;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.bar-in{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:10px max(3vw,14px)}
+.brand{font:800 26px/1 "Big Shoulders Display",sans-serif;color:var(--paper)}
+.brand span{color:var(--cy)}
+.today{font-size:14px;color:var(--mute)}
+.dial{display:flex;align-items:center;gap:10px;background:#061317;border:2px solid #2c5a66;border-radius:10px;padding:4px 14px}
+.dial small{color:var(--mute);font-size:13px;line-height:1.2}
+.dial .num{font-size:34px;font-weight:900;color:var(--cy);text-shadow:0 0 14px rgba(79,227,232,.55);min-width:7.2ch;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.clock{display:flex;align-items:center;gap:6px;margin-left:auto}
+.clock .t{font:800 30px/1 "Big Shoulders Display";font-variant-numeric:tabular-nums;min-width:3.2ch;color:var(--cu2)}
+.clock .t.late{color:var(--bad)}
+.clock button,.snd{min-height:40px;padding:6px 12px;border-radius:8px;border:2px solid #3e6b76;background:#12303a;color:var(--ink);font-weight:600;font-size:15px}
+.vol{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--mute)}
+.vol input{width:90px;accent-color:var(--cy)}
+.steps{display:flex;gap:6px;overflow-x:auto;padding:0 max(3vw,14px) 10px}
+.steps button{flex:none;min-height:40px;padding:6px 14px;border-radius:99px;border:2px solid #2c5a66;background:transparent;color:var(--mute);font-size:15px;white-space:nowrap}
+.steps button[aria-current=true]{background:var(--cy);color:#06272a;border-color:var(--cy);font-weight:700}
+.steps button.done{border-color:var(--cu);color:var(--cu2)}
+main{max-width:1240px;margin:0 auto;padding:18px max(3vw,14px) 60px}
+.hero{position:relative;border-radius:16px;overflow:hidden;min-height:300px;display:flex;align-items:flex-end;background:#0a1b20}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,18,22,.25) 0%,rgba(6,18,22,.62) 45%,rgba(6,18,22,.93) 100%)}
+.cap{position:relative;z-index:1;padding:28px clamp(18px,3vw,40px);max-width:860px}
+.cap h2,.cap p{text-shadow:0 2px 10px rgba(0,0,0,.7)}
+.cap p{margin:0;color:#e3eef0;font-size:18px}
+.tag{display:inline-block;font-weight:700;font-size:14px;color:#06272a;background:var(--cy);padding:3px 10px;border-radius:6px}
+.sheet{background:var(--paper);color:#1d2a2e;border-radius:16px;padding:clamp(18px,3vw,34px);margin-top:16px}
+.sheet .lead{margin:0 0 16px;color:#3b4b50}
+.frames{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.frames span{background:#e5ddcc;border-radius:8px;padding:6px 12px;font-size:16px}
+.frames b{color:#9a4c12}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{perspective:900px;height:190px}
+.card button{all:unset;cursor:pointer;display:block;width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .5s}
+.card.on button{transform:rotateY(180deg)}
+.card .f,.card .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;padding:16px;display:flex;align-items:center;font-size:17px;line-height:1.4;overflow:auto}
+.card .f{background:#14343e;color:var(--ink);font-weight:600;border-bottom:4px solid var(--cu)}
+.card .b{background:#fff;color:#1d2a2e;transform:rotateY(180deg);border:2px solid var(--cy);font-size:15px}
+.match{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:14px}
+.col{display:grid;gap:8px;align-content:start}
+.col button{min-height:44px;text-align:left;padding:8px 14px;border-radius:10px;border:2px solid #cfc4ae;background:#fff;color:#1d2a2e;font-size:16px}
+.col button.sel{border-color:#0d6f75;background:#dcf7f8}
+.col button.ok{border-color:#2c9a57;background:#e3f6ea;color:#1b5e35;cursor:default}
+.col button.no{animation:shake .35s;border-color:#c7402f}
+.col .w{font-weight:700}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.score{font-weight:700;color:#0d6f75;margin:14px 0 0}
+.formulas{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-bottom:22px}
+.fm{background:#fff;border-radius:12px;padding:16px;border-top:5px solid var(--cu)}
+.fm.m{border-top-color:#0d6f75}.fm.r{border-top-color:#7a4bb0}.fm.x{border-top-color:#b0303f}
+.fm h4{margin:0 0 6px;font-size:18px}
+.fm .rule{font-weight:700;color:#9a4c12;margin:0 0 6px}
+.fm.m .rule{color:#0d6f75}.fm.r .rule{color:#6a3aa2}.fm.x .rule{color:#a02535}
+.fm p{margin:0 0 4px;font-size:16px}
+.fm .note{font-size:14px;color:#5b6a6e}
+.quiz{display:grid;gap:12px;margin-top:6px}
+.q{background:#fff;border-radius:12px;padding:14px 16px}
+.q p{margin:0 0 10px;font-weight:600}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{min-height:44px;padding:8px 14px;border-radius:9px;border:2px solid #cfc4ae;background:#faf7f0;color:#1d2a2e;font-size:16px}
+.opts button.ok{border-color:#2c9a57;background:#e3f6ea}
+.opts button.no{border-color:#c7402f;background:#fde8e5}
+.why{display:none;margin:8px 0 0;font-size:15px;color:#3b4b50}
+.q.done .why{display:block}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:12px}
+.kt{display:grid;gap:12px}
+.ktr{background:#fff;border-radius:12px;padding:14px 16px;display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:6px 14px;align-items:start}
+.ktr .n{font:900 26px/1 "Big Shoulders Display";color:#9a4c12}
+.ktr .orig{margin:0 0 6px}
+.ktr .key{display:inline-block;background:#1d2a2e;color:var(--cy);font-weight:700;letter-spacing:.06em;padding:2px 10px;border-radius:6px;font-size:15px;margin-bottom:6px}
+.ktr .gap{margin:0;font-weight:600}
+.ktr .gap u{text-decoration:none;border-bottom:2px dashed #9a4c12;padding:0 40px}
+.ktr .ans{grid-column:2/-1;color:#0d6f75;font-weight:600;display:none}
+.ktr.on .ans{display:block}
+.sm{min-height:40px;padding:6px 14px;border-radius:8px;border:2px solid #0d6f75;background:transparent;color:#0d6f75;font-weight:700;font-size:15px}
+.errs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:12px}
+.err{background:#fff;border-radius:12px;padding:14px 16px;border-left:6px solid #c7402f}
+.err p{margin:0 0 8px;font-size:17px}
+.err .fix{display:none;color:#1b5e35;font-weight:600}
+.err .fix small{display:block;color:#5b6a6e;font-weight:400;font-size:14px}
+.err.on{border-left-color:#2c9a57}
+.err.on .fix{display:block}
+.eras{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.era{all:unset;cursor:pointer;position:relative;border-radius:14px;overflow:hidden;min-height:200px;display:flex;align-items:flex-end;background:#0a1b20;border:3px solid transparent}
+.era img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.era:hover img{transform:scale(1.05)}
+.era::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(6,18,22,.92))}
+.era div{position:relative;z-index:1;padding:14px 16px;color:#fff}
+.era .num{font-size:30px;color:var(--cy);display:block;line-height:1}
+.era b{font-size:18px}
+.era.pick{border-color:var(--cy);box-shadow:0 0 0 4px rgba(79,227,232,.25)}
+.era:focus-visible{outline:3px solid var(--cu2)}
+#eraInfo{margin-top:16px}
+.story{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;align-items:start}
+.story .txt{font-size:18px;line-height:1.7}
+.story .txt p{margin:0 0 12px}
+.box{background:#fff;border-radius:12px;padding:16px;margin-bottom:12px}
+.box ol{margin:6px 0 0;padding-left:22px}
+.box li{margin-bottom:8px}
+.det{display:grid;gap:8px;margin-top:8px}
+.det button{text-align:left;min-height:44px;padding:8px 12px;border-radius:9px;border:2px solid #cfc4ae;background:#faf7f0;color:#1d2a2e;font-size:15px}
+.det button b{color:#0d6f75}
+.whatif{margin-top:16px;background:#1d2a2e;color:var(--paper);border-radius:12px;padding:18px 20px;font:800 clamp(26px,3.4vw,36px)/1.1 "Big Shoulders Display"}
+.whatif span{color:var(--cy)}
+.empty{padding:22px;border:2px dashed #cfc4ae;border-radius:12px;color:#5b6a6e;text-align:center}
+.chain{display:grid;gap:0}
+.link{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;position:relative;padding-bottom:16px}
+.link:not(:last-child)::before{content:"";position:absolute;left:25px;top:52px;bottom:0;width:3px;background:repeating-linear-gradient(#0d6f75 0 8px,transparent 8px 14px)}
+.dot{width:52px;height:52px;border-radius:50%;background:#1d2a2e;color:var(--cy);display:grid;place-items:center;font:900 22px "Big Shoulders Display"}
+.link h4{margin:4px 0 2px;font-size:18px}
+.link .hint{margin:0 0 6px;font-size:15px;color:#5b6a6e}
+textarea,input[type=text]{width:100%;font:16px/1.5 "IBM Plex Sans",sans-serif;border:2px solid #cfc4ae;border-radius:10px;padding:10px 12px;background:#fff;color:#1d2a2e}
+textarea{resize:vertical}
+.flags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.flags span{font-size:13px;padding:2px 9px;border-radius:99px;background:#ece5d6;color:#6b5a3e}
+.flags span.on{background:#dff4e6;color:#1b5e35;font-weight:700}
+.model{display:none;margin-top:6px;color:#0d6f75;font-style:italic}
+.showmodel .model{display:block}
+.scale{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;position:relative}
+.scale-ends{display:flex;justify-content:space-between;font-weight:700;color:#9a4c12;margin-bottom:6px;gap:12px}
+.rk{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;background:#fff;border-radius:12px;padding:10px 14px;border-left:8px solid hsl(var(--h),55%,45%)}
+.rk .n{font:900 24px/1 "Big Shoulders Display";color:#1d2a2e}
+.rk .mv{display:flex;gap:6px}
+.rk .mv button{width:44px;height:44px;border-radius:9px;border:2px solid #cfc4ae;background:#faf7f0;font-size:20px;color:#1d2a2e}
+.rk .wh{font-size:14px;color:#5b6a6e}
+.storm{display:grid;gap:16px}
+.sq{background:#1d2a2e;color:var(--paper);border-radius:14px;padding:clamp(22px,4vw,40px);font:800 clamp(28px,4vw,44px)/1.12 "Big Shoulders Display";min-height:170px;display:flex;align-items:center;text-wrap:balance}
+.sq b{color:var(--cy)}
+.sbar{height:14px;border-radius:99px;background:#e5ddcc;overflow:hidden}
+.sbar span{display:block;height:100%;width:100%;background:#0d6f75;transform-origin:left;transition:transform 1s linear}
+.sbar span.low{background:#c7402f}
+.sctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.sscore{margin-left:auto;font-size:18px}
+.rule-box{background:#fff;border-radius:12px;padding:12px 16px;border-left:6px solid var(--cu)}
+.checks{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.checks li{padding:10px 12px;border-radius:10px;background:#fff;border-left:5px solid #cfc4ae;font-size:15.5px}
+.checks li.ok{border-left-color:#2c9a57;background:#e9f7ee}
+.wc{font:800 36px/1 "Big Shoulders Display";color:#0d6f75}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+.fp-form{display:grid;gap:10px}
+.fp-form label{font-weight:600;font-size:15px}
+.paper{background:#fbf8f1;color:#1a1a1a;border:1px solid #d8cfbc;border-radius:6px;padding:22px 26px;box-shadow:0 8px 24px rgba(0,0,0,.12);font-family:"Playfair Display",Georgia,serif}
+.paper .mast{text-align:center;border-bottom:4px double #1a1a1a;padding-bottom:8px}
+.paper .mast h3{font:900 clamp(30px,4vw,46px)/1 "Playfair Display",serif;margin:0;letter-spacing:.01em}
+.paper .meta{display:flex;justify-content:space-between;font:600 12px "IBM Plex Sans",sans-serif;text-transform:uppercase;letter-spacing:.1em;border-bottom:1px solid #1a1a1a;padding:6px 0;margin-bottom:14px;gap:10px}
+.paper .hl{font:900 clamp(26px,3vw,36px)/1.08 "Playfair Display",serif;margin:0 0 8px}
+.paper .sf{font:italic 700 18px/1.35 "Playfair Display",serif;margin:0 0 12px;color:#333}
+.paper .body{font:16px/1.6 Georgia,serif;column-count:2;column-gap:24px;column-rule:1px solid #d8cfbc;white-space:pre-wrap}
+.paper .body::first-letter{font:900 44px/1 "Playfair Display",serif;float:left;margin:4px 6px 0 0}
+table{border-collapse:collapse;width:100%;background:#fff;border-radius:12px;overflow:hidden;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid #e5ddcc;text-align:left;vertical-align:top}
+th{background:#1d2a2e;color:var(--paper)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
+#flash{position:fixed;inset:0;pointer-events:none;z-index:40;background:radial-gradient(circle,rgba(79,227,232,.6),rgba(13,34,41,0) 70%);opacity:0}
+#flash.go{animation:warp .9s ease-out}
+@keyframes warp{0%{opacity:0;transform:scale(.4)}35%{opacity:1}100%{opacity:0;transform:scale(2.2)}}
+@media(prefers-reduced-motion:reduce){#flash.go{animation:none}.card button{transition:none}.era img{transition:none}}
+@media(max-width:820px){.two,.story,.match{grid-template-columns:minmax(0,1fr)}.clock{margin-left:0}.paper .body{column-count:1}}
+@media(max-width:600px){.dial .num{font-size:26px}.hero{min-height:250px}.cap{padding:18px}.ktr{grid-template-columns:minmax(0,1fr)}.ktr .ans{grid-column:1}.rk{grid-template-columns:36px minmax(0,1fr)}.rk .mv{grid-column:1/-1}}
+</style>
+</head>
+<body>
+
+<div id="intro">
+  <div>
+    <div class="year num" id="introDate"></div>
+    <h1>What <span>if…?</span></h1>
+    <p>History is full of turning points: a wrong turn, an untidy lab, a caravan that never came home. Today you will rewrite them, and then explain what the world would look like now.</p>
+    <button class="btn cy" id="begin" style="font-size:20px;padding:14px 34px">Start the engine</button>
+  </div>
+</div>
+<div id="flash"></div>
+
+<header class="bar">
+  <div class="bar-in">
+    <div><div class="brand">Turning <span>Points</span></div><div class="today" id="today"></div></div>
+    <div class="dial" aria-live="polite"><small>Current<br>year</small><span class="num" id="year">2026</span></div>
+    <div class="clock"><span class="t" id="t">05:00</span><button id="go">Start</button><button id="rs">Reset</button></div>
+    <button class="snd" id="snd" aria-pressed="true">Sound on</button>
+    <label class="vol">Volume <input type="range" id="vol" min="0" max="1" step="0.05" value="0.3"></label>
+  </div>
+  <nav class="steps" id="steps" aria-label="Lesson stages"></nav>
+</header>
+
+<main id="main">
+
+<section class="stage" data-t="Boarding" data-min="7" data-y="2026">
+  <div class="hero"><img src="img/gears.jpg" alt="Brass gears inside an old clock"><div class="cap">
+    <span class="tag">Stage 1 · Boarding</span>
+    <h2>Before we leave 2026…</h2>
+    <p>Answer each question in two or three sentences. Give a reason and an example. Then flip the card and compare your answer with the model.</p>
+  </div></div>
+  <div class="sheet">
+    <div class="cards" id="warm"></div>
+    <div class="frames"><span>If I <b>had the chance</b>, I'd …</span><span>I'd <b>much rather</b> … <b>than</b> …</span><span><b>What fascinates me</b> is …</span><span><b>Looking back</b>, …</span></div>
+  </div>
+</section>
+
+<section class="stage" data-t="Lexicon" data-min="8" data-y="2026" hidden>
+  <div class="hero"><img src="img/library.jpg" alt="Shelves of old books in a cathedral library"><div class="cap">
+    <span class="tag">Stage 2 · The historian's lexicon</span>
+    <h2>Talk like a historian.</h2>
+    <p>Sixteen words and phrases for talking about causes and consequences. Tap a word, then its meaning.</p>
+  </div></div>
+  <div class="sheet">
+    <div class="match"><div class="col" id="words"></div><div class="col" id="defs"></div></div>
+    <p class="score" id="mScore"></p>
+  </div>
+</section>
+
+<section class="stage" data-t="Collocations" data-min="7" data-y="2026" hidden>
+  <div class="hero"><img src="img/library.jpg" alt="Old library shelves" style="object-position:center 75%"><div class="cap">
+    <span class="tag">Stage 3 · Word partners</span>
+    <h2>Which word belongs?</h2>
+    <p>Strong writers know which words go together. Choose the word that completes each sentence naturally.</p>
+  </div></div>
+  <div class="sheet">
+    <div class="quiz qgrid" id="coll"></div>
+    <p class="score" id="cScore"></p>
+  </div>
+</section>
+
+<section class="stage" data-t="Grammar engine" data-min="12" data-y="2026" hidden>
+  <div class="hero"><img src="img/future.jpg" alt="A city full of lights at night"><div class="cap">
+    <span class="tag">Stage 4 · The grammar engine</span>
+    <h2>Six settings for changing the past.</h2>
+    <p>You know the basic conditionals. Now add the advanced settings that make your English sound elegant and precise.</p>
+  </div></div>
+  <div class="sheet">
+    <div class="formulas">
+      <div class="fm"><h4>1 · Third conditional · past → past</h4><p class="rule">If + had + V3, would / might / could have + V3</p><p>If the asteroid <b>had missed</b> the Earth, the dinosaurs <b>might have survived</b>.</p><p class="note">might / could have = less certain than would have</p></div>
+      <div class="fm m"><h4>2 · Mixed · past → present</h4><p class="rule">If + had + V3, would + V1 (now)</p><p>If Gutenberg <b>hadn't built</b> his press, books <b>would still be</b> a luxury today.</p></div>
+      <div class="fm r"><h4>3 · Mixed · present → past</h4><p class="rule">If + past simple, would have + V3</p><p>If I <b>were</b> more patient, I <b>wouldn't have given up</b> on that novel.</p><p class="note">The condition is a permanent quality or situation.</p></div>
+      <div class="fm x"><h4>4 · Inversion · formal</h4><p class="rule">Had + subject (+ not) + V3, …</p><p><b>Had the driver not taken</b> the wrong turn, the archduke <b>would have survived</b>.</p><p class="note">No "if". "Not" goes after the subject: Had he not… (never "Hadn't he…").</p></div>
+      <div class="fm m"><h4>5 · One thing made the difference</h4><p class="rule">But for / Without + noun · Had it not been for · Were it not for</p><p><b>But for</b> Fleming's untidy lab, penicillin <b>would have been discovered</b> much later.</p><p><b>Were it not for</b> satellites, forecasts <b>would be</b> far less accurate. <span class="note">(present)</span></p></div>
+      <div class="fm"><h4>6 · Linking and imagining</h4><p class="rule">otherwise · supposing · imagine · if only · I wish + had V3</p><p>The rain stopped; <b>otherwise</b>, the match <b>would have been</b> cancelled.</p><p><b>If only</b> the library <b>had survived</b>!</p></div>
+    </div>
+    <h3>Engine test</h3>
+    <p class="lead">Fourteen questions. Choose the only correct option and read the explanation.</p>
+    <div class="quiz qgrid" id="quiz"></div>
+    <p class="score" id="qScore"></p>
+  </div>
+</section>
+
+<section class="stage" data-t="Transformations" data-min="12" data-y="2026" hidden>
+  <div class="hero"><img src="img/gears.jpg" alt="Clock gears close up" style="object-position:center 70%"><div class="cap">
+    <span class="tag">Stage 5 · Rewire the sentence</span>
+    <h2>Same meaning, new structure.</h2>
+    <p>Complete the second sentence so it means the same as the first. Use the word in the black box and do not change it. Use two to five words. Write your answers in your notebook first, then check.</p>
+  </div></div>
+  <div class="sheet">
+    <div class="kt" id="kt"></div>
+    <p style="margin-top:14px"><button class="sm" id="ktAll">Show all answers</button></p>
+  </div>
+</section>
+
+<section class="stage" data-t="Error hunt" data-min="7" data-y="2026" hidden>
+  <div class="hero"><img src="img/press.jpg" alt="Old wooden printing blocks"><div class="cap">
+    <span class="tag">Stage 6 · Corrupted files</span>
+    <h2>The archive has been damaged.</h2>
+    <p>Every sentence below has exactly one grammar mistake. Find it, say the correct sentence out loud, then tap the card to check.</p>
+  </div></div>
+  <div class="sheet">
+    <div class="errs" id="errs"></div>
+    <p class="score" id="eScore"></p>
+  </div>
+</section>
+
+<section class="stage" data-t="Choose the jump" data-min="14" data-y="" hidden>
+  <div class="hero"><img src="img/caravan.jpg" alt="A man leading camels across desert dunes"><div class="cap">
+    <span class="tag">Stage 7 · Choose the jump</span>
+    <h2>Pick a turning point. Read the file.</h2>
+    <p>Eight moments when history could easily have gone another way. Choose one, read the file carefully, answer the questions and solve the word puzzles.</p>
+  </div></div>
+  <div class="sheet">
+    <div class="eras" id="eras"></div>
+    <div id="eraInfo"><div class="empty">No destination yet. Choose a card above to jump.</div></div>
+  </div>
+</section>
+
+<section class="stage" data-t="Ripple effect" data-min="14" data-y="" hidden>
+  <div class="hero"><img id="rippleImg" src="img/dino.jpg" alt=""><div class="cap">
+    <span class="tag">Stage 8 · The ripple effect</span>
+    <h2 id="rippleH">Change one thing. Watch the ripples.</h2>
+    <p>Build a chain of five consequences. Each link must use a different structure from the grammar engine.</p>
+  </div></div>
+  <div class="sheet"><div id="rippleBody"></div></div>
+</section>
+
+<section class="stage" data-t="Inevitable?" data-min="10" data-y="2026" hidden>
+  <div class="hero"><img src="img/fork.jpg" alt="A forest path splitting into two roads"><div class="cap">
+    <span class="tag">Stage 9 · The historians' argument</span>
+    <h2>Inevitable or pure accident?</h2>
+    <p>Some events were bound to happen sooner or later. Others hinged on one tiny detail. Put these eight on the scale, then defend your top and bottom choices.</p>
+  </div></div>
+  <div class="sheet">
+    <div class="scale-ends"><span>↑ Would have happened anyway</span></div>
+    <div class="scale" id="rank"></div>
+    <div class="scale-ends" style="margin-top:6px"><span>↓ A pure accident</span></div>
+    <div class="frames"><span><b>Sooner or later</b>, someone would have …</span><span>It <b>was bound to</b> happen, because …</span><span>The whole thing <b>hinged on</b> …</span><span><b>Had it not been for</b> …, it might never have …</span><span>I'm <b>not entirely convinced</b> that …</span></div>
+  </div>
+</section>
+
+<section class="stage" data-t="Time Police" data-min="10" data-y="" hidden>
+  <div class="hero"><img src="img/moon.jpg" alt="An astronaut on a lunar rover on the Moon"><div class="cap">
+    <span class="tag">Stage 10 · Interrogation</span>
+    <h2>The Time Police have found you.</h2>
+    <p>Changing history is a serious crime. The agent (your teacher) will question you about the jump you made. Defend your new world. Flip a card only if you are stuck.</p>
+  </div></div>
+  <div class="sheet">
+    <div class="cards" id="police"></div>
+    <div class="frames"><span>I take your point, <b>but</b> …</span><span><b>Even if</b> X had happened, Y <b>would still</b> …</span><span>That's <b>precisely why</b> …</span><span><b>With hindsight</b>, …</span><span>It <b>all comes down to</b> …</span></div>
+  </div>
+</section>
+
+<section class="stage" data-t="Time storm" data-min="10" data-y="2026" hidden>
+  <div class="hero"><img src="img/car.jpg" alt="A black vintage car on an empty road"><div class="cap">
+    <span class="tag">Stage 11 · Time storm</span>
+    <h2>The timeline is breaking. Think fast.</h2>
+    <p>A random "What if…?" appears. You have 45 seconds to give three consequences: one in the past, one today, and one surprising one.</p>
+  </div></div>
+  <div class="sheet">
+    <div class="storm">
+      <div class="rule-box"><b>Storm rule:</b> to win the point, one of your sentences must use an advanced structure: <i>Had…, But for…, Were it not for…, Without…, otherwise</i>.</div>
+      <div class="sq" id="sq">Press <b>New question</b> to start the storm.</div>
+      <div class="sbar"><span id="sfill"></span></div>
+      <div class="sctl">
+        <button class="btn dark" id="sNew">New question</button>
+        <button class="btn" id="sYes">+1 point</button>
+        <button class="btn ghost" id="sBonus" style="color:#1d2a2e;border-color:#9a4c12">+1 bonus (advanced)</button>
+        <span class="sscore">Points: <b id="sPts">0</b> · Questions: <b id="sCnt">0</b> / <span id="sTot"></span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stage" data-t="Front page" data-min="18" data-y="2026" hidden>
+  <div class="hero"><img src="img/news.jpg" alt="A pile of old printed newspapers"><div class="cap">
+    <span class="tag">Stage 12 · Stop the presses</span>
+    <h2>Today's newspaper from your new timeline.</h2>
+    <p>You are back in 2026, but in the world you created. Write the front page of today's newspaper. The page builds itself as you type.</p>
+  </div></div>
+  <div class="sheet">
+    <div class="two">
+      <div class="fp-form">
+        <label for="fpName">Newspaper name</label><input type="text" id="fpName" value="The Alternative Times">
+        <label for="fpHl">Headline (short and dramatic)</label><input type="text" id="fpHl" placeholder="e.g. Archduke Celebrates 70 Years of Peace">
+        <label for="fpSf">Subheading (one sentence that explains the story)</label><input type="text" id="fpSf" placeholder="e.g. Historians ask: what if his driver had taken the wrong turn?">
+        <label for="rep">Article (180–220 words)</label>
+        <textarea id="rep" rows="14" placeholder="Start with today's news in your new world, then explain the turning point and how it changed everything…"></textarea>
+        <p style="margin:0">Words: <span class="wc" id="wc">0</span> / 180–220</p>
+        <ul class="checks" id="checks"></ul>
+      </div>
+      <div>
+        <div class="paper">
+          <div class="mast"><h3 id="pName">The Alternative Times</h3></div>
+          <div class="meta"><span id="pDate"></span><span>Alternative edition</span></div>
+          <h4 class="hl" id="pHl">Your headline will appear here</h4>
+          <p class="sf" id="pSf">Your subheading will appear here.</p>
+          <div class="body" id="pBody">Start typing your article on the left and it will be printed here, in two columns, like a real front page.</div>
+        </div>
+      </div>
+    </div>
+    <h3 style="margin-top:24px">Teacher's rubric · 0–3 points each</h3>
+    <table>
+      <tr><th>Criterion</th><th>3 points</th><th>1 point</th></tr>
+      <tr><td>Grammar range</td><td>Third, mixed and at least one advanced structure (inversion, but for, were it not for), all accurate</td><td>Only basic conditionals, with frequent errors</td></tr>
+      <tr><td>Vocabulary</td><td>5+ lesson words and collocations, used naturally</td><td>1–2 lesson words, sometimes misused</td></tr>
+      <tr><td>Ideas</td><td>A convincing chain of consequences with a surprising, specific detail</td><td>Results are listed without links</td></tr>
+      <tr><td>Style</td><td>Sounds like real news: a strong opening, a quotation, a clear ending</td><td>Reads like a list, not an article</td></tr>
+    </table>
+  </div>
+</section>
+
+<div class="nav"><button class="btn ghost" id="prev">← Back</button><button class="btn" id="next">Next stage →</button></div>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+
+/* date in words */
+const ORD=['','first','second','third','fourth','fifth','sixth','seventh','eighth','ninth','tenth','eleventh','twelfth','thirteenth','fourteenth','fifteenth','sixteenth','seventeenth','eighteenth','nineteenth','twentieth','twenty-first','twenty-second','twenty-third','twenty-fourth','twenty-fifth','twenty-sixth','twenty-seventh','twenty-eighth','twenty-ninth','thirtieth','thirty-first'];
+const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const nowD=new Date(),dateWords=`${DAYS[nowD.getDay()]}, the ${ORD[nowD.getDate()]} of ${MON[nowD.getMonth()]}`;
+$('#today').textContent=dateWords;$('#introDate').textContent=dateWords;$('#pDate').textContent=dateWords;
+
+/* ---------- sound (soft, no whooshes) ---------- */
+let ac=null,master=null,rev=null,amb=null,soundOn=true,vol=0.3;
+try{const v=localStorage.getItem('tp-vol');if(v!==null)vol=+v}catch(e){}
+$('#vol').value=vol;
+function audio(){
+  if(!ac){try{
+    ac=new (window.AudioContext||window.webkitAudioContext)();
+    master=ac.createGain();master.gain.value=soundOn?vol:0;
+    const comp=ac.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.value=4;
+    master.connect(comp).connect(ac.destination);
+    const len=ac.sampleRate*2.5,ir=ac.createBuffer(2,len,ac.sampleRate);
+    for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3.5)}
+    const cv=ac.createConvolver();cv.buffer=ir;rev=ac.createGain();rev.gain.value=.45;rev.connect(cv).connect(master);
+  }catch(e){ac=null}}
+  if(ac&&ac.state==='suspended')ac.resume();return ac}
+function out(node,wet=.4){node.connect(master);if(wet){const s=ac.createGain();s.gain.value=wet;node.connect(s).connect(rev)}}
+function env(g,t,a,peak,dur){g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+dur)}
+function tone(f,dur,peak,{delay=0,attack=.004,f2=null,type='sine',wet=.35,lp=null}={}){
+  if(!audio())return;const t=ac.currentTime+delay,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dur);env(g,t,attack,peak,dur);
+  let n=o;if(lp){const l=ac.createBiquadFilter();l.type='lowpass';l.frequency.value=lp;o.connect(l);n=l}
+  n.connect(g);out(g,wet);o.start(t);o.stop(t+dur+.1)}
+const sfx={
+  ok(){tone(1046.5,1.3,.11,{wet:.55});tone(1568,1,.05,{wet:.55,delay:.07})},
+  bad(){tone(110,.35,.3,{f2:75,wet:.12})},
+  click(){tone(1900,.05,.07,{wet:.05});tone(950,.07,.05,{wet:.05,delay:.012})},
+  jump(){tone(1900,.05,.07,{wet:.05});tone(392,.9,.09,{delay:.05,wet:.6});tone(587,.9,.06,{delay:.15,wet:.6});tone(784,1.2,.05,{delay:.25,wet:.7})},
+  ping(){tone(740,1.4,.08,{wet:.7})},
+  alarm(){[0,.9].forEach(d=>tone(73,.8,.18,{delay:d,attack:.08,type:'sawtooth',lp:400,wet:.4}))},
+  stamp(){tone(80,.5,.45,{f2:40,wet:.35})}
+};
+function startAmb(){if(!audio()||amb)return;const t=ac.currentTime,g=ac.createGain(),lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=280;g.gain.value=0;g.gain.linearRampToValueAtTime(.05,t+4);
+  const os=[41.2,41.6,61.7].map(f=>{const o=ac.createOscillator();o.type='sawtooth';o.frequency.value=f;o.connect(lp);o.start(t);return o});
+  lp.connect(g);out(g,.4);amb=true}
+$('#snd').onclick=()=>{soundOn=!soundOn;$('#snd').textContent=soundOn?'Sound on':'Sound off';$('#snd').setAttribute('aria-pressed',soundOn);if(master)master.gain.value=soundOn?vol:0};
+$('#vol').oninput=e=>{vol=+e.target.value;if(master&&soundOn)master.gain.value=vol;try{localStorage.setItem('tp-vol',vol)}catch(err){}};
+
+/* ---------- year dial ---------- */
+const fmtY=y=>y<0?(Math.abs(y)>=1e6?Math.round(Math.abs(y)/1e6)+'M BC':Math.abs(y)+' BC'):String(y);
+let curY=2026,yTimer=null;
+function travel(to){
+  if(to===curY)return;
+  $('#flash').classList.remove('go');void $('#flash').offsetWidth;$('#flash').classList.add('go');sfx.jump();
+  clearInterval(yTimer);const from=curY,steps=30;let i=0;
+  yTimer=setInterval(()=>{i++;const k=i/steps,e=1-Math.pow(1-k,3);let v;
+    if(to<-1e5||from<-1e5){const lf=Math.sign(from)*Math.log10(Math.abs(from)+1),lt=Math.sign(to)*Math.log10(Math.abs(to)+1),l=lf+(lt-lf)*e;v=Math.round(Math.sign(l)*(Math.pow(10,Math.abs(l))-1))}
+    else v=Math.round(from+(to-from)*e);
+    $('#year').textContent=fmtY(i>=steps?to:v);if(i>=steps)clearInterval(yTimer)},40);
+  curY=to;
+}
+
+/* ---------- stages ---------- */
+const stages=$$('.stage');let cur=0;
+$('#steps').innerHTML=stages.map((s,i)=>`<button data-i="${i}">${i+1}. ${esc(s.dataset.t)} · ${s.dataset.min}′</button>`).join('');
+function show(i){
+  cur=Math.max(0,Math.min(stages.length-1,i));
+  stages.forEach((s,k)=>s.hidden=k!==cur);
+  $$('#steps button').forEach((b,k)=>{b.setAttribute('aria-current',k===cur);b.classList.toggle('done',k<cur)});
+  $('#prev').style.visibility=cur?'visible':'hidden';$('#next').textContent=cur===stages.length-1?'Finish':'Next stage →';
+  const y=stages[cur].dataset.y;
+  if(y)travel(+y);else if(era)travel(era.y);
+  if(stages[cur].dataset.t==='Time Police')sfx.alarm();else sfx.click();
+  resetClock();window.scrollTo({top:0,behavior:'smooth'});
+}
+$('#steps').onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)};
+$('#prev').onclick=()=>show(cur-1);
+$('#next').onclick=()=>{if(cur===stages.length-1){sfx.stamp();return}show(cur+1)};
+
+let left=0,run=null;
+const draw=()=>{const m=Math.floor(Math.abs(left)/60),s=Math.abs(left)%60;$('#t').textContent=(left<0?'−':'')+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');$('#t').classList.toggle('late',left<=0)};
+function resetClock(){clearInterval(run);run=null;left=+stages[cur].dataset.min*60;$('#go').textContent='Start';draw()}
+$('#go').onclick=()=>{if(run){clearInterval(run);run=null;$('#go').textContent='Start';return}$('#go').textContent='Pause';run=setInterval(()=>{left--;if(left===0)sfx.alarm();draw()},1000)};
+$('#rs').onclick=resetClock;
+
+/* ---------- 1 warm-up ---------- */
+const warm=[
+ ['Which single moment in history would you most like to witness in person? Why that one?',"I'd love to have been in the crowd when the Berlin Wall came down. What fascinates me is how a single mistaken announcement turned into a night that changed Europe."],
+ ['Is it more useful to study the past or to try to predict the future?',"Studying the past is more reliable, because patterns repeat. Predicting the future is exciting, but history at least gives us evidence."],
+ ['If you could send one message of ten words to your younger self, what would it say?',"Probably: 'Read more, worry less, and start learning languages much earlier.'"],
+ ['Do great people change history, or does history create great people?',"I think circumstances create opportunities, but it takes an exceptional person to recognise and use them."],
+ ['Which modern invention would be the hardest for someone from 1900 to understand?',"The internet, without a doubt. They could imagine faster cars, but not a library of everything that fits in your pocket."],
+ ['What is one decision in your own life that turned out to be a turning point?',"Looking back, deciding to take extra English lessons was a turning point. Had I not done that, I wouldn't be aiming so high now."],
+ ['Would you rather live in the past with your current knowledge, or in the future knowing nothing?',"I'd much rather go to the past with my knowledge. I could warn people about disasters, although they probably wouldn't believe me."],
+ ['Which historical figure is, in your opinion, overrated? Who is underrated?',"I think many conquerors are overrated, whereas the people who invented everyday things, like soap or vaccines, are badly underrated."],
+ ['If time travel became possible, who should be allowed to use it?',"Only scientists and historians with strict rules, because one careless tourist could rewrite the whole timeline."],
+ ['Is there anything in your country\'s history you wish had happened differently?',"I wish more of the ancient cities on the Silk Road had survived, because they would tell us so much about how people lived."],
+ ['How will historians in 2226 describe the 2020s?',"They will probably call it the decade when artificial intelligence entered everyday life, for better or for worse."],
+ ['Can a very small action really change the course of history? Give an example.',"Absolutely. A driver's wrong turn in 1914 helped to start a world war. Small details can have far-reaching consequences."]
+];
+$('#warm').innerHTML=warm.map(([q,a])=>`<div class="card"><button aria-label="Flip card"><span class="f">${esc(q)}</span><span class="b">${esc(a)}</span></button></div>`).join('');
+
+/* ---------- 2 match ---------- */
+const vocab=[
+ ['turning point','the moment when a situation starts to change completely'],
+ ['pivotal','extremely important because other things depend on it'],
+ ['catalyst','something that makes an important change happen faster'],
+ ['to trigger','to make a series of events suddenly begin'],
+ ['to pave the way for','to create the conditions that make something possible later'],
+ ['far-reaching','having a very wide influence on many people or things'],
+ ['irreversible','impossible to change back to how it was before'],
+ ['in hindsight','when you look back and understand something after it happened'],
+ ['counterfactual','imagining what would have happened if the facts had been different'],
+ ['plausible','reasonable and likely to be true'],
+ ['unprecedented','never having happened or existed before'],
+ ['repercussions','unpleasant effects of an action that continue for a long time'],
+ ['to hinge on','to depend completely on one thing'],
+ ['a twist of fate','an unexpected event that changes what happens next'],
+ ['to wipe out','to destroy something completely'],
+ ['breakthrough','an important discovery that solves a problem or opens new possibilities']
+];
+$('#words').innerHTML=shuf(vocab.map((v,i)=>[v[0],i])).map(([w,i])=>`<button class="w" data-i="${i}">${esc(w)}</button>`).join('');
+$('#defs').innerHTML=shuf(vocab.map((v,i)=>[v[1],i])).map(([d,i])=>`<button data-i="${i}">${esc(d)}</button>`).join('');
+let selW=null,matched=0;
+$('#words').onclick=e=>{const b=e.target.closest('button');if(!b||b.classList.contains('ok'))return;$$('#words button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');selW=b;sfx.click()};
+$('#defs').onclick=e=>{const b=e.target.closest('button');if(!b||!selW||b.classList.contains('ok'))return;
+  if(b.dataset.i===selW.dataset.i){b.classList.add('ok');selW.classList.remove('sel');selW.classList.add('ok');selW=null;matched++;sfx.ok();$('#mScore').textContent=matched===vocab.length?'All 16 matched. Your lexicon is complete!':`${matched} / ${vocab.length}`}
+  else{b.classList.add('no');sfx.bad();setTimeout(()=>b.classList.remove('no'),400)}};
+
+/* ---------- quiz helper ---------- */
+function makeQuiz(sel,scoreSel,items,label){
+  let ok=0,done=0;
+  $(sel).innerHTML=items.map(([q,o,c,w],i)=>`<div class="q" data-i="${i}"><p>${i+1}. ${esc(q)}</p><div class="opts">${o.map((x,j)=>`<button data-j="${j}">${esc(x)}</button>`).join('')}</div><p class="why">${esc(w)}</p></div>`).join('');
+  $(sel).onclick=e=>{const b=e.target.closest('button');if(!b)return;const q=b.closest('.q');if(q.classList.contains('done'))return;const it=items[+q.dataset.i],right=+b.dataset.j===it[2];
+    q.classList.add('done');b.classList.add(right?'ok':'no');if(!right)q.querySelectorAll('button')[it[2]].classList.add('ok');right?(ok++,sfx.ok()):sfx.bad();done++;
+    $(scoreSel).textContent=`${label}: ${ok} / ${done}`+(done===items.length?(ok===items.length?' — flawless!':` (out of ${items.length})`):'')};
+}
+
+/* ---------- 3 collocations ---------- */
+makeQuiz('#coll','#cScore',[
+ ['The printing press ___ the way for the scientific revolution.',['made','paved','built'],1,'pave the way for = create the conditions for something later.'],
+ ['A single gunshot ___ a chain of events that led to a world war.',['triggered','pulled','opened'],0,'trigger a chain of events / a reaction / a crisis.'],
+ ['Penicillin was one of the greatest medical ___ of the century.',['breakdowns','breakouts','breakthroughs'],2,'A breakthrough is an important discovery. A breakdown is a failure.'],
+ ['The Moon landing was a ___ moment in the Space Race.',['pivotal','pivoting','pivot'],0,'pivotal (adjective) = extremely important.'],
+ ['The decision had far-___ consequences for the whole region.',['going','reaching','long'],1,'far-reaching consequences / effects / changes.'],
+ ['In ___, attacking the caravan was a catastrophic mistake.',['foresight','sight','hindsight'],2,'In hindsight = looking back now. Foresight = predicting the future.'],
+ ['The asteroid ___ out about three quarters of all species.',['wiped','cleaned','brushed'],0,'wipe out = destroy completely.'],
+ ['Historians are still deeply ___ over whether the war was inevitable.',['separated','divided','split up'],1,'be divided over / on an issue = disagree.'],
+ ['The railway ___ rise to hundreds of new towns.',['made','took','gave'],2,'give rise to = cause something to appear.'],
+ ['The archduke\'s fate ___ on a single wrong turn.',['hinged','hanged','hung up'],0,'hinge on = depend completely on.'],
+ ['It was a strange ___ of fate that Fleming went on holiday that week.',['turn','twist','bend'],1,'a twist of fate = an unexpected event.'],
+ ['The region never fully ___ from the invasion.',['returned','repaired','recovered'],2,'recover from a disaster / an illness / a shock.'],
+ ['The Industrial Revolution had a ___ impact on how people lived.',['profound','tall','heavy'],0,'a profound / significant / lasting impact.'],
+ ['The pyramids ___ witness to the skill of Egyptian engineers.',['carry','bear','hold'],1,'bear witness to = show clearly that something existed or was true.']
+],'Word partners');
+
+/* ---------- 4 grammar quiz ---------- */
+makeQuiz('#quiz','#qScore',[
+ ['___ the asteroid missed the Earth, dinosaurs might still dominate the planet.',['If','Had','Should'],1,'Inversion: Had + subject + V3 = If the asteroid had missed.'],
+ ['___ for the printing press, literacy would have spread far more slowly.',['Had it not been','If it wasn\'t','Without it had been'],0,'Fixed phrase: Had it not been for + noun (past).'],
+ ['If the caravan had reached Khwarazm safely, Otrar ___ a thriving city today.',['might still have been','might still be','would have still be'],1,'"today" → present result → might / would + V1.'],
+ ['___ Fleming\'s untidiness, we might not have penicillin.',['Unless','Otherwise','But for'],2,'But for + noun = if it hadn\'t been for.'],
+ ['If she ___ so curious, she wouldn\'t have opened the box.',['weren\'t','hadn\'t','wouldn\'t be'],0,'Permanent quality (present) → past result: mixed conditional.'],
+ ['The driver took a wrong turn; ___, the archduke would have survived.',['unless','provided','otherwise'],2,'otherwise = if that hadn\'t happened.'],
+ ['___ you could change one decision in history, which would it be?',['Unless','Supposing','Providing'],1,'Supposing = imagine that… (used for hypothetical questions).'],
+ ['Had the Titanic ___ more lifeboats, fewer people would have died.',['carry','carried','been carry'],1,'Had + subject + V3.'],
+ ['Were it not for satellites, weather forecasts ___ far less accurate.',['would be','would have been','will be'],0,'"Were it not for" = present situation → would + V1.'],
+ ['If the Wright brothers had given up, someone else ___ invented the plane anyway.',['would probably','probably had','would probably have'],2,'Past result → would (probably) have + V3.'],
+ ['Choose the correct sentence.',['If had I known, I would have come.','Had I known, I would have come.','Had I knew, I would have come.'],1,'Inversion replaces "if" completely, and the verb is V3.'],
+ ['Without the railway, this town ___ such a large population now.',['wouldn\'t have had','hadn\'t had','wouldn\'t have'],2,'"now" → present result → would + V1 (have).'],
+ ['If I ___ a better memory, I wouldn\'t have forgotten the dates in yesterday\'s test.',['had','had had','would have'],0,'My memory is generally bad (present) → past result.'],
+ ['I wish I ___ harder for that exam. I failed it.',['studied','had studied','would study'],1,'Regret about the past → wish + had + V3.']
+],'Engine power');
+
+/* ---------- 5 transformations ---------- */
+const kts=[
+ ['The driver took a wrong turn, so the archduke died.','NOT','Had ___ a wrong turn, the archduke would not have died.','the driver not taken'],
+ ['We only have penicillin because Fleming was untidy.','FOR','But ___, we might not have penicillin.',"for Fleming's untidiness"],
+ ["I didn't know about the exhibition, so I didn't go.",'HAD','If ___ about the exhibition, I would have gone.','I had known'],
+ ["She isn't patient, so she gave up on the puzzle.",'MORE',"If she ___, she wouldn't have given up on the puzzle.",'were more patient'],
+ ['Dinosaurs might still rule the Earth if the asteroid had missed it.','HIT','If the asteroid ___ the Earth, dinosaurs might still rule it.','had not hit'],
+ ['Thanks to the railway, the town grew quickly.','BEEN','Had it ___ the railway, the town would not have grown so quickly.','not been for'],
+ ['He missed the train because he overslept.','IF',"He wouldn't have missed the train ___.","if he hadn't overslept"],
+ ['I regret not learning Chinese as a child.','WISH','I ___ Chinese as a child.','wish I had learned'],
+ ["It's such a pity that the Library of Alexandria burned.",'ONLY','If ___ of Alexandria had not burned!','only the Library'],
+ ['Cities exist today because humans learned to farm.','WOULD',"If humans hadn't learned to farm, cities ___ today.",'would not exist'],
+ ['The rain stopped, so the match went ahead.','OTHERWISE','The rain stopped; ___ have been cancelled.','otherwise the match would'],
+ ['Imagine you had been born in 1900. How would your life be different?','SUPPOSING','___ born in 1900, how would your life be different?','Supposing you had been']
+];
+$('#kt').innerHTML=kts.map(([o,k,g,a],i)=>`<div class="ktr"><span class="n">${i+1}</span><div><p class="orig">${esc(o)}</p><span class="key">${k}</span><p class="gap">${esc(g).replace('___','<u></u>')}</p></div><button class="sm">Check</button><div class="ans">✓ ${esc(g).replace('___','<b>'+esc(a)+'</b>')}</div></div>`).join('');
+$('#kt').onclick=e=>{const b=e.target.closest('button');if(!b)return;const r=b.closest('.ktr');r.classList.toggle('on');b.textContent=r.classList.contains('on')?'Hide':'Check';sfx.click()};
+$('#ktAll').onclick=()=>{const on=$('#ktAll').textContent.startsWith('Show');$$('.ktr').forEach(r=>{r.classList.toggle('on',on);r.querySelector('button').textContent=on?'Hide':'Check'});$('#ktAll').textContent=on?'Hide all answers':'Show all answers';sfx.click()};
+
+/* ---------- 6 error hunt ---------- */
+const errs=[
+ ['If I would have known about the storm, I would have stayed at home.','If I had known about the storm, …','Never use "would" in the if-clause.'],
+ ['Had she not miss the bus, she would have arrived on time.','Had she not missed the bus, …','Inversion needs V3: had + missed.'],
+ ["If the asteroid didn't hit the Earth, dinosaurs would have survived.","If the asteroid hadn't hit the Earth, …",'A past condition needs had + V3.'],
+ ['But for the printing press, books would remain rare for centuries.','… books would have remained rare for centuries.','A past result needs would have + V3.'],
+ ['If he had studied harder, he would pass the exam last week.','… he would have passed the exam last week.','"last week" = past result.'],
+ ['Were it not for the internet, we would have communicated much more slowly today.','… we would communicate much more slowly today.','"today" = present result → would + V1.'],
+ ["If my grandparents hadn't met, I wouldn't have been here now.","… I wouldn't be here now.",'Mixed conditional: present result → would + V1.'],
+ ['Unless Fleming had left the dish uncovered, penicillin would have been discovered much later.','If Fleming hadn\'t left / Had Fleming not left the dish uncovered, …','"Unless" is not used for imaginary past situations.'],
+ ['I wish I have travelled to Japan last summer.','I wish I had travelled to Japan last summer.','Regret about the past → wish + had + V3.'],
+ ['Had not the driver turned left, the archduke would have survived.','Had the driver not turned left, …','In inversion, "not" goes after the subject.']
+];
+let eOn=0;
+$('#errs').innerHTML=errs.map(([w,f,x],i)=>`<button class="errb" style="all:unset;cursor:pointer;display:block" data-i="${i}"><div class="err"><p><b>${i+1}.</b> ${esc(w)}</p><p class="fix">✓ ${esc(f)}<small>${esc(x)}</small></p></div></button>`).join('');
+$('#errs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const c=b.querySelector('.err');if(!c.classList.contains('on')){eOn++;sfx.ok()}else{eOn--;sfx.click()}c.classList.toggle('on');$('#eScore').textContent=`Files repaired: ${eOn} / ${errs.length}`};
+
+/* ---------- 7 eras ---------- */
+const eras=[
+ {id:'dino',y:-66000000,img:'dino.jpg',name:'The day the dinosaurs died',alt:'An ancient skeleton in a museum hall',
+  text:["Roughly 66 million years ago, an asteroid about ten kilometres wide slammed into a shallow sea off what is now Mexico's Yucatán Peninsula. The impact released more energy than billions of atomic bombs. It set off wildfires across whole continents and hurled vast clouds of dust and sulphur into the atmosphere. For months, sunlight barely reached the ground, plants stopped growing and temperatures plunged.",
+   "Around three quarters of all species were wiped out, including every dinosaur apart from the ancestors of modern birds. Small, burrowing mammals, which needed little food and could shelter underground, came through the catastrophe. With their giant competitors gone, they diversified rapidly and eventually spread into almost every habitat on the planet. Tens of millions of years later, one branch of that family tree produced us. Some scientists point out that, had the asteroid arrived a little earlier or later, it might have landed in deep ocean, causing far less damage."],
+  qs:['Explain the chain of events that turned one impact into a global disaster.','Why did small mammals have an advantage?','Why might the exact place of the impact have been so important?'],
+  det:[['fell sharply','plunged'],['developed into many different types','diversified']],
+  wi:'the asteroid had <span>landed in the deep ocean</span>',
+  model:["Had the asteroid landed in the deep ocean, far less dust would have reached the sky.","The dinosaurs might have survived, and mammals would have stayed small and hidden for millions more years.","If mammals had never had their chance, there would be no humans on Earth today.","Were it not for that asteroid, I wouldn't exist at all — a clever dinosaur might be taking this lesson instead.","In hindsight, the whole history of life hinged on the timing of one rock."]},
+ {id:'pyr',y:-2560,img:'pyramid.jpg',name:'The Great Pyramid',alt:'A pyramid in the desert',
+  text:["Around 2560 BC, tens of thousands of workers in Egypt completed the Great Pyramid of Giza, a tomb for the pharaoh Khufu. Built from more than two million stone blocks, it remained the tallest structure made by humans for almost 3,800 years. Contrary to the popular myth, it was most likely not built by slaves, but by paid labourers who were fed, housed and given medical care.",
+   "A project on this scale required precise mathematics, careful observation of the stars and a remarkably efficient state that could organise food, tools and transport for years on end. In other words, the pyramid was not only a monument but also a catalyst: it pushed the Egyptians to develop skills in planning and engineering that later civilisations borrowed. Today, the pyramids attract millions of visitors and bear witness to what an ancient society could achieve."],
+  qs:['Which popular myth about the pyramid does the text reject?','In what sense was the pyramid "a catalyst"?','Why do you think the pyramids still fascinate people today?'],
+  det:[['for a very long time without stopping','for years on end'],['show clearly that something was true','bear witness to']],
+  wi:'Khufu had <span>refused to build</span> a pyramid',
+  model:["If Khufu had refused, the Egyptians wouldn't have developed such advanced engineering so early.","Without Egyptian methods, other ancient nations would have built far more modestly.","If the pyramids had never existed, Egypt would not be such a magnet for tourists today.","But for the pyramids, my idea of 'ancient history' would probably be completely different.","Otherwise, a different wonder might have become the symbol of the ancient world — perhaps a Mesopotamian tower."]},
+ {id:'press',y:1450,img:'press.jpg',name:'The printing press',alt:'Old wooden printing blocks',
+  text:["Around 1450, in the German city of Mainz, a goldsmith called Johannes Gutenberg built a printing press that used small metal letters which could be rearranged and reused. Before that, every book in Europe was copied by hand. A single Bible could take a skilled copyist more than a year, so books were a luxury owned only by churches, universities and the very rich.",
+   "Within fifty years, printers across Europe had produced millions of books. The price fell dramatically, literacy spread, and new ideas could no longer be easily controlled or destroyed. Scientists could share and check each other's results, which paved the way for the scientific revolution. Historians often argue that the press was unprecedented: for the first time, knowledge could be copied faster than it could be lost."],
+  qs:['Why were books so rare before 1450?','How did printing help science?','What does the last sentence of the text mean, in your own words?'],
+  det:[['an expensive thing that few people have','a luxury'],['never having happened before','unprecedented']],
+  wi:'Gutenberg had <span>stayed a goldsmith</span>',
+  model:["Had Gutenberg stayed a goldsmith, books would have remained a luxury for at least another century.","Without cheap books, fewer people would have learned to read, and ideas would have spread painfully slowly.","If printing had come so much later, science today would probably be decades behind.","Were it not for printed textbooks, I'd be copying my homework from the teacher's only book!","On the other hand, someone in China or Korea might have exported their own printing methods to Europe instead."]},
+ {id:'otrar',y:1218,img:'caravan.jpg',name:'The caravan at Otrar',alt:'A man leading camels through the desert',
+  text:["In 1218, a large trade caravan sent by Genghis Khan arrived at Otrar, a rich Silk Road city in the south of present-day Kazakhstan. Otrar belonged to the powerful Khwarazmian Empire. Its governor, Inalchuq, accused the merchants of being spies and had nearly all of them killed. Genghis Khan sent envoys to demand justice, but the Khwarazmian ruler, Shah Muhammad II, executed one of them and humiliated the others.",
+   "The response was devastating. In 1219, the Mongol army invaded. Otrar held out for several months before it fell, and great cities such as Bukhara and Samarkand were captured soon afterwards. Within a few years, the Khwarazmian Empire had collapsed, and much of Central Asia lay in ruins. Many historians argue that the massacre at Otrar was a turning point: before it, Genghis Khan had seemed more interested in trade with the west than in conquest."],
+  qs:['Why did the governor of Otrar kill the merchants?','How did the Shah make the situation even worse?','Why do historians call this a turning point?'],
+  det:[['continued to defend itself','held out'],['made someone feel ashamed and stupid','humiliated']],
+  wi:'the governor had <span>welcomed the caravan</span>',
+  model:["Had the governor welcomed the caravan, Genghis Khan would probably have signed a trade agreement instead of invading.","The cities of the Silk Road would have kept growing richer, and Otrar might have become a centre of learning.","If Otrar had never been destroyed, it might still be a major city in southern Kazakhstan today.","Were it not for that massacre, I might be visiting a living medieval city rather than ruins on a school trip.","Otherwise, the Mongols might have turned towards China and Europe even earlier, so the twist is that someone else could have suffered instead."]},
+ {id:'rail',y:1830,img:'train.jpg',name:'The first intercity railway',alt:'An old steam locomotive',
+  text:["In 1830, the Liverpool and Manchester Railway opened in England. It was the first line on which steam trains carried both passengers and goods between two cities to a regular timetable. Until then, the fastest way to travel on land was on horseback, and moving heavy goods could take days. The opening day was overshadowed by tragedy: a well-known politician, William Huskisson, was hit by a locomotive and died.",
+   "Despite this, railways spread with astonishing speed. Factories could now send goods cheaply and reliably, coal reached cities faster, and people moved from villages to towns in search of work. Railways even changed the way people thought about time: because trains needed precise timetables, towns had to agree on a single standard time. Within a few decades, railways had given rise to a completely new kind of society."],
+  qs:['How did people move heavy goods before railways?','What tragedy happened on the opening day?','How did railways change people\'s idea of time?'],
+  det:[['spoiled by something sad','overshadowed'],['caused something new to appear','given rise to']],
+  wi:'the accident had <span>stopped the railways</span>',
+  model:["Had the accident turned the public against trains, the railway boom would have been delayed by decades.","Without fast transport, factories would have grown far more slowly, and fewer people would have moved to the cities.","If railways had come so much later, many of today's big cities would be much smaller.","But for trains, every town might still keep its own local time today.","In hindsight, it is not entirely plausible: canals and roads would have improved anyway, so change was probably bound to come."]},
+ {id:'sara',y:1914,img:'car.jpg',name:'The wrong turn in Sarajevo',alt:'A black vintage car on a road',
+  text:["On the morning of 28 June 1914, Archduke Franz Ferdinand, the heir to the Austro-Hungarian throne, was driven through Sarajevo in an open car. A young man threw a bomb at the convoy, but it bounced off and exploded under the next car. The archduke was unhurt, and the official visit continued.",
+   "Later that day, his driver took a wrong turn into a narrow street. When he was told of the mistake, he stopped the car to reverse. By pure chance, another conspirator, Gavrilo Princip, was standing just a few metres away. He stepped forward and fired twice, killing the archduke and his wife. Within weeks, Austria-Hungary had declared war on Serbia, alliances dragged in the great powers one after another, and the First World War began. Around 20 million people would die before it ended."],
+  qs:['Why did the first attack fail?','Explain the "twist of fate" that gave Princip his chance.','How did one murder lead to a world war?'],
+  det:[['by luck, without any plan','by pure chance'],['pulled into something unwillingly','dragged in']],
+  wi:'the driver had <span>never taken that wrong turn</span>',
+  model:["Had the driver not taken that wrong turn, the archduke would almost certainly have survived the day.","Without the assassination, the crisis of 1914 might have been solved by diplomats instead of armies.","If the war had never started, the map of Europe would look completely different today.","But for that one mistake, many families, perhaps even mine, would have very different histories.","Then again, some historians believe tension was so high that another crisis would have triggered a war sooner or later."]},
+ {id:'mould',y:1928,img:'mould.jpg',name:'The mould that saved millions',alt:'Bacteria growing in petri dishes',
+  text:["In September 1928, the Scottish scientist Alexander Fleming returned from a family holiday to his famously untidy laboratory in London. On one of the dishes of bacteria he had left on the bench, a blue-green mould had started to grow, and around it the bacteria had died. Instead of throwing the dish away, Fleming investigated. The mould produced a substance that he called penicillin.",
+   "Surprisingly, his discovery attracted little attention for more than a decade, because nobody knew how to produce penicillin in large quantities. Only in the 1940s did a team in Oxford, led by Howard Florey and Ernst Chain, turn it into a usable medicine. Mass production began just in time to save thousands of soldiers in the Second World War. Before antibiotics, a scratch or a sore throat could be fatal; today, antibiotics save millions of lives every year."],
+  qs:['What did Fleming notice, and what did he do instead of throwing the dish away?','Why was penicillin not used as a medicine for over ten years?','Who deserves the most credit for penicillin, in your opinion?'],
+  det:[['looked at something carefully to discover the truth','investigated'],['causing death','fatal']],
+  wi:'Fleming had <span>tidied his lab</span> before the holiday',
+  model:["Had Fleming tidied his lab, the mould would never have landed on that dish.","Without penicillin, far more soldiers would have died of infected wounds in the Second World War.","If antibiotics had appeared decades later, many common operations would be far more dangerous even today.","Were it not for that untidy bench, my grandparents might not have survived childhood illnesses.","Otherwise, another scientist would probably have found antibiotics anyway, so the real question is how many lives would have been lost in the meantime."]},
+ {id:'moon',y:1969,img:'moon.jpg',name:'The first steps on the Moon',alt:'An astronaut on a lunar rover on the Moon',
+  text:["On 20 July 1969, the American mission Apollo 11 landed on the Moon, and hundreds of millions of people watched the first steps on live television. It was the climax of the Space Race between the United States and the Soviet Union, a competition that had begun in 1957 when the Soviets launched Sputnik, the first artificial satellite, and continued with Yuri Gagarin's flight from Baikonur in Kazakhstan in 1961.",
+   "The landing itself nearly failed. During the final descent, the computer kept showing alarms, and Neil Armstrong had to steer the lander manually past a field of boulders. When it touched down, there were only seconds of fuel left. The race pushed engineers to build smaller computers, stronger materials and more powerful rockets. Many of the satellites we rely on today, for weather forecasts, navigation and communication, are part of its legacy."],
+  qs:['How did the Space Race begin, and what was Kazakhstan\'s role in it?','Why did the landing nearly fail?','What does the word "legacy" mean here?'],
+  det:[['the most exciting and important point','the climax'],['by hand, not automatically','manually']],
+  wi:'Apollo 11 had <span>run out of fuel</span>',
+  model:["Had Apollo 11 run out of fuel, the astronauts would probably have been killed.","The disaster might have ended the Moon programme and slowed down space research for years.","If the race had stopped, we wouldn't have such accurate satellite navigation today.","Without GPS on my phone, I would get hopelessly lost in any new city.","On the other hand, the tragedy might have made the Soviet Union the first nation to land a person on the Moon."]}
+];
+let era=null;
+$('#eras').innerHTML=eras.map(e=>`<button class="era" data-id="${e.id}"><img src="img/${e.img}" alt="${esc(e.alt)}"><div><span class="num">${fmtY(e.y)}</span><b>${esc(e.name)}</b></div></button>`).join('');
+$('#eras').onclick=ev=>{const b=ev.target.closest('.era');if(!b)return;era=eras.find(e=>e.id===b.dataset.id);
+  $$('.era').forEach(x=>x.classList.toggle('pick',x===b));travel(era.y);
+  $('#eraInfo').innerHTML=`<div class="story"><div class="txt"><h3>${esc(era.name)} · ${fmtY(era.y)}</h3>${era.text.map(p=>`<p>${esc(p)}</p>`).join('')}</div><div><div class="box"><b>Answer out loud</b><ol>${era.qs.map(q=>`<li>${esc(q)}</li>`).join('')}</ol></div><div class="box"><b>Word detective</b><p style="margin:4px 0 0;font-size:15px;color:#5b6a6e">Find words or phrases in the text that mean… Tap to check.</p><div class="det">${era.det.map(([m,w])=>`<button data-w="${esc(w)}">"${esc(m)}" → <span>?</span></button>`).join('')}</div></div></div></div><div class="whatif">Your mission: what if ${era.wi}?</div>`;
+  buildRipple()};
+$('#eraInfo').addEventListener('click',e=>{const b=e.target.closest('.det button');if(!b)return;b.querySelector('span').outerHTML=`<b>${esc(b.dataset.w)}</b>`;sfx.ok()});
+
+/* ---------- 8 ripple ---------- */
+const linkSteps=[
+ ['Right after the change','What would have happened at once? Use inversion.','Had … not …, … would have …'],
+ ['A generation later','How would the next decades have been different? Use without / but for.','Without …, … would / might have …'],
+ ['The world today','What would the world be like now? Use a mixed conditional.','If … hadn’t …, … would … today.'],
+ ['Your own life','How would your life be different right now? Use were it not for / but for.','Were it not for …, I would / wouldn’t …'],
+ ['The twist','Add a surprising or opposite consequence. Use otherwise / on the other hand.','On the other hand, … / Otherwise, …']
+];
+const lw=['turning point','pivotal','catalyst','trigger','pave','far-reaching','irreversib','hindsight','counterfactual','plausib','unprecedented','repercussion','hinge','twist of fate','wipe','wiping','breakthrough'];
+function flagsFor(t){const s=t.toLowerCase();return [
+ ['third',/\bhad(n't| not)?\b\s+[\s\S]*\b(would|might|could)(n't| not)? have\b/.test(s)],
+ ['mixed',/\b(would|wouldn't|might|could)\s+(still\s+|not\s+)?(?!have\b)\w+[\s\S]*\b(now|today|nowadays)\b|\b(now|today|nowadays)\b[\s\S]*\b(would|wouldn't|might)\s+(?!have\b)\w+/.test(s)],
+ ['advanced',/(^|[.!?;]\s*)(had|were)\s+\w+/.test(s)||/\b(but for|without|were it not for|had it not been for|otherwise|supposing|if only)\b/.test(s)],
+ ['lesson word',lw.some(w=>s.includes(w))]]}
+function buildRipple(){
+  if(!era){$('#rippleBody').innerHTML='<div class="empty">First choose a destination in Stage 7.</div>';return}
+  $('#rippleImg').src='img/'+era.img;$('#rippleImg').alt=era.alt;
+  $('#rippleH').innerHTML='What if '+era.wi+'?';
+  $('#rippleBody').innerHTML=`<p class="lead">Write each link (one or two sentences) and say it out loud. The tags light up when the engine recognises the grammar.</p><div class="chain">${linkSteps.map(([h,p,f],i)=>`<div class="link"><div class="dot">${i+1}</div><div><h4>${h}</h4><p class="hint">${p} <i>${esc(f)}</i></p><textarea rows="2" data-i="${i}" aria-label="${h}"></textarea><div class="flags">${flagsFor('').map(([n])=>`<span>${n}</span>`).join('')}</div><p class="model">${esc(era.model[i])}</p></div></div>`).join('')}</div><button class="sm" id="showModel">Show an example chain</button>`;
+  $('#showModel').onclick=()=>{const on=$('#rippleBody').classList.toggle('showmodel');$('#showModel').textContent=on?'Hide the example':'Show an example chain';sfx.ping()};
+}
+$('#rippleBody').addEventListener('input',e=>{if(e.target.tagName!=='TEXTAREA')return;const f=flagsFor(e.target.value),sp=e.target.nextElementSibling.children;let gain=false;f.forEach(([,on],i)=>{if(on&&!sp[i].classList.contains('on'))gain=true;sp[i].classList.toggle('on',on)});if(gain)sfx.ping()});
+buildRipple();
+
+/* ---------- 9 rank ---------- */
+let rank=['The invention of writing','The First World War','The extinction of the dinosaurs','The discovery of antibiotics','The Mongol invasion of Central Asia','The first Moon landing','The Industrial Revolution','The invention of the internet'];
+const hints={'The invention of writing':'Several civilisations invented writing independently.','The First World War':'A wrong turn, or decades of rising tension?','The extinction of the dinosaurs':'One rock from space, at one particular moment.','The discovery of antibiotics':'Fleming\'s luck, or an idea waiting to be found?','The Mongol invasion of Central Asia':'Did it hinge on the Otrar massacre?','The first Moon landing':'A race between two superpowers, with seconds of fuel to spare.','The Industrial Revolution':'Coal, trade, inventors… was Britain just first in line?','The invention of the internet':'Computers were spreading everywhere anyway.'};
+function drawRank(){$('#rank').innerHTML=rank.map((r,i)=>`<div class="rk" style="--h:${150-i*20}"><span class="n">${i+1}</span><div><b>${esc(r)}</b><div class="wh">${esc(hints[r])}</div></div><div class="mv"><button data-i="${i}" data-d="-1" aria-label="Move up">↑</button><button data-i="${i}" data-d="1" aria-label="Move down">↓</button></div></div>`).join('')}
+$('#rank').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,j=i+ +b.dataset.d;if(j<0||j>=rank.length)return;[rank[i],rank[j]]=[rank[j],rank[i]];drawRank();sfx.click()};
+drawRank();
+
+/* ---------- 10 police ---------- */
+const police=[
+ ['Describe the exact moment you changed. Why that moment and not another?','I chose that moment because everything hinged on it. Had I arrived a day later, …'],
+ ['Name one thing that is better in your new world, and one thing that is worse.','On the positive side, … would … . On the downside, people would no longer …'],
+ ['If you erased this event, how can you still exist? Explain the paradox.',"That's a genuine paradox. Perhaps the timeline split, so I still exist in my original one."],
+ ['Some historians say your event was inevitable. Convince me they are wrong.',"I'm not entirely convinced. Had one person made a different choice, the outcome would have been completely different."],
+ ['Who lost the most because of your change? Do you feel responsible?',"Probably …, because without … they would never have … . In hindsight, I do feel partly responsible."],
+ ['Describe a normal morning in 2026 in your new world.','I would wake up and … instead of … . Nobody would …'],
+ ['Who would be the most famous person in your new world, and why?',"Probably …, because if … hadn't happened, he or she would have become …"],
+ ['The butterfly effect means you could not control the results. Why did you take the risk?','I take your point, but the potential benefits were too great to ignore.'],
+ ['If you could undo your change now, would you?','I would undo it, because the repercussions are too unpredictable. / I wouldn\'t, because…'],
+ ['How would school textbooks describe your turning point?','They would probably call it the moment when … . Students would have to learn …'],
+ ['Is it ever morally acceptable to change history?','It depends. If it prevented a war, perhaps. But even then, we couldn\'t know the consequences.'],
+ ['The court gives you one more jump. Where do you go and what do you change?',"I would go to …, because if … had happened differently, the world would …"]
+];
+$('#police').innerHTML=police.map(([q,a])=>`<div class="card"><button aria-label="Flip card"><span class="f">${esc(q)}</span><span class="b">${esc(a)}</span></button></div>`).join('');
+document.addEventListener('click',e=>{const b=e.target.closest('.card button');if(b){b.parentElement.classList.toggle('on');sfx.click()}});
+
+/* ---------- 11 storm ---------- */
+const storm=["What if the wheel had never been invented?","What if people had never learned to write?","What if nobody had invented money?","What if the internet had appeared in 1850?","What if humans had never tamed horses?","What if electricity had never been discovered?","What if the Moon had never existed?","What if English had never become a global language?","What if school had never been invented?","What if people had never learned to grow wheat?","What if the Silk Road had never existed?","What if the Titanic had missed the iceberg?","What if photography had never been invented?","What if humans could photosynthesise like plants?","What if smartphones had appeared in 1950?","What if Columbus had never sailed west?","What if clocks had never been invented?","What if paper had never reached Europe?","What if vaccines had never been discovered?","What if every country spoke the same language?"];
+$('#sTot').textContent=storm.length;
+let sLeft=[...storm],sT=null,sSec=0,sPts=0,sCnt=0;
+function sDraw(){$('#sfill').style.transform=`scaleX(${Math.max(0,sSec/45)})`;$('#sfill').classList.toggle('low',sSec<=10)}
+$('#sNew').onclick=()=>{if(!sLeft.length){$('#sq').textContent='The storm is over. The timeline is safe!';sfx.stamp();return}
+  const i=Math.floor(Math.random()*sLeft.length);$('#sq').textContent=sLeft.splice(i,1)[0];sCnt++;$('#sCnt').textContent=sCnt;sfx.jump();
+  clearInterval(sT);sSec=45;$('#sfill').style.transition='none';sDraw();void $('#sfill').offsetWidth;$('#sfill').style.transition='';
+  sT=setInterval(()=>{sSec--;sDraw();if(sSec<=0){clearInterval(sT);sfx.alarm()}},1000)};
+$('#sYes').onclick=()=>{sPts++;$('#sPts').textContent=sPts;sfx.ok()};
+$('#sBonus').onclick=()=>{sPts++;$('#sPts').textContent=sPts;sfx.ok()};
+
+/* ---------- 12 front page ---------- */
+const wcount=t=>t.trim()?t.trim().split(/\s+/).length:0;
+const checkDefs=[
+ ['wc','180–220 words',t=>{const n=wcount(t);return n>=180&&n<=220}],
+ ['third','A third conditional (had + V3 … would / might have + V3)',t=>flagsFor(t)[0][1]],
+ ['mixed','A mixed conditional with now / today',t=>flagsFor(t)[1][1]],
+ ['adv','An advanced structure: Had…, But for…, Were it not for…, Without…, otherwise',t=>flagsFor(t)[2][1]],
+ ['voc','At least four lesson words (lexicon)',t=>new Set(lw.filter(w=>t.toLowerCase().includes(w)).map(w=>w.slice(0,4))).size>=4],
+ ['quote','A quotation from a witness or expert ("…")',t=>/["“][^"”]{8,}["”]/.test(t)],
+ ['link','Linkers: however, as a result, consequently, in hindsight, therefore',t=>(t.toLowerCase().match(/\b(however|as a result|consequently|in hindsight|therefore|nevertheless|what is more)\b/g)||[]).length>=2]
+];
+$('#checks').innerHTML=checkDefs.map(([id,l])=>`<li data-id="${id}">${esc(l)}</li>`).join('');
+let okBefore=0;
+function upd(){const t=$('#rep').value;$('#wc').textContent=wcount(t);let ok=0;checkDefs.forEach(([id,,f])=>{const r=f(t);if(r)ok++;$(`#checks li[data-id="${id}"]`).classList.toggle('ok',r)});if(ok>okBefore)sfx.ok();okBefore=ok;
+  $('#pName').textContent=$('#fpName').value||'The Alternative Times';$('#pHl').textContent=$('#fpHl').value||'Your headline will appear here';$('#pSf').textContent=$('#fpSf').value||'Your subheading will appear here.';$('#pBody').textContent=t||'Start typing your article on the left and it will be printed here, in two columns, like a real front page.'}
+['#rep','#fpName','#fpHl','#fpSf'].forEach(s=>$(s).addEventListener('input',upd));
+
+/* ---------- start ---------- */
+$('#begin').onclick=()=>{audio();if(master)master.gain.value=soundOn?vol:0;startAmb();$('#intro').remove();sfx.jump();show(0)};
+document.addEventListener('keydown',e=>{if(/TEXTAREA|INPUT/.test(e.target.tagName)||$('#intro'))return;if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+show(0);
+}
+</script>
+</body>
+</html>

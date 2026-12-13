@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lessons · Advanced English</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0d2229;color:#eef6f7;font:17px/1.55 "IBM Plex Sans",system-ui,sans-serif}
+main{max-width:980px;margin:0 auto;padding:48px 20px}
+h1{font:900 clamp(44px,8vw,84px)/.95 "Big Shoulders Display",sans-serif;margin:0 0 10px}
+h1 span{color:#4fe3e8}
+p.lead{color:#b9d0d4;margin:0 0 32px;max-width:620px}
+.list{display:grid;gap:14px}
+a.lesson{display:grid;grid-template-columns:140px minmax(0,1fr);gap:18px;align-items:center;background:#12303a;border:2px solid #24505c;border-radius:14px;padding:14px;color:inherit;text-decoration:none}
+a.lesson:hover{border-color:#4fe3e8}
+a.lesson img{width:140px;height:96px;object-fit:cover;border-radius:10px}
+a.lesson h2{font:800 30px/1.05 "Big Shoulders Display",sans-serif;margin:0 0 4px}
+a.lesson .meta{color:#f0a865;font-size:14px;font-weight:600}
+a.lesson p{margin:4px 0 0;color:#b9d0d4;font-size:15px}
+@media(max-width:560px){a.lesson{grid-template-columns:1fr}a.lesson img{width:100%;height:150px}}
+</style>
+</head>
+<body>
+<main>
+<h1>Advanced <span>English</span></h1>
+<p class="lead">Interactive lessons. Newest lesson first.</p>
+<div class="list">
+  <!-- LESSONS: add new lessons at the top -->
+  <a class="lesson" href="lessons/2026-12-13-turning-points/">
+    <img src="lessons/2026-12-13-turning-points/img/fork.jpg" alt="A forest path splitting into two roads">
+    <div><span class="meta">Lesson 1 · Sunday, the thirteenth of December</span><h2>What If…? Turning Points</h2><p>Alternative history and advanced conditionals: inversion, but for, were it not for, mixed conditionals. Twelve stages, ending with a newspaper front page.</p></div>
+  </a>
+</div>
+</main>
+</body>
+</html>
