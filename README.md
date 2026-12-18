@@ -15,6 +15,7 @@ lessons/YYYY-MM-DD-topic/          one folder per lesson
 
 | # | Date | Lesson | Focus |
 |---|------|--------|-------|
+| 4 | 2026-12-19 | [Matching Lab](lessons/2026-12-19-matching-lab/) | Matching features, claim strength, sentence endings & completion |
 | 3 | 2026-12-19 | [Diagram Lab](lessons/2026-12-19-diagram-lab/) | Diagram & flow-chart completion, word limits, T/F/NG & Y/N/NG, headings |
 | 2 | 2026-12-14 | [Reading Lab](lessons/2026-12-14-reading-lab/) | IELTS Reading: all question types, 3 full passages, results to copy |
 | 1 | 2026-12-13 | [What If…? Turning Points](lessons/2026-12-13-turning-points/) | Advanced conditionals, alternative history, newspaper writing |

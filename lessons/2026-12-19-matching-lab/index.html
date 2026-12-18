@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Matching Lab · Lesson 4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Newsreader:opsz,wght@6..72,400;6..72,600&family=IBM+Plex+Mono:wght@500;700&display=swap">
+<style>
+:root{--bg:#16302b;--bg2:#1d3d37;--bg3:#25504a;--cream:#f6f0e3;--ink:#1c2422;--txt:#f3efe4;--muted:#b4c8bf;--coral:#ff8661;--lime:#c8e86b;--ok:#4fd18b;--bad:#ff6a5c;--okbg:#e2f5e9;--badbg:#fde5e1}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--txt);font:19px/1.55 "Bricolage Grotesque",system-ui,sans-serif;-webkit-font-smoothing:antialiased;background-image:radial-gradient(rgba(200,232,107,.07) 1.4px,transparent 1.4px);background-size:24px 24px}
+button{font:inherit;cursor:pointer}h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.02em}
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;padding:10px 22px;background:rgba(22,48,43,.95);border-bottom:1px solid rgba(200,232,107,.2)}
+.brand{font:700 17px "IBM Plex Mono";color:var(--lime);text-decoration:none;white-space:nowrap}
+.dots{display:flex;gap:6px;flex:1;justify-content:center;flex-wrap:wrap}
+.dots button{width:34px;height:34px;border-radius:50%;border:1.5px solid rgba(200,232,107,.35);background:transparent;color:var(--muted);font:700 13px "IBM Plex Mono"}
+.dots button.on{background:var(--lime);border-color:var(--lime);color:var(--bg)}
+.dots button.done{border-color:var(--ok);color:var(--ok)}
+.nav button{border:1.5px solid var(--lime);background:transparent;color:var(--txt);border-radius:999px;padding:8px 18px;font-weight:700;margin-left:6px}
+main{max-width:1320px;margin:0 auto;padding:26px 24px 80px}
+.stage{display:none;animation:f .25s ease}.stage.on{display:block}
+@keyframes f{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.tag{display:inline-block;font:700 14px "IBM Plex Mono";color:var(--coral);letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+.stage>h2{font-size:clamp(34px,4.4vw,54px);line-height:1.02;margin-bottom:10px}
+.lead{color:var(--muted);font-size:20px;max-width:920px;margin:0 0 20px}
+.instr{display:inline-block;background:var(--lime);color:var(--bg);font-weight:800;padding:6px 14px;border-radius:8px;margin:0 0 14px;font-size:17px}
+.cover{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:36px;align-items:center;min-height:70vh}
+.cover h1{font-size:clamp(56px,8vw,112px);line-height:.9}.cover h1 span{color:var(--coral)}
+.cover .date{font:700 16px "IBM Plex Mono";color:var(--lime);margin-bottom:16px;letter-spacing:.06em}
+.cover p{font-size:21px;color:var(--muted);max-width:620px}
+.plan{background:var(--bg2);border:1.5px solid rgba(200,232,107,.3);border-radius:20px;padding:20px 24px}
+.plan h3{font:700 15px "IBM Plex Mono";color:var(--lime);letter-spacing:.08em;margin-bottom:10px}
+.plan ol{margin:0;padding-left:24px}.plan li{padding:4px 0;font-size:18px}.plan li b{color:var(--coral)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.tip{background:var(--bg2);border:1.5px solid rgba(200,232,107,.25);border-radius:18px;padding:18px;cursor:pointer;min-height:200px}
+.tip .k{font:800 44px/1 "Bricolage Grotesque";color:var(--coral);display:block;margin-bottom:8px}
+.tip h3{font-size:22px;line-height:1.1;margin-bottom:8px}
+.tip p{display:none;margin:0;color:var(--muted);font-size:16.5px}.tip.open p{display:block}
+.tip .h{font:600 13px "IBM Plex Mono";color:var(--lime)}.tip.open .h{display:none}
+.note{margin-top:18px;background:rgba(255,134,97,.12);border-left:5px solid var(--coral);padding:14px 18px;border-radius:0 12px 12px 0;font-size:18px}
+.scale{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
+.scale div{background:var(--cream);color:var(--ink);border-radius:12px;padding:12px 14px;font-size:16px}
+.scale b{display:block;font-size:19px;color:var(--bg)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+.passage{background:var(--cream);color:var(--ink);border-radius:18px;padding:22px 26px;font:18.5px/1.62 Newsreader,Georgia,serif;max-height:78vh;overflow:auto}
+.passage h3{font:800 26px "Bricolage Grotesque";color:var(--bg);margin-bottom:12px}
+.passage p{margin:0 0 12px}
+.passage .pl{font:700 14px "IBM Plex Mono";color:#8b8170;margin-right:6px}
+.passage .nm{background:transparent;transition:background .3s;border-radius:3px}
+.passage.names .nm{background:#ffd8a8;box-shadow:0 0 0 2px #ffd8a8}
+.side{max-height:78vh;overflow:auto;padding-right:4px}
+.legend{background:var(--bg2);border:1.5px solid rgba(200,232,107,.3);border-radius:14px;padding:12px 16px;margin-bottom:12px}
+.legend div{padding:2px 0;font-size:17.5px}.legend b{display:inline-block;width:34px;font-family:"IBM Plex Mono";color:var(--lime)}
+.legend .t{font:700 13px "IBM Plex Mono";color:var(--muted);margin-bottom:4px;letter-spacing:.06em}
+.q{background:var(--bg2);border:1.5px solid rgba(200,232,107,.2);border-radius:14px;padding:12px 16px;margin-bottom:10px}
+.q .st{font-size:18.5px;margin-bottom:8px}.q .st i{font-style:normal;font:700 14px "IBM Plex Mono";color:var(--coral);margin-right:8px}
+.opts{display:flex;gap:7px;flex-wrap:wrap}
+.opts button{border:1.5px solid var(--lime);background:transparent;color:var(--txt);border-radius:10px;padding:6px 14px;font-weight:700;font-size:17px;min-width:46px}
+.opts button:hover{background:var(--bg3)}
+.opts button.right{background:var(--ok);border-color:var(--ok);color:#073019}
+.opts button.wrong{background:var(--bad);border-color:var(--bad);color:#3a0a04}
+.opts button.sel{background:var(--lime);color:var(--bg)}
+.q .why{display:none;margin-top:8px;font-size:16.5px;color:var(--muted)}.q .why b{color:var(--txt)}
+.q.answered .why{display:block}.q.answered .opts button{pointer-events:none}
+.bar2{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;align-items:center}
+.btn{border:0;background:var(--coral);color:#2b0f06;font-weight:800;border-radius:999px;padding:10px 22px}
+.btn.ghost{background:transparent;color:var(--txt);border:1.5px solid var(--lime)}
+.score{font:700 18px "IBM Plex Mono";color:var(--lime);margin-left:auto}
+.gap{display:inline-flex;align-items:center;gap:4px}
+.gap .n{font:700 13px "IBM Plex Mono";background:var(--coral);color:#2b0f06;border-radius:6px;padding:1px 6px}
+.gap input{font:600 18px "Bricolage Grotesque";width:170px;background:var(--txt);color:var(--ink);border:2px solid transparent;border-radius:8px;padding:3px 8px}
+.gap input:focus{outline:none;border-color:var(--coral)}
+.gap.ok input{border-color:var(--ok);background:var(--okbg)}.gap.bad input{border-color:var(--bad);background:var(--badbg)}
+.gap .fix{display:none;font:700 15px "IBM Plex Mono";color:var(--ok)}.gap.shown .fix{display:inline}
+.gap .warn{display:none;font:700 12px "IBM Plex Mono";color:var(--bad)}.gap.over .warn{display:inline}
+.gl{display:grid;gap:10px;font-size:18.5px}
+.explain{display:none;margin-top:12px;background:rgba(200,232,107,.1);border-radius:12px;padding:10px 16px;font-size:16.5px}.explain.on{display:block}
+.explain b{color:var(--lime)}
+.quick{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.quick .q .st{font-size:22px}.quick .q .st em{font-style:normal;color:var(--coral);font-weight:800}
+.timerbox{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.clock{font:700 34px "IBM Plex Mono";background:var(--txt);color:var(--bg);padding:6px 16px;border-radius:12px;min-width:150px;text-align:center}
+.clock.over{background:var(--bad);color:#fff}
+.locked{filter:blur(7px);pointer-events:none;user-select:none}
+.sub{font:700 15px "IBM Plex Mono";color:var(--lime);margin:14px 0 8px;letter-spacing:.05em}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.card{background:var(--bg2);border:1.5px solid rgba(200,232,107,.25);border-radius:18px;padding:20px 22px}
+.card h3{margin-bottom:10px}
+.res table{width:100%;border-collapse:collapse;font-size:18px}
+.res td{padding:9px 6px;border-bottom:1px solid rgba(200,232,107,.18)}
+.res td:last-child{text-align:right;font:700 17px "IBM Plex Mono";color:var(--lime)}
+pre.copy{white-space:pre-wrap;background:var(--cream);color:var(--ink);border-radius:12px;padding:14px;font:14.5px/1.5 "IBM Plex Mono"}
+.hw{background:var(--cream);color:var(--ink);border-radius:18px;padding:20px 24px;margin-top:22px}
+.hw h3{color:var(--bg);font-size:26px;margin-bottom:8px}.hw li{margin:6px 0;font-size:18px}
+@media(max-width:1000px){.split,.cover,.res,.quick{grid-template-columns:1fr}.cards,.scale{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="top">
+  <a class="brand" href="../../">◎ MATCHING LAB</a>
+  <div class="dots" id="dots"></div>
+  <div class="nav"><button id="prev">← Back</button><button id="next">Next →</button></div>
+</div>
+<main>
+
+<section class="stage" data-name="Start">
+  <div class="cover">
+    <div>
+      <div class="date">LESSON 4 · SATURDAY, THE NINETEENTH OF DECEMBER</div>
+      <h1>Who said <span>what?</span></h1>
+      <p>Part two of today. Matching Features is the type you find hardest, and it cost you 3 marks. Sentence Endings and Sentence Completion lost one mark each. This hour we close those gaps.</p>
+    </div>
+    <div class="plan">
+      <h3>THE ROUTE · 60 MIN</h3>
+      <ol>
+        <li>Strategy: matching features <b>5'</b></li>
+        <li>How strong is the claim? <b>4'</b></li>
+        <li>Drill A: the sleep researchers <b>9'</b></li>
+        <li>Drill B: four views on a car-free city <b>8'</b></li>
+        <li>Paraphrase quick-fire <b>5'</b></li>
+        <li>Sentence endings: the honeybee dance <b>7'</b></li>
+        <li>Sentence completion <b>6'</b></li>
+        <li>Final mission: city foxes (timed) <b>12'</b></li>
+        <li>Results &amp; homework <b>4'</b></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="stage" data-name="Strategy">
+  <span class="tag">Stage 1 · Strategy</span>
+  <h2>Four moves for Matching Features</h2>
+  <p class="lead">Click each card. The statements are <b>not</b> in text order, so the method is different from T/F/NG.</p>
+  <div class="cards">
+    <div class="tip"><span class="k">1</span><h3>Names first</h3><span class="h">click to open</span><p>Before you read the statements, scan the text and underline every mention of every name. A person often appears in 2–3 different places, and the last mention is easy to miss.</p></div>
+    <div class="tip"><span class="k">2</span><h3>Read around the name</h3><span class="hint h">click to open</span><p>The idea usually comes in the sentence <i>after</i> the name ("In her view…", "He argues…"). Pronouns (he/she/this) tell you who is still speaking.</p></div>
+    <div class="tip"><span class="k">3</span><h3>Two people, one topic</h3><span class="h">click to open</span><p>The trap: two researchers talk about the same topic, but only one of them makes the statement's <i>exact</i> claim. Ask: who <b>said this</b>, not just who mentioned this word?</p></div>
+    <div class="tip"><span class="k">4</span><h3>Letters can repeat</h3><span class="h">click to open</span><p>"You may use any letter more than once." Some people get three statements and some get none. Don't use a letter just because you haven't used it yet.</p></div>
+  </div>
+  <div class="note"><b>Order of work:</b> start with the statement that has the most unusual keyword (a number, a specific thing), because it's the fastest to find. Leave vague ones (<i>"argues that research is needed"</i>) until the end.</div>
+</section>
+
+<section class="stage" data-name="Claim strength">
+  <span class="tag">Stage 2 · How strong is the claim?</span>
+  <h2>Believes ≠ has proved</h2>
+  <p class="lead">Many wrong matches (and Y/N/NG mistakes) come from the strength of the claim. Learn to hear the difference.</p>
+  <div class="scale">
+    <div><b>Proved</b>has shown, demonstrated, found, confirmed, the data show</div>
+    <div><b>Believes</b>argues, is convinced, insists, claims, in her view</div>
+    <div><b>Suggests / expects</b>suggests, may, could, expects, predicts, is likely</div>
+    <div><b>Doubts / unknown</b>too early to say, not yet confirmed, an open question, questions whether</div>
+  </div>
+  <div class="sub">WHICH LEVEL? CLICK TO ANSWER</div>
+  <div class="quick" id="claimQ"></div>
+</section>
+
+<section class="stage" data-name="Drill A">
+  <span class="tag">Stage 3 · Matching features · drill A</span>
+  <h2>Why do we sleep?</h2>
+  <div class="instr">Match each statement with the correct researcher, A–E. You may use any letter more than once.</div>
+  <div class="split">
+    <div class="passage" id="pA"></div>
+    <div class="side">
+      <div class="bar2" style="margin:0 0 10px"><button class="btn ghost" data-names="pA">Highlight all the names</button></div>
+      <div class="legend"><div class="t">LIST OF RESEARCHERS</div><div><b>A</b>Dr Helena Marsh</div><div><b>B</b>Professor Kenji Arai</div><div><b>C</b>Dr Samuel Okafor</div><div><b>D</b>Dr Ingrid Lund</div><div><b>E</b>Professor Rafael Duarte</div></div>
+      <div id="qA"></div><div class="bar2"><span class="score" id="scA"></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="stage" data-name="Drill B">
+  <span class="tag">Stage 4 · Matching features · drill B</span>
+  <h2>A car-free centre: four views</h2>
+  <div class="instr">Match each statement with the correct person, A–D. You may use any letter more than once.</div>
+  <div class="split">
+    <div class="passage" id="pB"></div>
+    <div class="side">
+      <div class="bar2" style="margin:0 0 10px"><button class="btn ghost" data-names="pB">Highlight all the names</button></div>
+      <div class="legend"><div class="t">LIST OF PEOPLE</div><div><b>A</b>Maria Kovacs</div><div><b>B</b>Tomas Berg</div><div><b>C</b>Dr Amara Nwosu</div><div><b>D</b>Peter Lind</div></div>
+      <div id="qB"></div><div class="bar2"><span class="score" id="scB"></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="stage" data-name="Quick-fire">
+  <span class="tag">Stage 5 · Paraphrase quick-fire</span>
+  <h2>Same meaning, different words</h2>
+  <p class="lead">All of these come from today's texts. Answer fast, in about 20 seconds each, the way you have to in the exam.</p>
+  <div class="quick" id="qQ"></div>
+  <div class="bar2"><span class="score" id="scQ"></span></div>
+</section>
+
+<section class="stage" data-name="Endings">
+  <span class="tag">Stage 6 · Sentence endings</span>
+  <h2>The dance of the honeybee</h2>
+  <div class="instr">Complete each sentence with the correct ending, A–I.</div>
+  <div class="split">
+    <div class="passage" id="pE"></div>
+    <div class="side">
+      <div class="legend" id="endList"></div>
+      <div id="qE"></div><div class="bar2"><span class="score" id="scE"></span></div>
+      <div class="note" style="font-size:16.5px"><b>Two filters:</b> (1) grammar, because the ending must fit the beginning (<i>"is indicated by"</i> + noun phrase); (2) meaning, because a grammatical ending can still be false. Several of the wrong endings use words from the text.</div>
+    </div>
+  </div>
+</section>
+
+<section class="stage" data-name="Completion">
+  <span class="tag">Stage 7 · Sentence completion</span>
+  <h2>Back to the bees</h2>
+  <div class="instr">Complete the sentences. Choose NO MORE THAN TWO WORDS from the passage for each answer.</div>
+  <div class="split">
+    <div class="passage" id="pE2"></div>
+    <div class="side" id="taskC"></div>
+  </div>
+</section>
+
+<section class="stage" data-name="Final mission">
+  <span class="tag">Stage 8 · Final mission · exam conditions</span>
+  <h2>City foxes</h2>
+  <div class="timerbox"><div class="clock" id="clock">12:00</div><button class="btn" id="startF">Start the timer</button><span style="color:var(--muted)">10 questions, 3 types, no feedback until you press Check. The target is 9+.</span></div>
+  <div class="split locked" id="final">
+    <div class="passage" id="pF"></div>
+    <div class="side">
+      <div class="sub">QUESTIONS 1–4 · Match each statement with the correct researcher, A–D. You may use any letter more than once.</div>
+      <div class="legend"><div><b>A</b>Dr Laura Benn</div><div><b>B</b>Professor Michael Hale</div><div><b>C</b>Dr Yuki Sato</div><div><b>D</b>Dr Owen Price</div></div>
+      <div id="f1"></div>
+      <div class="sub">QUESTIONS 5–7 · Complete each sentence with the correct ending, A–F.</div>
+      <div class="legend" id="fEnd"></div>
+      <div id="f2"></div>
+      <div class="sub">QUESTIONS 8–10 · NO MORE THAN TWO WORDS from the passage.</div>
+      <div class="gl" id="f3"></div>
+      <div class="bar2"><button class="btn" id="checkF">Check</button><span class="score" id="scF"></span></div>
+      <div class="explain" id="exF"></div>
+    </div>
+  </div>
+</section>
+
+<section class="stage" data-name="Results">
+  <span class="tag">Stage 9 · Results</span>
+  <h2>Today's scoreboard: part 2</h2>
+  <div class="res">
+    <div class="card"><table id="resT"></table></div>
+    <div class="card"><h3>Copy your results</h3><pre class="copy" id="copyT"></pre><button class="btn" id="copyB">Copy</button></div>
+  </div>
+  <div class="hw">
+    <h3>Homework</h3>
+    <ol>
+      <li>Do Matching Features drills A and B in the Reading Lab again, and send me the scores.</li>
+      <li>Find a science article in English (BBC Future, The Conversation or New Scientist) that quotes at least three experts. Write 5 Matching Features statements about it, as paraphrases, with a key on a separate page. I'll try your task next lesson.</li>
+      <li>Collect 10 "claim-strength" verbs from your reading and sort them into the four levels: proved, believes, suggests or doubts.</li>
+    </ol>
+  </div>
+</section>
+</main>
+
+<script>
+let AC;function click(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=1000;g.gain.setValueAtTime(.0001,AC.currentTime);g.gain.exponentialRampToValueAtTime(.06,AC.currentTime+.005);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+.06);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+.07)}catch(e){}}
+const stages=[...document.querySelectorAll('.stage')],dots=document.getElementById('dots');let cur=0;
+stages.forEach((s,i)=>{const b=document.createElement('button');b.textContent=i;b.title=s.dataset.name;b.onclick=()=>go(i);dots.appendChild(b)});
+function go(i){if(i<0||i>=stages.length)return;stages[cur].classList.remove('on');dots.children[cur].classList.replace('on','done');cur=i;stages[cur].classList.add('on');dots.children[cur].classList.add('on');scrollTo(0,0);click();if(stages[cur].dataset.name==='Results')results()}
+document.getElementById('prev').onclick=()=>go(cur-1);document.getElementById('next').onclick=()=>go(cur+1);
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+stages[0].classList.add('on');dots.children[0].classList.add('on');
+document.querySelectorAll('.tip').forEach(t=>t.onclick=()=>{t.classList.toggle('open');click()});
+document.querySelectorAll('[data-names]').forEach(b=>b.onclick=()=>{document.getElementById(b.dataset.names).classList.toggle('names');click()});
+const SC={};const nm=t=>`<span class="nm">${t}</span>`;
+
+function choice(host,items,opts,key,scoreId){
+  const h=document.getElementById(host);
+  h.innerHTML=items.map((it,i)=>`<div class="q" data-i="${i}"><div class="st"><i>${it.n??i+1}</i>${it.st}</div><div class="opts">${(it.opts||opts).map(o=>`<button>${o}</button>`).join('')}</div><div class="why">${it.why}</div></div>`).join('');
+  h.querySelectorAll('.q').forEach(q=>{const it=items[q.dataset.i];q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+    const r=b.textContent===it.a;b.classList.add(r?'right':'wrong');if(!r)[...q.querySelectorAll('button')].find(x=>x.textContent===it.a).classList.add('right');
+    q.classList.add('answered');q.dataset.r=r?1:0;click();
+    const all=h.querySelectorAll('.q'),d=[...all].filter(x=>x.dataset.r!==undefined),g=d.filter(x=>x.dataset.r==='1').length;
+    if(key)SC[key]=[g,all.length];if(scoreId)document.getElementById(scoreId).textContent=`${g}/${all.length}`+(d.length<all.length?` · ${d.length} answered`:'');
+  })});
+}
+
+/* claim strength */
+const LV=['Proved','Believes','Suggests','Doubts'];
+choice('claimQ',[
+ {st:'"Her experiments <em>showed</em> that students who slept recalled more."',a:'Proved',why:'<b>showed</b> means there is evidence from her data.'},
+ {st:'"She <em>is convinced</em> that the scheme has encouraged walking."',a:'Believes',why:'A strong belief, but no data. A statement saying "she proved" would be wrong.'},
+ {st:'"She <em>expects</em> to see fewer hospital admissions."',a:'Suggests',why:'This is a prediction about the future, and it is not proven.'},
+ {st:'"His results <em>have not yet been confirmed</em> in humans."',a:'Doubts',why:'The idea is still unknown for humans.'},
+ {st:'"In her view, the original function was to conserve energy."',a:'Believes',why:'"In her view" signals an opinion.'},
+ {st:'"This <em>suggests</em> that sleep must be essential."',a:'Suggests',why:'This is an interpretation, not proof.'}
+],LV,'Claim strength',null);
+
+/* Drill A */
+document.getElementById('pA').innerHTML=`<h3>Why Do We Sleep?</h3>
+<p><span class="pl">A</span>For centuries, sleep was regarded simply as a period of rest. That view began to change when ${nm('Professor Kenji Arai')} recorded the brain activity of volunteers overnight and found that, far from switching off, the sleeping brain cycles through distinct stages, some of which are almost as active as waking. ${nm('Arai')} later admitted that he had expected to find nothing of interest.</p>
+<p><span class="pl">B</span>Why the brain needs these stages remains disputed. ${nm('Dr Helena Marsh')} argues that sleep's primary role is to strengthen memories: in her experiments, students who slept after learning word lists recalled significantly more than those who stayed awake for the same period. ${nm('Dr Ingrid Lund')} accepts these findings but insists that memory is a side effect rather than the purpose of sleep. In her view, the original function was to conserve energy at times when searching for food was dangerous or unproductive.</p>
+<p><span class="pl">C</span>A third explanation came from ${nm('Dr Samuel Okafor')}, whose work on mice showed that the spaces between brain cells widen during sleep, allowing fluid to wash away waste products that build up during the day. ${nm('Okafor')} has been careful to point out that his results have not yet been confirmed in humans. ${nm('Marsh')}, however, has described the finding as the strongest evidence yet that sleep serves several purposes at once.</p>
+<p><span class="pl">D</span>${nm('Professor Rafael Duarte')} approaches the question from a different angle. Having compared sleep patterns across more than sixty animal species, he notes that some birds and dolphins can sleep with one half of the brain at a time, keeping the other half alert for predators. For ${nm('Duarte')}, this suggests that whatever sleep does must be so essential that animals have evolved remarkable ways to get it even in hostile environments. ${nm('Lund')} has questioned whether such examples tell us much about human sleep.</p>
+<p><span class="pl">E</span>On practical matters there is more agreement. ${nm('Duarte')} has warned that modern lighting delays the body's natural sleep signals, while ${nm('Okafor')} has called for school start times to be moved later, citing evidence that teenagers' body clocks shift during adolescence.</p>`;
+const AE=['A','B','C','D','E'];
+choice('qA',[
+ {st:'Sleep originally developed as a way of saving energy.',a:'D',why:'"In her view, the original function was to conserve energy". <b>her</b> = Lund, from the sentence before.'},
+ {st:'A researcher\'s own findings still need to be tested on humans.',a:'C',why:'Okafor: "his results have not yet been confirmed in humans".'},
+ {st:'A researcher was surprised by what their study revealed.',a:'B',why:'Arai "had expected to find nothing of interest", so what he found surprised him.'},
+ {st:'Sleep helps us hold on to information we have just learned.',a:'A',why:'Marsh: "strengthen memories", "recalled significantly more". <b>Trap D:</b> Lund accepts the findings but says memory is only a side effect.'},
+ {st:'Observations of animal sleep may tell us little about human sleep.',a:'D',why:'<b>Two people, one topic:</b> Duarte studied animals, but Lund "questioned whether such examples tell us much about human sleep". Her name is at the <i>end</i> of paragraph D, which is easy to miss.'},
+ {st:'Artificial lighting can upset the timing of sleep.',a:'E',why:'Paragraph E: Duarte warned that modern lighting delays sleep signals.'},
+ {st:'One discovery strongly supports the view that sleep does more than one thing.',a:'A',why:'<b>Trap C:</b> the discovery is Okafor\'s, but it is <b>Marsh</b> who calls it the strongest evidence that sleep serves several purposes.'},
+ {st:'Some creatures can rest while partly staying on guard.',a:'E',why:'Duarte: one half of the brain sleeps while the other stays "alert for predators".'},
+ {st:'Sleep enables the brain to clear away unwanted substances.',a:'C',why:'"wash away waste products" (Okafor).'}
+],AE,'Matching features A','scA');
+
+/* Drill B */
+document.getElementById('pB').innerHTML=`<h3>Car-free City Centres: Four Views</h3>
+<p>When the city of Talvik closed its historic centre to private cars three years ago, the decision divided opinion. ${nm('Maria Kovacs')}, the urban planner who led the project, says the change has transformed how people use public space: streets once filled with parked vehicles now host markets and outdoor seating. She concedes, however, that it is too early to say whether the number of visitors has risen.</p>
+<p>Economist ${nm('Tomas Berg')} is more cautious. Footfall data, he argues, can be misleading, because a busy street does not necessarily mean that people are spending more. He would like to see several years of sales figures before drawing conclusions, and warns that other cities should not copy Talvik simply because it looks attractive.</p>
+<p>For public-health researcher ${nm('Dr Amara Nwosu')}, the benefits are already measurable. Levels of nitrogen dioxide in the centre have fallen by almost a third, and she expects to see fewer hospital admissions for asthma, although she admits this has not yet been demonstrated. She is also convinced that the scheme has encouraged more people to walk and cycle.</p>
+<p>Not everyone is persuaded. ${nm('Peter Lind')}, who speaks for the local association of shop owners, claims that several businesses have closed because delivery vans can only enter the centre before ten in the morning. He accepts that the streets are more pleasant, but argues that the council failed to consult traders before the scheme was introduced.</p>
+<p style="font-size:14px;color:#8b8170">(Talvik and all the people in this text are fictional.)</p>`;
+const AD=['A','B','C','D'];
+choice('qB',[
+ {st:'It is not yet known whether more people are visiting the centre.',a:'A',why:'Kovacs "concedes… too early to say whether the number of visitors has risen". <b>She</b> still refers to Kovacs.'},
+ {st:'Limits on deliveries have damaged local businesses.',a:'D',why:'Lind: businesses closed because delivery vans can only enter before ten.'},
+ {st:'The air in the centre has become noticeably cleaner.',a:'C',why:'"nitrogen dioxide… fallen by almost a third".'},
+ {st:'Crowded streets are not proof that the local economy is doing well.',a:'B',why:'"a busy street does not necessarily mean that people are spending more".'},
+ {st:'Health benefits are predicted but have not been proven.',a:'C',why:'<b>Claim strength:</b> "expects… although she admits this has not yet been demonstrated".'},
+ {st:'Those affected were not asked for their opinions in advance.',a:'D',why:'"the council failed to consult traders before the scheme".'},
+ {st:'Other places should not adopt the idea without solid evidence.',a:'B',why:'Berg "warns that other cities should not copy Talvik simply because it looks attractive".'},
+ {st:'The way people use the streets has changed dramatically.',a:'A',why:'"transformed how people use public space". <b>Trap D:</b> Lind says the streets are "more pleasant", which is about how they feel, not how they are used.'}
+],AD,'Matching features B','scB');
+
+/* quick-fire */
+choice('qQ',[
+ {st:'She <em>concedes</em> that…',opts:['denies','admits','proves','hopes'],a:'admits',why:'concede = admit (often something against your own side).'},
+ {st:'Berg <em>is more cautious</em>.',opts:['is less certain','is more critical','is angrier','is more positive'],a:'is less certain',why:'cautious = careful, not ready to conclude.'},
+ {st:'The idea was <em>not universally accepted</em>.',opts:['nobody believed it','some people disagreed','everyone agreed','it was ignored'],a:'some people disagreed',why:'not universal = not everyone; that is not the same as "nobody".'},
+ {st:'…<em>fallen by almost a third</em>',opts:['dropped by about 30%','dropped by 3%','dropped by about 60%','rose slightly'],a:'dropped by about 30%',why:'a third ≈ 33%.'},
+ {st:'…a <em>side effect</em> rather than the purpose',opts:['main aim','secondary result','danger','cause'],a:'secondary result',why:'side effect = an extra result that was not the aim.'},
+ {st:'…even in <em>hostile environments</em>',opts:['friendly places','unfamiliar places','dangerous surroundings','crowded cities'],a:'dangerous surroundings',why:'hostile = unfriendly, dangerous.'},
+ {st:'…before <em>drawing conclusions</em>',opts:['reaching a judgement','making a sketch','starting a study','ignoring the data'],a:'reaching a judgement',why:'draw a conclusion = decide what something means.'},
+ {st:'…<em>it is too early to say</em> whether…',opts:['it is impossible to know','there is not enough evidence yet','it was predicted early','it is obvious'],a:'there is not enough evidence yet',why:'"too early" = not yet; "impossible" = never. That difference often changes a T/F/NG answer.'}
+],null,'Paraphrase quick-fire','scQ');
+
+/* bees */
+const BEE=`<h3>The Dance of the Honeybee</h3>
+<p><span class="pl">A</span>When a forager honeybee discovers a rich source of nectar, she returns to the hive and performs a curious routine on the vertical surface of the honeycomb. Known as the waggle dance, it consists of a short straight run, during which the bee vibrates her body from side to side, followed by a loop back to the starting point. The Austrian scientist Karl von Frisch, who spent decades decoding the dance, showed that it carries precise information. The angle of the straight run in relation to the vertical indicates the direction of the food in relation to the sun, while the length of the run tells other bees how far away the food is.</p>
+<p><span class="pl">B</span>Von Frisch's conclusions were not universally accepted at first. Some researchers argued that bees found food simply by following its smell, and that the dance played little part. The debate continued for years, and it was only when later experiments used robotic bees to perform artificial dances, sending recruits to locations chosen by the scientists, that most doubts were removed.</p>
+<p><span class="pl">C</span>More recent studies have revealed further subtleties. The enthusiasm of the dance, measured by the number of circuits a bee completes, reflects the quality of the food source, so that better sites attract more recruits. Dancers also adjust for the movement of the sun: a bee that dances for a long period gradually changes the angle of her runs, even though she cannot see the sky from inside the dark hive. Researchers have also found that when colonies' dances were experimentally disrupted, the colonies collected less food in some seasons than in others, suggesting that the value of the dance depends on how food is distributed in the landscape.</p>`;
+document.getElementById('pE').innerHTML=BEE;document.getElementById('pE2').innerHTML=BEE;
+const END=[['A','located food mainly through its scent.'],['B','how good the food source is.'],['C','the angle of the bee\'s straight run.'],['D','the brightness of the sun inside the hive.'],['E','varies according to how food is spread across an area.'],['F','how long the straight run lasts.'],['G','the number of bees already at the source.'],['H','artificial dancers sent bees to chosen places.'],['I','rejected the idea that bees can see colours.']];
+document.getElementById('endList').innerHTML='<div class="t">ENDINGS</div>'+END.map(([l,t])=>`<div><b>${l}</b>${t}</div>`).join('');
+choice('qE',[
+ {st:'The direction of a food source is shown by',a:'C',why:'"The angle of the straight run… indicates the direction".'},
+ {st:'The distance to the food is shown by',a:'F',why:'"the length of the run tells… how far". Length = how long it lasts. <b>Trap D:</b> the sun is mentioned, but no light gets into the dark hive.'},
+ {st:'Some scientists originally believed that bees',a:'A',why:'"found food simply by following its smell". smell = scent. <b>I</b> fits the grammar, but colours are never mentioned.'},
+ {st:'Most doubts about von Frisch\'s theory disappeared when',a:'H',why:'"robotic bees… sending recruits to locations chosen by the scientists".'},
+ {st:'The number of circuits in a dance indicates',a:'B',why:'"reflects the quality of the food source". <b>Trap G:</b> more recruits is the <i>result</i>, not what the circuits show.'},
+ {st:'How useful the dance is to a colony',a:'E',why:'"depends on how food is distributed in the landscape".'}
+],END.map(e=>e[0]),'Sentence endings','scE');
+
+/* completion */
+const norm=s=>s.toLowerCase().replace(/\s+/g,' ').replace(/^[\s.,]+|[\s.,]+$/g,'');
+const wc=s=>s.trim()?s.trim().split(/\s+/).length:0;
+const gap=(id,n)=>`<span class="gap" data-g="${id}"><span class="n">${n}</span><input autocomplete="off" spellcheck="false"><span class="warn">over limit</span><span class="fix"></span></span>`;
+function gradeGaps(prefix,ans,lim){let g=0;ans.forEach((a,i)=>{const el=document.querySelector(`[data-g="${prefix}${i}"]`),v=el.querySelector('input').value,over=wc(v)>lim,ok=!over&&a.map(norm).includes(norm(v));el.classList.toggle('over',over);el.classList.toggle('ok',ok);el.classList.toggle('bad',!ok);if(ok)g++});return g}
+function showGaps(prefix,ans){ans.forEach((a,i)=>{const el=document.querySelector(`[data-g="${prefix}${i}"]`);el.querySelector('.fix').textContent='→ '+a[0];el.classList.add('shown')})}
+const CS=[['The waggle dance is performed on the ',' of the honeycomb.',['vertical surface']],['During the straight run, the bee shakes her ',' from side to side.',['body']],['After the straight run, the bee makes a ',' to her starting point.',['loop']],['Von Frisch spent ',' working out the meaning of the dance.',['decades']],['A bee that dances for a long time adjusts for the movement of the ','.',['sun','the sun']],['Bees cannot see the sky because the hive is ',' inside.',['dark']]];
+document.getElementById('taskC').innerHTML=`<div class="gl">${CS.map((c,i)=>`<div>${i+1}. ${c[0]}${gap('c'+i,i+1)}${c[1]}</div>`).join('')}</div>
+<div class="bar2"><button class="btn" id="chkC">Check</button><button class="btn ghost" id="shwC">Show answers</button><span class="score" id="scC"></span></div>
+<div class="explain" id="exC"><b>1</b> "surface" alone is incomplete, because the text stresses that it is <i>vertical</i>. <b>2</b> "vibrates" is already paraphrased as "shakes" in the sentence, so the gap needs the noun: body. <b>5</b> "the sun" = 2 words, so it's fine. <b>6</b> The gap needs an adjective: dark.</div>`;
+document.getElementById('chkC').onclick=()=>{const g=gradeGaps('c',CS.map(c=>c[2]),2);SC['Sentence completion']=[g,CS.length];document.getElementById('scC').textContent=`${g}/${CS.length}`;click()};
+document.getElementById('shwC').onclick=()=>{showGaps('c',CS.map(c=>c[2]));document.getElementById('exC').classList.add('on');click()};
+
+/* final */
+document.getElementById('pF').innerHTML=`<h3>City Foxes</h3>
+<p><span class="pl">A</span>Over the past century, red foxes have become a familiar sight in many European cities. Dr Laura Benn, who has tracked urban foxes with GPS collars for over a decade, points out that city foxes occupy much smaller territories than their rural relatives, sometimes no larger than a few streets. This, she believes, is because food is so concentrated in urban areas: a single row of houses may provide enough discarded food and bird-feeder scraps to support a family.</p>
+<p><span class="pl">B</span>Not all researchers accept that food explains everything. Professor Michael Hale argues that the absence of predators and hunting is equally important, noting that urban foxes live longer on average than rural ones despite the dangers of traffic. Road accidents, nevertheless, remain the single largest cause of death among city foxes, a point Benn has repeatedly stressed.</p>
+<p><span class="pl">C</span>Dr Yuki Sato has studied fox behaviour rather than numbers. Her experiments with unfamiliar objects placed in gardens found that urban foxes approached them much more quickly than rural foxes did, which she interprets as evidence that city life has made the animals bolder. Sato is careful, however, to say that this boldness may be learned rather than inherited, and calls for long-term studies to settle the question.</p>
+<p><span class="pl">D</span>Public attitudes are the focus of Dr Owen Price. His surveys show that most residents enjoy seeing foxes, but a vocal minority regard them as pests. Price argues that councils should provide clear information instead of carrying out culls, which, he says, rarely reduce numbers for long because new foxes quickly move into empty territories.</p>
+<p style="font-size:14px;color:#8b8170">(The researchers in this text are fictional.)</p>`;
+const F1=[['Removing foxes only solves the problem for a short time.','D'],['Traffic is the biggest danger to urban foxes.','A'],['It is unclear whether a certain trait is passed from parents to young.','C'],['City foxes tend to live longer than country foxes.','B']];
+const FE=[['A','food is found in high concentrations.'],['B','were less cautious with new objects.'],['C','should focus on informing the public.'],['D','are rarely killed by cars.'],['E','should reduce fox numbers quickly.'],['F','avoid gardens with bird feeders.']];
+const F2=[['Urban foxes have small territories because','A'],['Sato\'s experiments showed that city foxes','B'],['Price believes that councils','C']];
+const F3=[['Benn has followed foxes using ','.',['GPS collars']],['A city fox territory may cover just a few ','.',['streets']],['Most residents like foxes, but a ',' see them as pests.',['vocal minority']]];
+const selBox=(id,i,n,st,opts)=>`<div class="q" id="${id}${i}"><div class="st"><i>${n}</i>${st}</div><div class="opts">${opts.map(o=>`<button>${o}</button>`).join('')}</div></div>`;
+document.getElementById('f1').innerHTML=F1.map((q,i)=>selBox('fa',i,i+1,q[0],AD)).join('');
+document.getElementById('fEnd').innerHTML=FE.map(([l,t])=>`<div><b>${l}</b>${t}</div>`).join('');
+document.getElementById('f2').innerHTML=F2.map((q,i)=>selBox('fb',i,i+5,q[0]+' …',FE.map(e=>e[0]))).join('');
+document.getElementById('f3').innerHTML=F3.map((c,i)=>`<div>${i+8}. ${c[0]}${gap('fc'+i,i+8)}${c[1]}</div>`).join('');
+document.querySelectorAll('#final .opts').forEach(o=>o.querySelectorAll('button').forEach(b=>b.onclick=()=>{o.querySelectorAll('button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');click()}));
+let tk=null,el=0;const fmt=s=>`${String(Math.floor(Math.abs(s)/60)).padStart(2,'0')}:${String(Math.abs(s)%60).padStart(2,'0')}`;
+document.getElementById('startF').onclick=function(){if(tk)return;this.textContent='Timer running…';document.getElementById('final').classList.remove('locked');click();const c=document.getElementById('clock');tk=setInterval(()=>{el++;const l=720-el;c.textContent=(l<0?'+':'')+fmt(l);c.classList.toggle('over',l<0)},1000)};
+document.getElementById('checkF').onclick=()=>{
+  clearInterval(tk);let g=0;
+  const mark=(id,a)=>{const q=document.getElementById(id),s=q.querySelector('.sel');q.querySelectorAll('button').forEach(b=>{b.classList.remove('right','wrong');if(b.textContent===a)b.classList.add('right')});if(s&&s.textContent===a)g++;else if(s)s.classList.add('wrong');q.querySelectorAll('button').forEach(b=>b.classList.remove('sel'))};
+  F1.forEach((q,i)=>mark('fa'+i,q[1]));F2.forEach((q,i)=>mark('fb'+i,q[1]));
+  g+=gradeGaps('fc',F3.map(c=>c[2]),2);showGaps('fc',F3.map(c=>c[2]));
+  SC['Final mission (timed)']=[g,10,fmt(el)];document.getElementById('scF').textContent=`${g}/10 · ${fmt(el)}`;
+  const ex=document.getElementById('exF');ex.classList.add('on');
+  ex.innerHTML='<b>2</b> Hale mentions traffic, but it is <i>Benn</i> who "repeatedly stressed" that it is the largest cause of death. This is the "two people, one topic" trap. <b>3</b> "learned rather than inherited" = it is unclear if it is passed from parents. <b>5</b> "concentrated" = high concentrations. <b>6</b> "approached them much more quickly" = less cautious; "bolder" is Sato\'s interpretation. <b>7</b> D and E are traps. <b>8</b> "GPS collars" = 2 words, so "collars" alone is incomplete. <b>10</b> "minority" alone loses meaning, because the text says <i>vocal</i>.';
+  click();
+};
+
+function results(){const O=['Claim strength','Matching features A','Matching features B','Paraphrase quick-fire','Sentence endings','Sentence completion','Final mission (timed)'];let a=0,b=0;
+ const rows=O.map(k=>{const s=SC[k];if(s){a+=s[0];b+=s[1]}return[k,s?`${s[0]}/${s[1]}${s[2]?' · '+s[2]:''}`:'—']});
+ document.getElementById('resT').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')+`<tr><td><b>TOTAL</b></td><td>${a}/${b}</td></tr>`;
+ document.getElementById('copyT').textContent='🦊 Matching Lab: results\nSaturday, the nineteenth of December\n\n'+rows.map(r=>`* ${r[0]}: ${r[1]}`).join('\n')+`\nTOTAL: ${a}/${b}`}
+document.getElementById('copyB').onclick=function(){navigator.clipboard.writeText(document.getElementById('copyT').textContent).then(()=>{this.textContent='Copied ✓';click()})};
+</script>
+</body>
+</html>
