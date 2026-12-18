@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diagram Lab · Lesson 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=JetBrains+Mono:wght@500;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+:root{
+  --bp:#0e2c52; --bp2:#123762; --bp3:#18457a; --grid:rgba(160,205,255,.09);
+  --line:#7fb6ff; --ink:#eef5ff; --muted:#a9c3e4; --amber:#ffc65c; --amber2:#f0a92e;
+  --paper:#fbf8f1; --pink:#1e2433; --ok:#3ecf8e; --okbg:#e3f6ec; --bad:#ff6b5a; --badbg:#fde6e2; --ng:#a99bff;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bp);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;color:var(--ink);font:19px/1.55 Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer}
+h1,h2,h3{margin:0;font-weight:900;letter-spacing:-.01em}
+.mono{font-family:"JetBrains Mono",monospace}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;padding:10px 22px;background:rgba(14,44,82,.94);border-bottom:1px solid rgba(127,182,255,.25);backdrop-filter:blur(6px)}
+.top .brand{font:800 18px "JetBrains Mono";color:var(--amber);text-decoration:none;white-space:nowrap}
+.dots{display:flex;gap:6px;flex:1;justify-content:center;flex-wrap:wrap}
+.dots button{width:34px;height:34px;border-radius:8px;border:1.5px solid rgba(127,182,255,.4);background:transparent;color:var(--muted);font:700 13px "JetBrains Mono"}
+.dots button.on{background:var(--amber);border-color:var(--amber);color:var(--bp)}
+.dots button.done{border-color:var(--ok);color:var(--ok)}
+.nav{display:flex;gap:8px}
+.nav button{border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:8px 16px;font-weight:700}
+.nav button:hover{background:var(--bp3)}
+
+main{max-width:1320px;margin:0 auto;padding:26px 24px 80px}
+.stage{display:none;animation:fade .25s ease}
+.stage.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.tag{display:inline-block;font:700 14px "JetBrains Mono";color:var(--amber);letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+.stage>h2{font-size:clamp(34px,4.4vw,54px);line-height:1.02;margin-bottom:10px}
+.lead{color:var(--muted);font-size:20px;max-width:900px;margin:0 0 22px}
+.instr{display:inline-block;background:var(--amber);color:var(--bp);font-weight:800;padding:6px 14px;border-radius:8px;margin:0 0 16px;font-size:17px}
+
+/* cover */
+.cover{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:36px;align-items:center;min-height:70vh}
+.cover h1{font-size:clamp(56px,8vw,112px);line-height:.9}
+.cover h1 span{color:var(--amber)}
+.cover .date{font:700 16px "JetBrains Mono";color:var(--line);margin-bottom:16px;letter-spacing:.06em}
+.cover p{font-size:21px;color:var(--muted);max-width:620px}
+.plan{border:1.5px dashed var(--line);border-radius:16px;padding:20px 22px;background:rgba(18,55,98,.6)}
+.plan h3{font:700 15px "JetBrains Mono";color:var(--amber);letter-spacing:.08em;margin-bottom:10px}
+.plan ol{margin:0;padding-left:24px}
+.plan li{padding:4px 0;font-size:18px}
+.plan li b{color:var(--amber)}
+
+/* results debrief */
+.debrief{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:26px}
+.card{background:var(--bp2);border:1.5px solid rgba(127,182,255,.3);border-radius:16px;padding:20px 22px}
+.card h3{font-size:22px;margin-bottom:12px}
+.bars .row{display:grid;grid-template-columns:260px 1fr 56px;gap:12px;align-items:center;padding:5px 0;font-size:16px}
+.bars .track{height:14px;background:rgba(127,182,255,.15);border-radius:99px;overflow:hidden}
+.bars .fill{height:100%;background:var(--ok);border-radius:99px}
+.bars .row.low .fill{background:var(--bad)}
+.bars .row.mid .fill{background:var(--amber)}
+.bars .row b{font:700 15px "JetBrains Mono";text-align:right}
+.big{font:900 76px/1 Archivo;color:var(--amber)}
+.mist{width:100%;border-collapse:collapse;font-size:17px}
+.mist td,.mist th{padding:8px 10px;border-bottom:1px solid rgba(127,182,255,.2);text-align:left}
+.mist th{font:700 13px "JetBrains Mono";color:var(--muted);letter-spacing:.06em}
+.mist .pat{color:var(--amber);font-weight:700}
+.targets{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.targets div{background:var(--paper);color:var(--pink);border-radius:14px;padding:16px 18px;font-size:17px}
+.targets b{display:block;font:900 22px Archivo;margin-bottom:4px;color:var(--bp)}
+
+/* strategy */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;counter-reset:s}
+.step{background:var(--bp2);border:1.5px solid rgba(127,182,255,.3);border-radius:16px;padding:18px;position:relative;cursor:pointer;min-height:220px}
+.step::before{counter-increment:s;content:counter(s);font:900 48px/1 Archivo;color:var(--amber);display:block;margin-bottom:8px}
+.step h3{font-size:22px;line-height:1.1;margin-bottom:8px}
+.step p{margin:0;color:var(--muted);font-size:16.5px;display:none}
+.step.open p{display:block}
+.step .hint{font:600 13px "JetBrains Mono";color:var(--line)}
+.step.open .hint{display:none}
+.note{margin-top:20px;background:rgba(255,198,92,.12);border-left:5px solid var(--amber);padding:14px 18px;border-radius:0 12px 12px 0;font-size:18px}
+
+/* predict */
+.predict{display:grid;gap:12px}
+.pq{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;align-items:center;background:var(--bp2);border-radius:14px;padding:14px 18px;border:1.5px solid rgba(127,182,255,.25)}
+.pq .s{font-size:21px}
+.pq .blank{display:inline-block;min-width:110px;border-bottom:3px solid var(--amber);margin:0 4px}
+.pq .ans{display:flex;gap:10px;align-items:center}
+.pq button.rv{border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:6px 14px;font-weight:700;white-space:nowrap}
+.pq .out{color:var(--amber);font-weight:700;visibility:hidden}
+.pq.shown .out{visibility:visible}
+.pq.shown button.rv{display:none}
+
+/* gap tasks: passage + task */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+.passage{background:var(--paper);color:var(--pink);border-radius:16px;padding:22px 26px;font:18.5px/1.62 "Source Serif 4",Georgia,serif;max-height:76vh;overflow:auto}
+.passage h3{font:900 26px Archivo;color:var(--bp);margin-bottom:12px}
+.passage p{margin:0 0 12px}
+.passage p .pl{font:700 14px "JetBrains Mono";color:#8a7f66;margin-right:6px}
+.passage mark{background:transparent;color:inherit;border-radius:3px;transition:background .3s}
+.passage.ev mark{background:#ffe39a;box-shadow:0 0 0 2px #ffe39a}
+.passage mark sup{display:none;font:700 11px "JetBrains Mono";color:var(--bp);margin-left:2px}
+.passage.ev mark sup{display:inline}
+.task{background:var(--bp2);border:1.5px solid rgba(127,182,255,.3);border-radius:16px;padding:18px 20px;max-height:76vh;overflow:auto}
+.task .lim{font:700 15px "JetBrains Mono";color:var(--amber);margin-bottom:12px;display:block}
+.flow{display:flex;flex-direction:column;align-items:stretch}
+.fbox{border:2px solid var(--line);border-radius:12px;padding:10px 14px;font-size:18px;background:rgba(14,44,82,.6)}
+.fbox b{color:var(--amber);font-family:"JetBrains Mono";font-size:15px;display:block;margin-bottom:2px;letter-spacing:.04em}
+.farrow{align-self:center;width:2px;height:20px;background:var(--line);position:relative;margin:2px 0 8px}
+.farrow::after{content:"";position:absolute;left:-6px;bottom:-8px;border:7px solid transparent;border-top-color:var(--line)}
+.gap{display:inline-flex;align-items:center;gap:4px;vertical-align:baseline}
+.gap .n{font:700 13px "JetBrains Mono";background:var(--amber);color:var(--bp);border-radius:6px;padding:1px 6px}
+.gap input{font:600 18px Archivo;width:170px;background:var(--ink);color:var(--bp);border:2px solid transparent;border-radius:8px;padding:3px 8px}
+.gap input:focus{outline:none;border-color:var(--amber)}
+.gap.ok input{border-color:var(--ok);background:var(--okbg)}
+.gap.bad input{border-color:var(--bad);background:var(--badbg)}
+.gap .fix{font:700 15px "JetBrains Mono";color:var(--ok);display:none}
+.gap.shown .fix{display:inline}
+.gap .warn{font:700 12px "JetBrains Mono";color:var(--bad);display:none}
+.gap.over .warn{display:inline}
+.bar2{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;align-items:center}
+.btn{border:0;background:var(--amber);color:var(--bp);font-weight:800;border-radius:10px;padding:10px 20px}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.score{font:700 18px "JetBrains Mono";color:var(--amber);margin-left:auto}
+.explain{display:none;margin-top:14px;background:rgba(127,182,255,.1);border-radius:12px;padding:12px 16px;font-size:16.5px}
+.explain.on{display:block}
+.explain li{margin:4px 0}
+.explain b{color:var(--amber)}
+
+/* diagram */
+.dia{background:#0b2546;border-radius:12px;border:1.5px solid rgba(127,182,255,.3);margin-bottom:12px}
+.dia svg{display:block;width:100%;height:auto}
+.labels{display:grid;gap:8px;font-size:17.5px}
+
+/* choice tasks */
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px}
+.rules div{background:var(--bp2);border:1.5px solid rgba(127,182,255,.3);border-radius:14px;padding:14px 16px;font-size:16.5px}
+.rules b{display:block;font:900 20px Archivo;color:var(--amber);margin-bottom:4px}
+.qlist{display:grid;gap:12px}
+.q{background:var(--bp2);border:1.5px solid rgba(127,182,255,.25);border-radius:14px;padding:14px 18px}
+.q .st{font-size:19px;margin-bottom:10px}
+.q .st i{font-style:normal;font:700 14px "JetBrains Mono";color:var(--amber);margin-right:8px}
+.q .src{font:400 17px/1.5 "Source Serif 4",serif;background:var(--paper);color:var(--pink);border-radius:10px;padding:8px 12px;margin-bottom:10px}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opts button{border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:7px 16px;font-weight:700;font-size:17px}
+.opts button:hover{background:var(--bp3)}
+.opts button.right{background:var(--ok);border-color:var(--ok);color:#06301c}
+.opts button.wrong{background:var(--bad);border-color:var(--bad);color:#3a0a04}
+.q .why{display:none;margin-top:10px;font-size:16.5px;color:var(--muted)}
+.q .why b{color:var(--ink)}
+.q.answered .why{display:block}
+.q.answered .opts button{pointer-events:none}
+
+/* headings */
+.hlist{background:var(--bp2);border:1.5px solid rgba(127,182,255,.3);border-radius:14px;padding:14px 18px;margin-bottom:14px}
+.hlist div{padding:3px 0;font-size:18px}
+.hlist b{display:inline-block;width:44px;font-family:"JetBrains Mono";color:var(--amber)}
+
+/* final */
+.timerbox{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.clock{font:700 34px "JetBrains Mono";background:var(--ink);color:var(--bp);padding:6px 16px;border-radius:12px;min-width:150px;text-align:center}
+.clock.over{background:var(--bad);color:#fff}
+.locked{filter:blur(7px);pointer-events:none;user-select:none}
+
+/* results */
+.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+.res table{width:100%;border-collapse:collapse;font-size:18px}
+.res td{padding:9px 6px;border-bottom:1px solid rgba(127,182,255,.2)}
+.res td:last-child{text-align:right;font:700 17px "JetBrains Mono";color:var(--amber)}
+pre.copy{white-space:pre-wrap;background:var(--paper);color:var(--pink);border-radius:12px;padding:14px;font:14.5px/1.5 "JetBrains Mono";max-height:300px;overflow:auto}
+.hw{background:var(--paper);color:var(--pink);border-radius:16px;padding:20px 24px;margin-top:22px}
+.hw h3{color:var(--bp);font-size:26px;margin-bottom:8px}
+.hw li{margin:6px 0;font-size:18px}
+
+@media(max-width:1000px){.split,.cover,.debrief,.res{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.rules,.targets{grid-template-columns:1fr}.bars .row{grid-template-columns:150px 1fr 48px}}
+</style>
+</head>
+<body>
+<div class="top">
+  <a class="brand" href="../../">◧ DIAGRAM LAB</a>
+  <div class="dots" id="dots"></div>
+  <div class="nav"><button id="prev">← Back</button><button id="next">Next →</button></div>
+</div>
+<main id="main">
+
+<!-- 0 COVER -->
+<section class="stage" data-name="Start">
+  <div class="cover">
+    <div>
+      <div class="date">LESSON 3 · SATURDAY, THE NINETEENTH OF DECEMBER</div>
+      <h1>Diagram <span>Lab</span></h1>
+      <p>Your Reading Lab score was 34/40, roughly band 7.5. Today we work on the weakest question type and the small traps that cost you the other marks. The aim is 37+.</p>
+    </div>
+    <div class="plan">
+      <h3>TODAY'S BLUEPRINT · 60 MIN</h3>
+      <ol>
+        <li>Debrief: your results <b>5'</b></li>
+        <li>Strategy: diagrams &amp; flow-charts <b>5'</b></li>
+        <li>Predict the gap <b>4'</b></li>
+        <li>Flow-chart: black tea <b>9'</b></li>
+        <li>Diagram: the windcatcher <b>9'</b></li>
+        <li>The word-limit trap <b>5'</b></li>
+        <li>T/F/NG &amp; Y/N/NG clinic <b>9'</b></li>
+        <li>Headings clinic <b>5'</b></li>
+        <li>Final mission (timed) <b>8'</b></li>
+        <li>Results &amp; homework <b>1'</b></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 1 DEBRIEF -->
+<section class="stage" data-name="Debrief">
+  <span class="tag">Stage 1 · Debrief</span>
+  <h2>What your results say</h2>
+  <p class="lead">A very strong base. The lost marks follow three clear patterns, and all three can be fixed.</p>
+  <div class="debrief">
+    <div class="card bars">
+      <h3>Question types (last try)</h3>
+      <div id="bars"></div>
+    </div>
+    <div class="card">
+      <h3>Full passages</h3>
+      <div style="display:flex;gap:22px;align-items:end;margin-bottom:14px"><div class="big">34<span style="font-size:36px;color:var(--muted)">/40</span></div><div style="color:var(--muted);padding-bottom:10px">≈ band 7.5<br>Passage 2 in only 3:19!</div></div>
+      <table class="mist">
+        <tr><th>Q</th><th>YOU</th><th>KEY</th><th>PATTERN</th></tr>
+        <tr><td>1</td><td>NOT GIVEN</td><td>TRUE</td><td class="pat">missed paraphrase</td></tr>
+        <tr><td>6</td><td>TRUE</td><td>NOT GIVEN</td><td class="pat">assumed too much</td></tr>
+        <tr><td>30</td><td>NOT GIVEN</td><td>NO</td><td class="pat">missed writer's view</td></tr>
+        <tr><td>11</td><td>looser</td><td>lighter, looser clothing</td><td class="pat">incomplete answer</td></tr>
+        <tr><td>17</td><td>iv</td><td>iii</td><td class="pat">heading on a detail</td></tr>
+        <tr><td>18</td><td>ix</td><td>iv</td><td class="pat">knock-on effect</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="targets">
+    <div><b>Target 1</b>Diagrams &amp; flow-charts: from 4/6 to 6/6. Learn how to find where the text describes the picture.</div>
+    <div><b>Target 2</b>NOT GIVEN: accept a paraphrase as TRUE, and never add information the text doesn't give.</div>
+    <div><b>Target 3</b>Complete answers: the whole noun phrase, within the word limit, and grammatical in the gap.</div>
+  </div>
+</section>
+
+<!-- 2 STRATEGY -->
+<section class="stage" data-name="Strategy">
+  <span class="tag">Stage 2 · Strategy</span>
+  <h2>Five moves for diagrams &amp; flow-charts</h2>
+  <p class="lead">Click each card. Say the move in your own words before you open it.</p>
+  <div class="steps">
+    <div class="step"><h3>Read the title &amp; the limit</h3><span class="hint">click to open</span><p>The title tells you which paragraph(s) to look for. Circle the limit: ONE WORD ONLY / NO MORE THAN TWO WORDS / AND/OR A NUMBER.</p></div>
+    <div class="step"><h3>Predict the gap</h3><span class="hint">click to open</span><p>Noun, adjective, verb, number? Singular or plural? What sort of thing: a material, a place, a part, a colour?</p></div>
+    <div class="step"><h3>Follow the order</h3><span class="hint">click to open</span><p>Flow-charts go in text order. Diagram labels usually do too, but they are often spread across one or two paragraphs. Find the label words that are given first, because they are your anchors.</p></div>
+    <div class="step"><h3>Copy, don't create</h3><span class="hint">click to open</span><p>The answer is always words from the text, copied exactly, with the same spelling and word form. Never use a synonym of your own.</p></div>
+    <div class="step"><h3>Read it back</h3><span class="hint">click to open</span><p>Read the whole sentence with your answer inside. Is it grammatical? Is it complete (<i>cell walls</i>, not <i>cell</i>)? Is it inside the limit?</p></div>
+  </div>
+  <div class="note"><b>Why you lost 2 marks here:</b> diagram labels are short and use different words from the text, e.g. <i>"vent"</i> in the diagram but <i>"opening"</i> in the passage. Match <u>what the thing does or where it is</u>, not the word itself.</div>
+</section>
+
+<!-- 3 PREDICT -->
+<section class="stage" data-name="Predict">
+  <span class="tag">Stage 3 · Warm-up</span>
+  <h2>Predict the gap — no text yet!</h2>
+  <p class="lead">For each label, say what kind of word is missing and guess a possible answer. Then reveal.</p>
+  <div class="predict" id="predict"></div>
+</section>
+
+<!-- 4 FLOW-CHART -->
+<section class="stage" data-name="Flow-chart">
+  <span class="tag">Stage 4 · Flow-chart completion</span>
+  <h2>From bush to cup</h2>
+  <div class="instr">Complete the flow-chart. Choose NO MORE THAN TWO WORDS from the passage for each answer.</div>
+  <div class="split" id="task-tea"></div>
+</section>
+
+<!-- 5 DIAGRAM -->
+<section class="stage" data-name="Diagram">
+  <span class="tag">Stage 5 · Diagram label completion</span>
+  <h2>The windcatcher</h2>
+  <div class="instr">Label the diagram. Choose ONE WORD ONLY from the passage for each answer.</div>
+  <div class="split" id="task-wind"></div>
+</section>
+
+<!-- 6 WORD LIMIT -->
+<section class="stage" data-name="Word limit">
+  <span class="tag">Stage 6 · The word-limit trap</span>
+  <h2>Complete, exact, inside the limit</h2>
+  <p class="lead">Remember Q11? <i>"looser"</i> lost the mark, because the answer was <i>"lighter, looser clothing"</i>. Choose the only correct answer each time.</p>
+  <div class="rules">
+    <div><b>Whole phrase</b>Take the head noun and every word that is needed with it: <i>cell walls</i>, not <i>cell</i>.</div>
+    <div><b>Count carefully</b>Articles count. A hyphenated word = 1. A number = 1 (written in figures).</div>
+    <div><b>Exact form</b>Same spelling, same singular/plural, no synonyms. It must fit the grammar of the gap.</div>
+  </div>
+  <div class="qlist" id="limitQ"></div>
+  <div class="bar2"><span class="score" id="sc-limit"></span></div>
+</section>
+
+<!-- 7 TFNG / YNNG -->
+<section class="stage" data-name="T/F/NG clinic">
+  <span class="tag">Stage 7 · T/F/NG &amp; Y/N/NG clinic</span>
+  <h2>The three questions that cost you marks</h2>
+  <div class="rules">
+    <div><b>Q1-type: synonym blindness</b>If the statement means the same as the text but uses different words, the answer is still TRUE. Check meaning, not words.</div>
+    <div><b>Q6-type: over-thinking</b>If the text says <i>"a major source"</i>, that doesn't mean <i>"most"</i>. Don't add extra steps of your own: if the text doesn't say it, it's NOT GIVEN.</div>
+    <div><b>Q30-type: hidden opinions</b>Writers disagree softly: <i>"only half true"</i>, <i>"it would be a mistake to…"</i>. That's a NO, not NOT GIVEN.</div>
+  </div>
+  <div class="split">
+    <div class="passage" id="p-stink"></div>
+    <div><div class="instr" style="margin-bottom:10px">TRUE / FALSE / NOT GIVEN</div><div class="qlist" id="tfQ"></div></div>
+  </div>
+  <div class="split" style="margin-top:26px">
+    <div class="passage" id="p-rewild"></div>
+    <div><div class="instr" style="margin-bottom:10px">YES / NO / NOT GIVEN (the writer's views)</div><div class="qlist" id="ynQ"></div></div>
+  </div>
+  <div class="bar2"><span class="score" id="sc-tf"></span></div>
+</section>
+
+<!-- 8 HEADINGS -->
+<section class="stage" data-name="Headings">
+  <span class="tag">Stage 8 · Headings clinic</span>
+  <h2>Main idea, not a single word</h2>
+  <p class="lead">The trap headings repeat a detail or a word from the paragraph. The right heading sums up the <b>whole</b> paragraph. There are more headings than paragraphs.</p>
+  <div class="split">
+    <div class="passage" id="p-lang"></div>
+    <div>
+      <div class="hlist" id="hlist"></div>
+      <div class="qlist" id="hQ"></div>
+      <div class="bar2"><span class="score" id="sc-head"></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 FINAL -->
+<section class="stage" data-name="Final mission">
+  <span class="tag">Stage 9 · Final mission · exam conditions</span>
+  <h2>Second life for a bottle</h2>
+  <div class="timerbox"><div class="clock" id="clock">08:00</div><button class="btn" id="startFinal">Start the timer</button><span style="color:var(--muted)">The text opens when the timer starts. Your target is 8/8 in under 8 minutes.</span></div>
+  <div class="instr">Complete the flow-chart. Choose NO MORE THAN TWO WORDS AND/OR A NUMBER from the passage for each answer.</div>
+  <div class="split locked" id="task-glass"></div>
+</section>
+
+<!-- 10 RESULTS -->
+<section class="stage" data-name="Results">
+  <span class="tag">Stage 10 · Results</span>
+  <h2>Today's scoreboard</h2>
+  <div class="res">
+    <div class="card"><table id="resTable"></table></div>
+    <div class="card"><h3>Copy your results</h3><pre class="copy" id="copyText"></pre><button class="btn" id="copyBtn">Copy</button></div>
+  </div>
+  <div class="hw">
+    <h3>Homework</h3>
+    <ol>
+      <li>Find a short text (about 200 words) that describes a process: how chocolate, a pencil or paper is made, for example. Turn it into an IELTS flow-chart with <b>6 gaps</b> and a word limit. Write the answer key on a separate page. I'll do your task next lesson, and you'll mark me.</li>
+      <li>Write down every TRUE/FALSE/NOT GIVEN or YES/NO/NOT GIVEN mistake you make this week with one line: <i>"I chose ___ because ___, but the text actually says ___."</i></li>
+      <li>Do the Diagram &amp; Flow-chart drill in the Reading Lab again and send me the score.</li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<script>
+/* ---------- sound: soft click ---------- */
+let AC;
+function click(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=1100;g.gain.setValueAtTime(0.0001,AC.currentTime);g.gain.exponentialRampToValueAtTime(0.06,AC.currentTime+0.005);g.gain.exponentialRampToValueAtTime(0.0001,AC.currentTime+0.06);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+0.07);}catch(e){}}
+
+/* ---------- navigation ---------- */
+const stages=[...document.querySelectorAll('.stage')];
+const dots=document.getElementById('dots');
+let cur=0;
+stages.forEach((s,i)=>{const b=document.createElement('button');b.textContent=i;b.title=s.dataset.name;b.onclick=()=>go(i);dots.appendChild(b);});
+function go(i){if(i<0||i>=stages.length)return;stages[cur].classList.remove('on');dots.children[cur].classList.remove('on');dots.children[cur].classList.add('done');cur=i;stages[cur].classList.add('on');dots.children[cur].classList.add('on');window.scrollTo(0,0);click();if(stages[cur].dataset.name==='Results')renderResults();}
+document.getElementById('prev').onclick=()=>go(cur-1);
+document.getElementById('next').onclick=()=>go(cur+1);
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1);});
+stages[0].classList.add('on');dots.children[0].classList.add('on');
+
+const SCORES={};
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+
+/* ---------- debrief bars ---------- */
+const R=[['Paraphrase Radar',10,10],['T/F/NG',7,7],['Y/N/NG',5,6],['Multiple Choice',6,6],['Matching Information',6,6],['Matching Headings',5,5],['Matching Features',14,17],['Sentence Endings',4,5],['Sentence Completion',6,7],['Summary/Notes/Table',10,11],['Diagram & Flow-chart',4,6],['Short-answer',7,7]];
+document.getElementById('bars').innerHTML=R.map(([n,a,b])=>{const p=a/b;return `<div class="row ${p<.75?'low':p<.9?'mid':''}"><span>${n}</span><div class="track"><div class="fill" style="width:${p*100}%"></div></div><b>${a}/${b}</b></div>`}).join('');
+
+/* ---------- strategy cards ---------- */
+document.querySelectorAll('.step').forEach(s=>s.onclick=()=>{s.classList.toggle('open');click();});
+
+/* ---------- predict ---------- */
+const PRED=[
+ ['Leaves are dried on long metal','','plural noun: a piece of equipment (racks? trays?)'],
+ ['The temperature is kept at','°C','number'],
+ ['Air enters through small','in the roof','plural noun: a part (holes? vents?)'],
+ ['The mixture is heated until it becomes','','adjective or noun: a state (liquid? soft?)'],
+ ['Water is pumped from an underground','','singular noun: a place or container (tank? well?)'],
+ ['Finally, the bottles are','slowly','past participle verb (cooled? dried?)']
+];
+document.getElementById('predict').innerHTML=PRED.map(([a,b,c])=>`<div class="pq"><div class="s">${a} <span class="blank"></span> ${b}</div><div class="ans"><button class="rv">Reveal</button><span class="out">${c}</span></div></div>`).join('');
+document.querySelectorAll('.pq .rv').forEach(b=>b.onclick=()=>{b.closest('.pq').classList.add('shown');click();});
+
+/* ---------- gap-fill engine ---------- */
+const norm=s=>s.toLowerCase().replace(/[’']/g,"'").replace(/\s*°\s*c/g,'°c').replace(/\s+/g,' ').replace(/^[\s.,;]+|[\s.,;]+$/g,'');
+const wc=s=>s.trim()?s.trim().split(/\s+/).length:0;
+function gapHTML(id,n){return `<span class="gap" data-g="${id}"><span class="n">${n}</span><input autocomplete="off" spellcheck="false"><span class="warn">over limit</span><span class="fix"></span></span>`;}
+function buildGapTask(cfg){
+  const host=document.getElementById(cfg.host);
+  const ps=cfg.passage.map((p,i)=>`<p><span class="pl">${String.fromCharCode(65+i)}</span>${p}</p>`).join('');
+  let task=cfg.task.replace(/\{(\d+)\}/g,(m,n)=>gapHTML(cfg.key+n,n));
+  host.innerHTML=`<div class="passage" id="${cfg.key}-p"><h3>${cfg.title}</h3>${ps}</div><div class="task"><span class="lim">${cfg.limitText}</span>${task}<div class="bar2"><button class="btn chk">Check</button><button class="btn ghost shw">Show answers + evidence</button><span class="score"></span></div><div class="explain"><ul>${cfg.explain.map(e=>`<li>${e}</li>`).join('')}</ul></div></div>`;
+  const pass=host.querySelector('.passage'),sc=host.querySelector('.score');
+  host.querySelector('.chk').onclick=()=>{
+    let got=0;
+    cfg.answers.forEach((acc,i)=>{
+      const g=host.querySelector(`[data-g="${cfg.key}${i+1}"]`),v=g.querySelector('input').value;
+      const over=wc(v.replace(/°c/i,''))>cfg.limit;
+      const ok=!over&&acc.map(norm).includes(norm(v));
+      g.classList.toggle('over',over);g.classList.toggle('ok',ok);g.classList.toggle('bad',!ok);if(ok)got++;
+    });
+    sc.textContent=`${got}/${cfg.answers.length}`;SCORES[cfg.name]=[got,cfg.answers.length];click();
+    if(cfg.onCheck)cfg.onCheck();
+  };
+  host.querySelector('.shw').onclick=()=>{
+    cfg.answers.forEach((acc,i)=>{const g=host.querySelector(`[data-g="${cfg.key}${i+1}"]`);g.querySelector('.fix').textContent='→ '+acc[0];g.classList.add('shown');});
+    pass.classList.add('ev');host.querySelector('.explain').classList.add('on');click();
+  };
+}
+const ev=(n,t)=>`<mark>${t}<sup>${n}</sup></mark>`;
+
+/* ---------- 4. black tea ---------- */
+buildGapTask({host:'task-tea',key:'tea',name:'Flow-chart: black tea',limit:2,limitText:'NO MORE THAN TWO WORDS',title:'From Bush to Cup: How Black Tea Is Made',
+passage:[
+`All true teas come from a single species, <i>Camellia sinensis</i>, yet the black tea sold in supermarkets differs enormously from green or white tea because of what happens in the factory. The process begins on the estate, where pickers remove only the top two leaves and a ${ev(1,'bud')} from each shoot, a practice known as "fine plucking". Coarser plucking increases the harvest but produces a harsher flavour, so premium estates accept lower yields.`,
+`On arrival at the factory, the fresh leaf is spread in thin layers on long ${ev(2,'troughs')} through which warm air is blown. This stage, called withering, lasts between twelve and eighteen hours and removes roughly a third of the leaf's ${ev(3,'moisture')}. The leaf becomes soft and pliable, which is essential, since brittle leaves would shatter in the next stage.`,
+`The withered leaf is then rolled. Traditionally this was done by hand, but today machines twist the leaves, breaking their ${ev(4,'cell walls')} and releasing the juices and enzymes inside. Many large producers now use a method called CTC (crush, tear, curl), which cuts the leaf into ${ev(5,'tiny granules')} ideal for tea bags.`,
+`The most important stage follows. The rolled leaf is laid out in a cool, humid room for oxidation, during which the enzymes react with oxygen in the air. The leaf gradually changes colour from green to a ${ev(6,'copper brown')}, and its characteristic flavour develops. Tea masters judge the right moment largely by ${ev(7,'smell')}; stopping too early leaves the tea grassy, while stopping too late makes it flat.`,
+`To halt oxidation, the leaf passes through hot-air dryers in a process known as firing, which reduces moisture to about three per cent and turns the leaf black. Finally, the dried tea is sorted by passing it over vibrating ${ev(8,'screens')} of different mesh sizes, and is graded according to leaf size: whole leaves are reserved for loose tea, while the smallest particles, called "dust", go into tea bags.`],
+task:`<div class="flow">
+<div class="fbox"><b>PLUCKING</b>Only two leaves and a {1} are taken from each shoot.</div><div class="farrow"></div>
+<div class="fbox"><b>WITHERING · 12–18 HOURS</b>Leaf is spread on {2} with warm air.<br>About one third of its {3} is lost.</div><div class="farrow"></div>
+<div class="fbox"><b>ROLLING</b>Machines break the {4} of the leaf.<br>The CTC method produces {5} for tea bags.</div><div class="farrow"></div>
+<div class="fbox"><b>OXIDATION · COOL, HUMID ROOM</b>Leaf turns from green to {6}.<br>The end of this stage is judged mainly by {7}.</div><div class="farrow"></div>
+<div class="fbox"><b>FIRING</b>Hot-air dryers: moisture falls to about 3%.</div><div class="farrow"></div>
+<div class="fbox"><b>SORTING</b>Tea is passed over vibrating {8} and graded by size.</div></div>`,
+answers:[['bud'],['troughs','long troughs'],['moisture'],['cell walls'],['tiny granules','granules'],['copper brown','copper-brown'],['smell'],['screens']],
+explain:['<b>2</b> "long troughs" is also fine (2 words). "trough" (singular) is wrong: the text says <i>troughs</i>.','<b>4</b> "cell" alone is incomplete. Machines break <i>walls</i>, not "a cell". This is the Q11 trap!','<b>6</b> "brown" alone loses information. The text gives the colour as <i>copper brown</i>.','<b>7</b> The flow-chart says <i>"judged mainly by"</i> and the text says <i>"largely by"</i>. That paraphrase is your anchor.']
+});
+
+/* ---------- 5. windcatcher ---------- */
+const WIND_SVG=`<div class="dia"><svg viewBox="0 0 760 520" font-family="Archivo" font-size="15">
+<defs><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#5cc8ff"/></marker><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#ff8a6b"/></marker></defs>
+<line x1="0" y1="380" x2="760" y2="380" stroke="#7fb6ff" stroke-width="2"/>
+<!-- courtyard -->
+<circle cx="70" cy="300" r="34" fill="none" stroke="#3ecf8e" stroke-width="2"/><line x1="70" y1="334" x2="70" y2="380" stroke="#3ecf8e" stroke-width="3"/>
+<!-- house -->
+<rect x="150" y="220" width="420" height="160" fill="rgba(127,182,255,.08)" stroke="#7fb6ff" stroke-width="5"/>
+<!-- tower -->
+<rect x="330" y="40" width="110" height="180" fill="rgba(127,182,255,.08)" stroke="#7fb6ff" stroke-width="3"/>
+<line x1="385" y1="50" x2="385" y2="235" stroke="#ffc65c" stroke-width="3" stroke-dasharray="6 4"/>
+<rect x="326" y="62" width="8" height="58" fill="#0b2546"/><rect x="436" y="62" width="8" height="58" fill="#0b2546"/>
+<line x1="330" y1="62" x2="330" y2="120" stroke="#0b2546" stroke-width="5"/><line x1="440" y1="62" x2="440" y2="120" stroke="#0b2546" stroke-width="5"/>
+<!-- airflows -->
+<path d="M230,90 L325,90" stroke="#5cc8ff" stroke-width="4" fill="none" marker-end="url(#ab)"/>
+<text x="200" y="78" fill="#5cc8ff" font-weight="800">WIND</text>
+<path d="M357,95 L357,300 L250,300" stroke="#5cc8ff" stroke-width="4" fill="none" marker-end="url(#ab)"/>
+<path d="M500,330 L412,330 L412,90 L470,90" stroke="#ff8a6b" stroke-width="4" fill="none" marker-end="url(#ar)"/>
+<text x="472" y="78" fill="#ff8a6b" font-weight="700">warm air out</text>
+<text x="210" y="290" fill="#cfe4ff">cool room</text>
+<!-- basement pool -->
+<rect x="300" y="380" width="200" height="70" fill="rgba(127,182,255,.06)" stroke="#7fb6ff" stroke-width="2"/>
+<path d="M310,425 q12,-8 24,0 t24,0 t24,0 t24,0 t24,0 t24,0 t24,0 t24,0" stroke="#5cc8ff" stroke-width="3" fill="none"/>
+<!-- qanat -->
+<rect x="20" y="478" width="720" height="22" rx="11" fill="none" stroke="#5cc8ff" stroke-width="2"/>
+<path d="M60,489 L700,489" stroke="#5cc8ff" stroke-width="2" stroke-dasharray="10 8" marker-end="url(#ab)"/>
+<text x="30" y="470" fill="#9fd3ff" font-size="13">water from distant mountains →</text>
+<!-- courtyard air -->
+<path d="M110,350 L200,350" stroke="#5cc8ff" stroke-width="3" fill="none" stroke-dasharray="7 5" marker-end="url(#ab)"/>
+<!-- number badges -->
+<g font-family="JetBrains Mono" font-weight="700" font-size="15">
+<g><circle cx="300" cy="60" r="15" fill="#ffc65c"/><text x="300" y="65" text-anchor="middle" fill="#0e2c52">1</text><line x1="314" y1="66" x2="328" y2="80" stroke="#ffc65c" stroke-width="2"/></g>
+<g><circle cx="385" cy="22" r="15" fill="#ffc65c"/><text x="385" y="27" text-anchor="middle" fill="#0e2c52">2</text></g>
+<g><circle cx="470" cy="130" r="15" fill="#ffc65c"/><text x="470" y="135" text-anchor="middle" fill="#0e2c52">3</text></g>
+<g><circle cx="540" cy="420" r="15" fill="#ffc65c"/><text x="540" y="425" text-anchor="middle" fill="#0e2c52">4</text><line x1="525" y1="420" x2="502" y2="420" stroke="#ffc65c" stroke-width="2"/></g>
+<g><circle cx="740" cy="460" r="15" fill="#ffc65c"/><text x="740" y="465" text-anchor="middle" fill="#0e2c52">5</text></g>
+<g><circle cx="70" cy="248" r="15" fill="#ffc65c"/><text x="70" y="253" text-anchor="middle" fill="#0e2c52">6</text></g>
+<g><circle cx="600" cy="300" r="15" fill="#ffc65c"/><text x="600" y="305" text-anchor="middle" fill="#0e2c52">7</text><line x1="585" y1="300" x2="572" y2="300" stroke="#ffc65c" stroke-width="2"/></g>
+</g></svg></div>`;
+buildGapTask({host:'task-wind',key:'wind',name:'Diagram: windcatcher',limit:1,limitText:'ONE WORD ONLY',title:'The Windcatcher: Ancient Air Conditioning',
+passage:[
+`For more than two thousand years, builders in the hot, dry regions of Iran and the Persian Gulf have cooled houses without electricity by means of the windcatcher, or <i>badgir</i>. Seen from the street, a windcatcher looks like a tall chimney rising above the roof, but it works in the opposite way: instead of letting smoke out, it brings air in.`,
+`Near the top of the tower are a number of tall, narrow ${ev(1,'openings')} facing different directions. Inside, the shaft is divided by vertical walls called ${ev(2,'partitions')}, which separate it into several channels. Whichever opening faces the wind catches the breeze and pushes it down one channel into the building, while the openings on the ${ev(3,'sheltered')} side allow warm air to escape upwards through the other channels.`,
+`The descending air enters a room at the base of the tower, often the coolest in the house, where families would rest during the hottest hours of the day. In the most sophisticated designs, the air first passes over a pool of water in the ${ev(4,'basement')}, or over an underground canal known as a ${ev(5,'qanat')}, which carries water from distant mountains. As some of the water evaporates, it absorbs heat, lowering the air temperature by as much as ten degrees.`,
+`Even on days with no wind, the tower is not useless. The sun heats the walls of the tower's upper section, warming the air inside; because warm air rises, it flows out through the openings and draws cooler air from the ${ev(6,'courtyard')} into the house, the same principle that makes a chimney work. Thick ${ev(7,'mud-brick')} walls, which store heat by day and release it at night, add to the effect.`],
+task:WIND_SVG+`<div class="labels">
+<div>1 · narrow {1} near the top, facing different directions</div>
+<div>2 · vertical {2} split the shaft into channels</div>
+<div>3 · warm air leaves on the {3} side</div>
+<div>4 · pool of water in the {4}</div>
+<div>5 · underground canal (a {5})</div>
+<div>6 · no wind: cooler air pulled in from the {6}</div>
+<div>7 · thick {7} walls store heat by day</div></div>`,
+answers:[['openings'],['partitions'],['sheltered'],['basement'],['qanat'],['courtyard'],['mud-brick','mudbrick']],
+explain:['<b>3</b> The diagram says <i>leaves</i>, the text says <i>escape</i>. Match the function. "warm" is already in the label, so it can\'t be the answer.','<b>5</b> "canal" is already given in the label. The gap needs the <i>name</i>: qanat.','<b>7</b> A hyphenated word counts as ONE word, so "mud-brick" is fine. "mud" or "brick" alone is incomplete.','<b>Order check:</b> labels 1–3 come from paragraph B, 4–5 from C, and 6–7 from D, so they follow the text order.']
+});
+
+/* ---------- choice engine ---------- */
+function buildChoice(hostId,items,scoreKey,scoreEl,optsDefault){
+  const host=document.getElementById(hostId);
+  host.innerHTML=items.map((it,i)=>`<div class="q" data-i="${i}">${it.src?`<div class="src">${it.src}</div>`:''}<div class="st"><i>${it.n||i+1}</i>${it.st}</div><div class="opts">${(it.opts||optsDefault).map(o=>`<button>${o}</button>`).join('')}</div><div class="why">${it.why}</div></div>`).join('');
+  host.querySelectorAll('.q').forEach(q=>{const it=items[q.dataset.i];q.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{
+    const right=b.textContent===it.a;b.classList.add(right?'right':'wrong');
+    if(!right)[...q.querySelectorAll('.opts button')].find(x=>x.textContent===it.a).classList.add('right');
+    q.classList.add('answered');q.dataset.res=right?1:0;click();
+    const all=document.querySelectorAll(scoreEl.sel);const done=[...all].filter(x=>x.dataset.res!==undefined);const got=done.filter(x=>x.dataset.res==='1').length;
+    SCORES[scoreKey]=[got,all.length];document.getElementById(scoreEl.id).textContent=`${got}/${all.length}`+(done.length<all.length?` · ${done.length} answered`:'');
+  });});
+}
+
+/* ---------- 6. word limit ---------- */
+buildChoice('limitQ',[
+ {src:'…the council encouraged residents to wear lighter, looser clothing in summer.',st:'Residents were advised to wear ______ in summer. <b>(NO MORE THAN THREE WORDS)</b>',opts:['looser','looser clothing','lighter, looser clothing','lighter clothing'],a:'lighter, looser clothing',why:'<b>Your Q11.</b> "wear looser" is not grammatical, because <i>wear</i> needs a noun. And "looser clothing" leaves out <i>lighter</i>, which is half the advice. When the limit lets you include the whole phrase, take it.'},
+ {src:'…machines twist the leaves, breaking their cell walls…',st:'Machines break the leaf\'s ______. <b>(NO MORE THAN TWO WORDS)</b>',opts:['cell','cell walls','the cell walls','walls'],a:'cell walls',why:'"the cell walls" is 3 words. "cell" and "walls" are both incomplete.'},
+ {src:'The museum attracts around 40,000 visitors a year.',st:'The museum receives about ______ visitors annually. <b>(ONE WORD AND/OR A NUMBER)</b>',opts:['40,000','around 40,000','forty thousand','40,000 visitors'],a:'40,000',why:'"about" is already in the sentence, and "visitors" comes after the gap. A number in figures counts as one item. "forty thousand" is two words.'},
+ {src:'Engineers chose a lightweight, water-resistant material.',st:'The material chosen was both light and ______. <b>(ONE WORD ONLY)</b>',opts:['resistant','water-resistant','waterproof','water resistant'],a:'water-resistant',why:'Hyphenated = one word. "waterproof" is a synonym of your own, and synonyms are never accepted.'},
+ {src:'Several species of migratory birds rest on the island each spring.',st:'The island is a resting place for migratory ______. <b>(ONE WORD ONLY)</b>',opts:['bird','birds','species','flocks'],a:'birds',why:'Copy the exact form. The text says <i>birds</i> (plural), and that is also what fits the sentence.'},
+ {src:'Early settlers survived on dried fish and wild berries.',st:'Settlers ate ______ and wild berries. <b>(NO MORE THAN TWO WORDS)</b>',opts:['fish','dried fish','dry fish','the dried fish'],a:'dried fish',why:'"fish" loses key information, and "dry fish" changes the word form. Copy exactly what the text says.'}
+],'Word-limit trap',{sel:'#limitQ .q',id:'sc-limit'});
+
+/* ---------- 7. TFNG / YNNG ---------- */
+document.getElementById('p-stink').innerHTML=`<h3>The Great Stink</h3><p>In the hot summer of 1858, the smell from the River Thames in London became so unbearable that the period became known as the Great Stink. For decades, the city's sewage had flowed directly into the river, which was also a major source of drinking water. Parliament, whose building stands beside the Thames, had its curtains soaked in chemicals in an attempt to block the odour, and within weeks politicians approved funding for a new sewer system.</p><p>The engineer Joseph Bazalgette designed a network of intercepting sewers that carried waste eastwards, away from the centre, before releasing it into the river further downstream. Construction took around sixteen years and required over 300 million bricks. Bazalgette deliberately made the pipes considerably wider than the population of the time required, reasoning that the city would continue to grow. The system is often credited with ending cholera outbreaks in central London, although the last serious outbreak, in 1866, struck an eastern district that had not yet been connected.</p>`;
+const TF=['TRUE','FALSE','NOT GIVEN'],YN=['YES','NO','NOT GIVEN'];
+buildChoice('tfQ',[
+ {st:'Lawmakers responded quickly to the problem by agreeing to pay for new infrastructure.',a:'TRUE',why:'<b>Q1-type.</b> lawmakers = politicians · quickly = within weeks · agreeing to pay for = approved funding · infrastructure = sewer system. Every word is different, but the meaning is the same.'},
+ {st:'Most Londoners at the time obtained their drinking water from the Thames.',a:'NOT GIVEN',why:'<b>Q6-type.</b> The text says "a major source", not "the main source" or "most people". Don\'t turn <i>major</i> into <i>most</i>.'},
+ {st:'Waste from the new sewers entered the river at a point outside the city centre.',a:'TRUE',why:'"carried waste eastwards, away from the centre, before releasing it into the river further downstream".'},
+ {st:'Bazalgette was the only engineer to propose a design for the new system.',a:'NOT GIVEN',why:'Other engineers are never mentioned. Not mentioned is not the same as false.'},
+ {st:'The sewer pipes were built larger than was necessary at the time.',a:'TRUE',why:'"considerably wider than the population of the time required".'},
+ {st:'The 1866 outbreak affected an area that was already part of the new system.',a:'FALSE',why:'"an eastern district that had <b>not yet</b> been connected". That is a direct contradiction.'}
+],'T/F/NG & Y/N/NG',{sel:'#tfQ .q, #ynQ .q',id:'sc-tf'},TF);
+
+document.getElementById('p-rewild').innerHTML=`<h3>Is Rewilding a Cheap Win?</h3><p>Urban rewilding, which means letting parts of parks and road verges return to a wilder state, is often presented as a cheap win for cities. In my view, this is only half true. Uncut grass and wildflowers certainly cost less to maintain than lawns, and the benefits for insects are well documented. Yet councils that simply stop mowing, without explaining why, frequently face complaints that areas look neglected, and some have reversed their policies within a single season.</p><p>The problem, then, is not ecological but social. Residents are far more willing to accept untidy-looking spaces when a neat, mown strip is kept along the edges, signalling that the wildness is intentional. It would be a mistake to treat rewilding as a substitute for well-designed parks; it works best as one part of them. Whether rewilded areas can also reduce urban temperatures significantly remains, to my mind, an open question that deserves far more research.</p>`;
+buildChoice('ynQ',[
+ {n:7,st:'Urban rewilding is as inexpensive and beneficial as many people claim.',a:'NO',why:'<b>Q30-type.</b> "In my view, this is <b>only half true</b>." The writer disagrees with the popular claim, so the answer is NO.'},
+ {n:8,st:'Wildflower areas require less upkeep than lawns.',a:'YES',why:'"cost less to maintain" = require less upkeep.'},
+ {n:9,st:'Most councils that have tried rewilding have abandoned it.',a:'NOT GIVEN',why:'The text says "<b>some</b> have reversed their policies". Nothing is said about most councils.'},
+ {n:10,st:'The main obstacle to rewilding is how the public perceives it.',a:'YES',why:'"The problem, then, is not ecological but <b>social</b>", and then residents\' reactions are described.'},
+ {n:11,st:'Rewilding should replace traditional park design.',a:'NO',why:'"It would be a mistake to treat rewilding as a substitute". That is a polite but clear NO.'},
+ {n:12,st:'Rewilded areas have little effect on city temperatures.',a:'NOT GIVEN',why:'The writer calls it "an open question", with no view either way. It\'s tempting to choose NO here, but it\'s NOT GIVEN.'}
+],'T/F/NG & Y/N/NG',{sel:'#tfQ .q, #ynQ .q',id:'sc-tf'},YN);
+
+/* ---------- 8. headings ---------- */
+const HEAD=[['i','Evidence that decline can be reversed'],['ii','A Pacific language with an unusual vocabulary'],['iii','The scale of a quiet crisis'],['iv','Economic forces behind the shift'],['v','Technology as a tool for recording dying languages'],['vi','Knowledge that vanishes with a language'],['vii','Parents\' deliberate rejection of their own language']];
+document.getElementById('hlist').innerHTML='<div style="font:700 14px JetBrains Mono;color:var(--muted);margin-bottom:6px">LIST OF HEADINGS</div>'+HEAD.map(([r,t])=>`<div><b>${r}</b>${t}</div>`).join('');
+document.getElementById('p-lang').innerHTML=`<h3>Losing Our Words</h3>
+<p><span class="pl">A</span>Of the roughly 7,000 languages spoken today, linguists estimate that around 40 per cent are endangered, many with fewer than a thousand speakers. Some disappear suddenly when their last fluent speaker dies; far more fade gradually over several generations as parents stop passing them on to their children.</p>
+<p><span class="pl">B</span>The reasons are rarely a matter of choice alone. Families who move to cities in search of work find that a dominant national language offers access to schools, jobs and government services, and children quickly learn that their parents' tongue carries little prestige in the wider world.</p>
+<p><span class="pl">C</span>What is lost is not simply a set of words. Languages encode detailed knowledge about local plants, weather patterns and navigation that may exist nowhere else. One Pacific language, for instance, has a rich set of terms for different types of ocean swell, which once guided sailors between islands.</p>
+<p><span class="pl">D</span>Revival is difficult, but it is not impossible. Hebrew, which had not been used as an everyday language for many centuries, now has millions of native speakers, and Welsh, Māori and Hawaiian have all grown thanks to immersion schools where young children are taught entirely in the language.</p>`;
+const ROM=HEAD.map(h=>h[0]);
+buildChoice('hQ',[
+ {n:'A',st:'Paragraph A',a:'iii',why:'The numbers (7,000 and 40%) and the words "endangered" and "fade" all describe the <b>size</b> of a problem that happens slowly and quietly.'},
+ {n:'B',st:'Paragraph B',a:'iv',why:'<b>Trap: vii.</b> The paragraph opens with "rarely a matter of choice", so it is NOT about a deliberate rejection. Work, jobs and services are economic forces.'},
+ {n:'C',st:'Paragraph C',a:'vi',why:'<b>Trap: ii.</b> The Pacific language is only an <i>example</i>. The main idea is in the first two sentences: knowledge is lost. This is the same mistake as your Q17.'},
+ {n:'D',st:'Paragraph D',a:'i',why:'Hebrew, Welsh, Māori and Hawaiian are all evidence that decline can be reversed. Heading v (technology) is never mentioned.'}
+],'Matching headings',{sel:'#hQ .q',id:'sc-head'},ROM);
+
+/* ---------- 9. final mission ---------- */
+buildGapTask({host:'task-glass',key:'gl',name:'Final mission (timed)',limit:2,limitText:'NO MORE THAN TWO WORDS AND/OR A NUMBER',title:'Second Life for a Bottle',
+passage:[
+`Glass is one of the few materials that can be recycled endlessly without losing quality, yet the process is more complex than many people realise. After collection, glass arrives at a processing plant mixed with labels, caps and other contaminants. It is first passed under powerful magnets, which remove ${ev(1,'steel lids')}, while a stream of air blows away paper and ${ev(2,'light plastics')}.`,
+`Colour is the next concern. Because clear glass must not be contaminated by green or brown fragments, ${ev(3,'optical sorters')} (cameras linked to jets of compressed air) identify each piece and fire it into the correct container. The sorted glass is then crushed into small pieces known as ${ev(4,'cullet')}.`,
+`Cullet is mixed with the raw materials used for new glass, principally sand, soda ash and ${ev(5,'limestone')}, and fed into a furnace. Here lies the main environmental advantage: cullet melts at a lower temperature than raw materials, so every ten per cent of cullet added reduces energy use by roughly three per cent. The furnace operates at around ${ev(6,'1,500°C')}, turning the mixture into a glowing liquid.`,
+`Drops of molten glass, called gobs, are cut off by shears and fall into ${ev(7,'moulds')}, where compressed air blows them into the shape of bottles. Finally, the new bottles are reheated and cooled slowly in a process called annealing, which removes internal ${ev(8,'stresses')} that could otherwise cause the glass to crack.`],
+task:`<div class="flow">
+<div class="fbox"><b>CLEANING</b>Magnets take out {1}.<br>Air removes paper and {2}.</div><div class="farrow"></div>
+<div class="fbox"><b>COLOUR SORTING</b>{3} separate the glass using cameras and air jets.</div><div class="farrow"></div>
+<div class="fbox"><b>CRUSHING</b>Glass is broken into small pieces called {4}.</div><div class="farrow"></div>
+<div class="fbox"><b>MELTING</b>Added to sand, soda ash and {5}.<br>Furnace temperature: approximately {6}</div><div class="farrow"></div>
+<div class="fbox"><b>SHAPING</b>Gobs are blown into bottle shape inside {7}.</div><div class="farrow"></div>
+<div class="fbox"><b>ANNEALING</b>Slow cooling removes internal {8} that could make the glass crack.</div></div>`,
+answers:[['steel lids'],['light plastics'],['optical sorters'],['cullet'],['limestone'],['1,500°c','1500°c','1,500','1500','1,500 degrees'],['moulds','molds'],['stresses']],
+explain:['<b>1</b> "lids" alone is incomplete. The magnets take out <i>steel</i> lids, because magnets only attract steel.','<b>3</b> The gap starts the sentence and needs a plural noun that matches "separate": <i>optical sorters</i>.','<b>6</b> A number counts as one item. "around" is already in the label as "approximately".','<b>Time check:</b> under 8 minutes for a whole flow-chart is a band 8 pace.'],
+onCheck:()=>{clearInterval(tick);SCORES['Final mission (timed)'].push(fmt(elapsed));}
+});
+let tick=null,elapsed=0;const fmt=s=>`${String(Math.floor(Math.abs(s)/60)).padStart(2,'0')}:${String(Math.abs(s)%60).padStart(2,'0')}`;
+document.getElementById('startFinal').onclick=function(){
+  if(tick)return;this.textContent='Timer running…';document.getElementById('task-glass').classList.remove('locked');click();
+  const c=document.getElementById('clock');
+  tick=setInterval(()=>{elapsed++;const left=480-elapsed;c.textContent=(left<0?'+':'')+fmt(left);c.classList.toggle('over',left<0);},1000);
+};
+
+/* ---------- results ---------- */
+const ORDER=['Flow-chart: black tea','Diagram: windcatcher','Word-limit trap','T/F/NG & Y/N/NG','Matching headings','Final mission (timed)'];
+function renderResults(){
+  let tg=0,tt=0;
+  const rows=ORDER.map(k=>{const s=SCORES[k];if(s){tg+=s[0];tt+=s[1];}return [k,s?`${s[0]}/${s[1]}${s[2]?' · '+s[2]:''}`:'—'];});
+  document.getElementById('resTable').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')+`<tr><td><b>TOTAL</b></td><td>${tg}/${tt}</td></tr>`;
+  document.getElementById('copyText').textContent=`📐 Diagram Lab: results\nSaturday, the nineteenth of December\n\n`+rows.map(r=>`* ${r[0]}: ${r[1]}`).join('\n')+`\nTOTAL: ${tg}/${tt}`;
+}
+document.getElementById('copyBtn').onclick=function(){navigator.clipboard.writeText(document.getElementById('copyText').textContent).then(()=>{this.textContent='Copied ✓';click();});};
+</script>
+</body>
+</html>
