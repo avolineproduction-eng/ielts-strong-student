@@ -24,6 +24,7 @@ main{max-width:1320px;margin:0 auto;padding:26px 24px 80px}
 .tag{display:inline-block;font:700 14px "IBM Plex Mono";color:var(--coral);letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
 .stage>h2{font-size:clamp(34px,4.4vw,54px);line-height:1.02;margin-bottom:10px}
 .lead{color:var(--muted);font-size:20px;max-width:920px;margin:0 0 20px}
+.lvl{display:flex;align-items:center;gap:10px;margin:-2px 0 10px;font:700 13px "IBM Plex Mono";color:var(--muted);letter-spacing:.06em}.lvl i{display:inline-block;width:26px;height:9px;border-radius:99px;background:rgba(200,232,107,.18)}.lvl i.f{background:var(--lime)}.lvl i.f.hot{background:var(--coral)}.lvl .up{font-size:12px;color:var(--coral)}
 .instr{display:inline-block;background:var(--lime);color:var(--bg);font-weight:800;padding:6px 14px;border-radius:8px;margin:0 0 14px;font-size:17px}
 .cover{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:36px;align-items:center;min-height:70vh}
 .cover h1{font-size:clamp(56px,8vw,112px);line-height:.9}.cover h1 span{color:var(--coral)}
@@ -109,40 +110,35 @@ pre.copy{white-space:pre-wrap;background:var(--cream);color:var(--ink);border-ra
     <div>
       <div class="date">LESSON 4 · SATURDAY, THE NINETEENTH OF DECEMBER</div>
       <h1>Who said <span>what?</span></h1>
-      <p>Part two of today. Matching Features is the type you find hardest, and it cost you 3 marks. Sentence Endings and Sentence Completion lost one mark each. This hour we close those gaps.</p>
+      <p>Part two of today. Matching Features is the type you find hardest, and it cost you 3 marks. Sentence Endings and Sentence Completion lost one mark each. This hour we close those gaps. The tasks get harder level by level, from a warm-up to a boss at Level 7.</p>
     </div>
     <div class="plan">
       <h3>THE ROUTE · 60 MIN</h3>
       <ol>
-        <li>Strategy: matching features <b>5'</b></li>
-        <li>How strong is the claim? <b>4'</b></li>
-        <li>Drill A: the sleep researchers <b>9'</b></li>
-        <li>Drill B: four views on a car-free city <b>8'</b></li>
-        <li>Paraphrase quick-fire <b>5'</b></li>
-        <li>Sentence endings: the honeybee dance <b>7'</b></li>
-        <li>Sentence completion <b>6'</b></li>
-        <li>Final mission: city foxes (timed) <b>12'</b></li>
+        <li>Level 1 · Paraphrase quick-fire <b>5'</b></li>
+        <li>Level 2 · How strong is the claim? <b>5'</b></li>
+        <li>Level 3 · Sentence completion <b>6'</b></li>
+        <li>Level 4 · Sentence endings <b>7'</b></li>
+        <li>Strategy for matching features <b>4'</b></li>
+        <li>Level 5 · Matching features: sleep <b>9'</b></li>
+        <li>Level 6 · Expert: car-free city <b>9'</b></li>
+        <li>Level 7 · Boss: city foxes <b>11'</b></li>
         <li>Results &amp; homework <b>4'</b></li>
       </ol>
     </div>
   </div>
 </section>
 
-<section class="stage" data-name="Strategy">
-  <span class="tag">Stage 1 · Strategy</span>
-  <h2>Four moves for Matching Features</h2>
-  <p class="lead">Click each card. The statements are <b>not</b> in text order, so the method is different from T/F/NG.</p>
-  <div class="cards">
-    <div class="tip"><span class="k">1</span><h3>Names first</h3><span class="h">click to open</span><p>Before you read the statements, scan the text and underline every mention of every name. A person often appears in 2–3 different places, and the last mention is easy to miss.</p></div>
-    <div class="tip"><span class="k">2</span><h3>Read around the name</h3><span class="hint h">click to open</span><p>The idea usually comes in the sentence <i>after</i> the name ("In her view…", "He argues…"). Pronouns (he/she/this) tell you who is still speaking.</p></div>
-    <div class="tip"><span class="k">3</span><h3>Two people, one topic</h3><span class="h">click to open</span><p>The trap: two researchers talk about the same topic, but only one of them makes the statement's <i>exact</i> claim. Ask: who <b>said this</b>, not just who mentioned this word?</p></div>
-    <div class="tip"><span class="k">4</span><h3>Letters can repeat</h3><span class="h">click to open</span><p>"You may use any letter more than once." Some people get three statements and some get none. Don't use a letter just because you haven't used it yet.</p></div>
-  </div>
-  <div class="note"><b>Order of work:</b> start with the statement that has the most unusual keyword (a number, a specific thing), because it's the fastest to find. Leave vague ones (<i>"argues that research is needed"</i>) until the end.</div>
+<section class="stage" data-name="Quick-fire" data-level="1">
+  <span class="tag">Level 1 · Warm-up · Paraphrase quick-fire</span>
+  <h2>Same meaning, different words</h2>
+  <p class="lead">All of these come from today's texts. Answer fast, in about 20 seconds each, the way you have to in the exam.</p>
+  <div class="quick" id="qQ"></div>
+  <div class="bar2"><span class="score" id="scQ"></span></div>
 </section>
 
-<section class="stage" data-name="Claim strength">
-  <span class="tag">Stage 2 · How strong is the claim?</span>
+<section class="stage" data-name="Claim strength" data-level="2">
+  <span class="tag">Level 2 · How strong is the claim?</span>
   <h2>Believes ≠ has proved</h2>
   <p class="lead">Many wrong matches (and Y/N/NG mistakes) come from the strength of the claim. Learn to hear the difference.</p>
   <div class="scale">
@@ -155,8 +151,45 @@ pre.copy{white-space:pre-wrap;background:var(--cream);color:var(--ink);border-ra
   <div class="quick" id="claimQ"></div>
 </section>
 
-<section class="stage" data-name="Drill A">
-  <span class="tag">Stage 3 · Matching features · drill A</span>
+<section class="stage" data-name="Completion" data-level="3">
+  <span class="tag">Level 3 · Sentence completion</span>
+  <h2>The dance of the honeybee</h2>
+  <div class="instr">Complete the sentences. Choose NO MORE THAN TWO WORDS from the passage for each answer.</div>
+  <div class="split">
+    <div class="passage" id="pE2"></div>
+    <div class="side" id="taskC"></div>
+  </div>
+</section>
+
+<section class="stage" data-name="Endings" data-level="4">
+  <span class="tag">Level 4 · Sentence endings</span>
+  <h2>Back to the bees</h2>
+  <div class="instr">Complete each sentence with the correct ending, A–I.</div>
+  <div class="split">
+    <div class="passage" id="pE"></div>
+    <div class="side">
+      <div class="legend" id="endList"></div>
+      <div id="qE"></div><div class="bar2"><span class="score" id="scE"></span></div>
+      <div class="note" style="font-size:16.5px"><b>Two filters:</b> (1) grammar, because the ending must fit the beginning (<i>"is indicated by"</i> + noun phrase); (2) meaning, because a grammatical ending can still be false. Several of the wrong endings use words from the text.</div>
+    </div>
+  </div>
+</section>
+
+<section class="stage" data-name="Strategy">
+  <span class="tag">Before level 5 · Matching features strategy</span>
+  <h2>Four moves for Matching Features</h2>
+  <p class="lead">Click each card. The statements are <b>not</b> in text order, so the method is different from T/F/NG.</p>
+  <div class="cards">
+    <div class="tip"><span class="k">1</span><h3>Names first</h3><span class="h">click to open</span><p>Before you read the statements, scan the text and underline every mention of every name. A person often appears in 2–3 different places, and the last mention is easy to miss.</p></div>
+    <div class="tip"><span class="k">2</span><h3>Read around the name</h3><span class="hint h">click to open</span><p>The idea usually comes in the sentence <i>after</i> the name ("In her view…", "He argues…"). Pronouns (he/she/this) tell you who is still speaking.</p></div>
+    <div class="tip"><span class="k">3</span><h3>Two people, one topic</h3><span class="h">click to open</span><p>The trap: two researchers talk about the same topic, but only one of them makes the statement's <i>exact</i> claim. Ask: who <b>said this</b>, not just who mentioned this word?</p></div>
+    <div class="tip"><span class="k">4</span><h3>Letters can repeat</h3><span class="h">click to open</span><p>"You may use any letter more than once." Some people get three statements and some get none. Don't use a letter just because you haven't used it yet.</p></div>
+  </div>
+  <div class="note"><b>Order of work:</b> start with the statement that has the most unusual keyword (a number, a specific thing), because it's the fastest to find. Leave vague ones (<i>"argues that research is needed"</i>) until the end.</div>
+</section>
+
+<section class="stage" data-name="Drill A" data-level="5">
+  <span class="tag">Level 5 · Matching features</span>
   <h2>Why do we sleep?</h2>
   <div class="instr">Match each statement with the correct researcher, A–E. You may use any letter more than once.</div>
   <div class="split">
@@ -169,63 +202,31 @@ pre.copy{white-space:pre-wrap;background:var(--cream);color:var(--ink);border-ra
   </div>
 </section>
 
-<section class="stage" data-name="Drill B">
-  <span class="tag">Stage 4 · Matching features · drill B</span>
-  <h2>A car-free centre: four views</h2>
-  <div class="instr">Match each statement with the correct person, A–D. You may use any letter more than once.</div>
+<section class="stage" data-name="Drill B" data-level="6">
+  <span class="tag">Level 6 · Matching features · expert</span>
+  <h2>A car-free centre: five voices</h2>
+  <div class="instr">Match each statement with the correct person, A–E. You may use any letter more than once, and one letter may not be used at all.</div>
   <div class="split">
     <div class="passage" id="pB"></div>
     <div class="side">
       <div class="bar2" style="margin:0 0 10px"><button class="btn ghost" data-names="pB">Highlight all the names</button></div>
-      <div class="legend"><div class="t">LIST OF PEOPLE</div><div><b>A</b>Maria Kovacs</div><div><b>B</b>Tomas Berg</div><div><b>C</b>Dr Amara Nwosu</div><div><b>D</b>Peter Lind</div></div>
+      <div class="legend"><div class="t">LIST OF PEOPLE</div><div><b>A</b>Maria Kovacs</div><div><b>B</b>Tomas Berg</div><div><b>C</b>Dr Amara Nwosu</div><div><b>D</b>Peter Lind</div><div><b>E</b>Elin Sand</div></div>
       <div id="qB"></div><div class="bar2"><span class="score" id="scB"></span></div>
     </div>
   </div>
 </section>
 
-<section class="stage" data-name="Quick-fire">
-  <span class="tag">Stage 5 · Paraphrase quick-fire</span>
-  <h2>Same meaning, different words</h2>
-  <p class="lead">All of these come from today's texts. Answer fast, in about 20 seconds each, the way you have to in the exam.</p>
-  <div class="quick" id="qQ"></div>
-  <div class="bar2"><span class="score" id="scQ"></span></div>
-</section>
-
-<section class="stage" data-name="Endings">
-  <span class="tag">Stage 6 · Sentence endings</span>
-  <h2>The dance of the honeybee</h2>
-  <div class="instr">Complete each sentence with the correct ending, A–I.</div>
-  <div class="split">
-    <div class="passage" id="pE"></div>
-    <div class="side">
-      <div class="legend" id="endList"></div>
-      <div id="qE"></div><div class="bar2"><span class="score" id="scE"></span></div>
-      <div class="note" style="font-size:16.5px"><b>Two filters:</b> (1) grammar, because the ending must fit the beginning (<i>"is indicated by"</i> + noun phrase); (2) meaning, because a grammatical ending can still be false. Several of the wrong endings use words from the text.</div>
-    </div>
-  </div>
-</section>
-
-<section class="stage" data-name="Completion">
-  <span class="tag">Stage 7 · Sentence completion</span>
-  <h2>Back to the bees</h2>
-  <div class="instr">Complete the sentences. Choose NO MORE THAN TWO WORDS from the passage for each answer.</div>
-  <div class="split">
-    <div class="passage" id="pE2"></div>
-    <div class="side" id="taskC"></div>
-  </div>
-</section>
-
-<section class="stage" data-name="Final mission">
-  <span class="tag">Stage 8 · Final mission · exam conditions</span>
+<section class="stage" data-name="Final mission" data-level="7">
+  <span class="tag">Level 7 · Boss · exam conditions</span>
   <h2>City foxes</h2>
-  <div class="timerbox"><div class="clock" id="clock">12:00</div><button class="btn" id="startF">Start the timer</button><span style="color:var(--muted)">10 questions, 3 types, no feedback until you press Check. The target is 9+.</span></div>
+  <div class="timerbox"><div class="clock" id="clock">10:00</div><button class="btn" id="startF">Start the timer</button><span style="color:var(--muted)">10 questions, 3 types, 10 minutes: less time than the exam gives. No feedback until you press Check. The target is 9+.</span></div>
   <div class="split locked" id="final">
     <div class="passage" id="pF"></div>
     <div class="side">
       <div class="sub">QUESTIONS 1–4 · Match each statement with the correct researcher, A–D. You may use any letter more than once.</div>
       <div class="legend"><div><b>A</b>Dr Laura Benn</div><div><b>B</b>Professor Michael Hale</div><div><b>C</b>Dr Yuki Sato</div><div><b>D</b>Dr Owen Price</div></div>
       <div id="f1"></div>
-      <div class="sub">QUESTIONS 5–7 · Complete each sentence with the correct ending, A–F.</div>
+      <div class="sub">QUESTIONS 5–7 · Complete each sentence with the correct ending, A–H.</div>
       <div class="legend" id="fEnd"></div>
       <div id="f2"></div>
       <div class="sub">QUESTIONS 8–10 · NO MORE THAN TWO WORDS from the passage.</div>
@@ -237,7 +238,7 @@ pre.copy{white-space:pre-wrap;background:var(--cream);color:var(--ink);border-ra
 </section>
 
 <section class="stage" data-name="Results">
-  <span class="tag">Stage 9 · Results</span>
+  <span class="tag">Results</span>
   <h2>Today's scoreboard: part 2</h2>
   <div class="res">
     <div class="card"><table id="resT"></table></div>
@@ -262,6 +263,7 @@ function go(i){if(i<0||i>=stages.length)return;stages[cur].classList.remove('on'
 document.getElementById('prev').onclick=()=>go(cur-1);document.getElementById('next').onclick=()=>go(cur+1);
 document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
 stages[0].classList.add('on');dots.children[0].classList.add('on');
+document.querySelectorAll('.stage[data-level]').forEach(st=>{const L=+st.dataset.level,d=document.createElement('div');d.className='lvl';d.innerHTML='DIFFICULTY '+Array.from({length:7},(_,i)=>`<i class="${i<L?'f':''}${i<L&&i>=5?' hot':''}"></i>`).join('')+(L>1?'<span class="up">▲ harder than Level '+(L-1)+'</span>':'');st.querySelector('.tag').after(d)});
 document.querySelectorAll('.tip').forEach(t=>t.onclick=()=>{t.classList.toggle('open');click()});
 document.querySelectorAll('[data-names]').forEach(b=>b.onclick=()=>{document.getElementById(b.dataset.names).classList.toggle('names');click()});
 const SC={};const nm=t=>`<span class="nm">${t}</span>`;
@@ -281,11 +283,13 @@ function choice(host,items,opts,key,scoreId){
 const LV=['Proved','Believes','Suggests','Doubts'];
 choice('claimQ',[
  {st:'"Her experiments <em>showed</em> that students who slept recalled more."',a:'Proved',why:'<b>showed</b> means there is evidence from her data.'},
- {st:'"She <em>is convinced</em> that the scheme has encouraged walking."',a:'Believes',why:'A strong belief, but no data. A statement saying "she proved" would be wrong.'},
+ {st:'"<em>In her view</em>, the original function was to conserve energy."',a:'Believes',why:'"In her view" signals an opinion.'},
  {st:'"She <em>expects</em> to see fewer hospital admissions."',a:'Suggests',why:'This is a prediction about the future, and it is not proven.'},
  {st:'"His results <em>have not yet been confirmed</em> in humans."',a:'Doubts',why:'The idea is still unknown for humans.'},
- {st:'"In her view, the original function was to conserve energy."',a:'Believes',why:'"In her view" signals an opinion.'},
- {st:'"This <em>suggests</em> that sleep must be essential."',a:'Suggests',why:'This is an interpretation, not proof.'}
+ {st:'"She <em>is convinced</em> that the scheme has encouraged walking."',a:'Believes',why:'Tricky: "convinced" sounds strong, but it is a feeling, not evidence. A statement saying "she proved" would be wrong.'},
+ {st:'"For Duarte, this <em>suggests</em> that sleep must be essential."',a:'Suggests',why:'Tricky: "must be" sounds certain, but the main verb is <b>suggests</b>. This is an interpretation, not proof.'},
+ {st:'"Lund <em>has questioned whether</em> such examples tell us much."',a:'Doubts',why:'"question whether" = doubt. She does not say they are wrong, only that they may not be relevant.'},
+ {st:'"The <em>data show</em> footfall has risen, <em>but</em> this <em>may not mean</em> higher spending."',a:'Doubts',why:'Hardest one: the sentence starts with proof (data show), but the <b>claim</b> about spending is doubted. Always judge the part that the statement is about.'}
 ],LV,'Claim strength',null);
 
 /* Drill A */
@@ -297,46 +301,50 @@ document.getElementById('pA').innerHTML=`<h3>Why Do We Sleep?</h3>
 <p><span class="pl">E</span>On practical matters there is more agreement. ${nm('Duarte')} has warned that modern lighting delays the body's natural sleep signals, while ${nm('Okafor')} has called for school start times to be moved later, citing evidence that teenagers' body clocks shift during adolescence.</p>`;
 const AE=['A','B','C','D','E'];
 choice('qA',[
+ {st:'Sleep enables the brain to clear away unwanted substances.',a:'C',why:'Easy one: "wash away waste products" (Okafor).'},
+ {st:'Some creatures can rest while partly staying on guard.',a:'E',why:'Duarte: one half of the brain sleeps while the other stays "alert for predators".'},
  {st:'Sleep originally developed as a way of saving energy.',a:'D',why:'"In her view, the original function was to conserve energy". <b>her</b> = Lund, from the sentence before.'},
- {st:'A researcher\'s own findings still need to be tested on humans.',a:'C',why:'Okafor: "his results have not yet been confirmed in humans".'},
- {st:'A researcher was surprised by what their study revealed.',a:'B',why:'Arai "had expected to find nothing of interest", so what he found surprised him.'},
+ {st:'Artificial lighting can upset the timing of sleep.',a:'E',why:'Paragraph E: Duarte warned that modern lighting delays sleep signals. The name is a second mention, far from his main paragraph.'},
+ {st:'A researcher was surprised by what their study revealed.',a:'B',why:'Arai "had expected to find nothing of interest". "Surprised" is never written; you have to infer it from what he expected.'},
+ {st:'A researcher\'s own findings still need to be tested on humans.',a:'C',why:'Okafor: "his results have not yet been confirmed in humans". <b>Trap D:</b> Lund also talks about humans, but about <i>other people\'s</i> examples.'},
  {st:'Sleep helps us hold on to information we have just learned.',a:'A',why:'Marsh: "strengthen memories", "recalled significantly more". <b>Trap D:</b> Lund accepts the findings but says memory is only a side effect.'},
  {st:'Observations of animal sleep may tell us little about human sleep.',a:'D',why:'<b>Two people, one topic:</b> Duarte studied animals, but Lund "questioned whether such examples tell us much about human sleep". Her name is at the <i>end</i> of paragraph D, which is easy to miss.'},
- {st:'Artificial lighting can upset the timing of sleep.',a:'E',why:'Paragraph E: Duarte warned that modern lighting delays sleep signals.'},
- {st:'One discovery strongly supports the view that sleep does more than one thing.',a:'A',why:'<b>Trap C:</b> the discovery is Okafor\'s, but it is <b>Marsh</b> who calls it the strongest evidence that sleep serves several purposes.'},
- {st:'Some creatures can rest while partly staying on guard.',a:'E',why:'Duarte: one half of the brain sleeps while the other stays "alert for predators".'},
- {st:'Sleep enables the brain to clear away unwanted substances.',a:'C',why:'"wash away waste products" (Okafor).'}
+ {st:'One discovery strongly supports the view that sleep does more than one thing.',a:'A',why:'Hardest one. <b>Trap C:</b> the discovery is Okafor\'s, but it is <b>Marsh</b> who calls it the strongest evidence that sleep serves several purposes.'}
 ],AE,'Matching features A','scA');
 
 /* Drill B */
-document.getElementById('pB').innerHTML=`<h3>Car-free City Centres: Four Views</h3>
+document.getElementById('pB').innerHTML=`<h3>Car-free City Centres: Five Voices</h3>
 <p>When the city of Talvik closed its historic centre to private cars three years ago, the decision divided opinion. ${nm('Maria Kovacs')}, the urban planner who led the project, says the change has transformed how people use public space: streets once filled with parked vehicles now host markets and outdoor seating. She concedes, however, that it is too early to say whether the number of visitors has risen.</p>
 <p>Economist ${nm('Tomas Berg')} is more cautious. Footfall data, he argues, can be misleading, because a busy street does not necessarily mean that people are spending more. He would like to see several years of sales figures before drawing conclusions, and warns that other cities should not copy Talvik simply because it looks attractive.</p>
 <p>For public-health researcher ${nm('Dr Amara Nwosu')}, the benefits are already measurable. Levels of nitrogen dioxide in the centre have fallen by almost a third, and she expects to see fewer hospital admissions for asthma, although she admits this has not yet been demonstrated. She is also convinced that the scheme has encouraged more people to walk and cycle.</p>
 <p>Not everyone is persuaded. ${nm('Peter Lind')}, who speaks for the local association of shop owners, claims that several businesses have closed because delivery vans can only enter the centre before ten in the morning. He accepts that the streets are more pleasant, but argues that the council failed to consult traders before the scheme was introduced.</p>
+<p>The mayor, ${nm('Elin Sand')}, has said little in public beyond calling the scheme "a work in progress" and promising a full review once five years of data are available.</p>
 <p style="font-size:14px;color:#8b8170">(Talvik and all the people in this text are fictional.)</p>`;
 const AD=['A','B','C','D'];
 choice('qB',[
- {st:'It is not yet known whether more people are visiting the centre.',a:'A',why:'Kovacs "concedes… too early to say whether the number of visitors has risen". <b>She</b> still refers to Kovacs.'},
- {st:'Limits on deliveries have damaged local businesses.',a:'D',why:'Lind: businesses closed because delivery vans can only enter before ten.'},
- {st:'The air in the centre has become noticeably cleaner.',a:'C',why:'"nitrogen dioxide… fallen by almost a third".'},
- {st:'Crowded streets are not proof that the local economy is doing well.',a:'B',why:'"a busy street does not necessarily mean that people are spending more".'},
- {st:'Health benefits are predicted but have not been proven.',a:'C',why:'<b>Claim strength:</b> "expects… although she admits this has not yet been demonstrated".'},
- {st:'Those affected were not asked for their opinions in advance.',a:'D',why:'"the council failed to consult traders before the scheme".'},
- {st:'Other places should not adopt the idea without solid evidence.',a:'B',why:'Berg "warns that other cities should not copy Talvik simply because it looks attractive".'},
- {st:'The way people use the streets has changed dramatically.',a:'A',why:'"transformed how people use public space". <b>Trap D:</b> Lind says the streets are "more pleasant", which is about how they feel, not how they are used.'}
-],AD,'Matching features B','scB');
+ {st:'Pollution in the centre has dropped substantially.',a:'C',why:'"nitrogen dioxide… fallen by almost a third". This is the only easy one in this level.'},
+ {st:'Access restrictions on commercial vehicles have forced some firms out of business.',a:'D',why:'commercial vehicles = delivery vans; forced out of business = closed.'},
+ {st:'Signs of activity are not the same as signs of profit.',a:'B',why:'Abstract paraphrase of "a busy street does not necessarily mean that people are spending more". activity = busy street, profit = spending.'},
+ {st:'The scheme\'s effect on how many people come to the centre cannot yet be judged.',a:'A',why:'Kovacs "concedes… too early to say whether the number of visitors has risen". <b>Trap E:</b> Sand mentions future data, but she says nothing about <i>visitors</i>.'},
+ {st:'A predicted benefit is still awaiting confirmation.',a:'C',why:'<b>Claim strength:</b> Nwosu "expects" fewer asthma admissions, "although she admits this has not yet been demonstrated". <b>Trap E:</b> Sand is also waiting for data, but she predicts no benefit.'},
+ {st:'A group with an interest in the outcome was left out of the decision.',a:'D',why:'"the council failed to consult traders". Traders = a group with an interest; failed to consult = left out.'},
+ {st:'Visual appeal alone is not a good enough reason to repeat a policy elsewhere.',a:'B',why:'"other cities should not copy Talvik simply because it looks attractive".'},
+ {st:'Space that used to serve vehicles now has different uses.',a:'A',why:'"streets once filled with parked vehicles now host markets and outdoor seating". <b>Trap D:</b> Lind says the streets are "more pleasant", which is about how they feel, not how they are used.'},
+ {st:'One person has been more confident than the evidence allows about a change in behaviour.',a:'C',why:'Hardest one. Nwosu "is convinced" that more people walk and cycle, but she gives no data for it, unlike for pollution. Notice that <b>E (Sand)</b> matches nothing: in the real exam, some names are never used.'}
+],['A','B','C','D','E'],'Matching features B','scB');
 
 /* quick-fire */
 choice('qQ',[
+ {st:'…<em>fallen by almost a third</em>',opts:['dropped by about 30%','dropped by 3%','dropped by about 60%','rose slightly'],a:'dropped by about 30%',why:'a third ≈ 33%.'},
+ {st:'…even in <em>hostile environments</em>',opts:['friendly places','unfamiliar places','dangerous surroundings','crowded cities'],a:'dangerous surroundings',why:'hostile = unfriendly, dangerous.'},
+ {st:'…a <em>side effect</em> rather than the purpose',opts:['main aim','secondary result','danger','cause'],a:'secondary result',why:'side effect = an extra result that was not the aim.'},
  {st:'She <em>concedes</em> that…',opts:['denies','admits','proves','hopes'],a:'admits',why:'concede = admit (often something against your own side).'},
+ {st:'…before <em>drawing conclusions</em>',opts:['reaching a judgement','making a sketch','starting a study','ignoring the data'],a:'reaching a judgement',why:'draw a conclusion = decide what something means.'},
  {st:'Berg <em>is more cautious</em>.',opts:['is less certain','is more critical','is angrier','is more positive'],a:'is less certain',why:'cautious = careful, not ready to conclude.'},
  {st:'The idea was <em>not universally accepted</em>.',opts:['nobody believed it','some people disagreed','everyone agreed','it was ignored'],a:'some people disagreed',why:'not universal = not everyone; that is not the same as "nobody".'},
- {st:'…<em>fallen by almost a third</em>',opts:['dropped by about 30%','dropped by 3%','dropped by about 60%','rose slightly'],a:'dropped by about 30%',why:'a third ≈ 33%.'},
- {st:'…a <em>side effect</em> rather than the purpose',opts:['main aim','secondary result','danger','cause'],a:'secondary result',why:'side effect = an extra result that was not the aim.'},
- {st:'…even in <em>hostile environments</em>',opts:['friendly places','unfamiliar places','dangerous surroundings','crowded cities'],a:'dangerous surroundings',why:'hostile = unfriendly, dangerous.'},
- {st:'…before <em>drawing conclusions</em>',opts:['reaching a judgement','making a sketch','starting a study','ignoring the data'],a:'reaching a judgement',why:'draw a conclusion = decide what something means.'},
- {st:'…<em>it is too early to say</em> whether…',opts:['it is impossible to know','there is not enough evidence yet','it was predicted early','it is obvious'],a:'there is not enough evidence yet',why:'"too early" = not yet; "impossible" = never. That difference often changes a T/F/NG answer.'}
+ {st:'…<em>it is too early to say</em> whether…',opts:['it is impossible to know','there is not enough evidence yet','it was predicted early','it is obvious'],a:'there is not enough evidence yet',why:'"too early" = not yet; "impossible" = never. That difference often changes a T/F/NG answer.'},
+ {st:'…the brain, <em>far from switching off</em>, cycles through stages',opts:['slowly switches off','is definitely not resting','is a long way off','switches off partly'],a:'is definitely not resting',why:'"far from + -ing" = the opposite is true. It has nothing to do with distance.'},
+ {st:'…the benefits are <em>already measurable</em>',opts:['will be large soon','can be shown with data now','are hard to measure','have been exaggerated'],a:'can be shown with data now',why:'already = now; measurable = can be measured, i.e. there is evidence.'}
 ],null,'Paraphrase quick-fire','scQ');
 
 /* bees */
@@ -349,11 +357,11 @@ const END=[['A','located food mainly through its scent.'],['B','how good the foo
 document.getElementById('endList').innerHTML='<div class="t">ENDINGS</div>'+END.map(([l,t])=>`<div><b>${l}</b>${t}</div>`).join('');
 choice('qE',[
  {st:'The direction of a food source is shown by',a:'C',why:'"The angle of the straight run… indicates the direction".'},
- {st:'The distance to the food is shown by',a:'F',why:'"the length of the run tells… how far". Length = how long it lasts. <b>Trap D:</b> the sun is mentioned, but no light gets into the dark hive.'},
+ {st:'The number of circuits in a dance indicates',a:'B',why:'"reflects the quality of the food source". <b>Trap G:</b> more recruits is the <i>result</i>, not what the circuits show.'},
  {st:'Some scientists originally believed that bees',a:'A',why:'"found food simply by following its smell". smell = scent. <b>I</b> fits the grammar, but colours are never mentioned.'},
  {st:'Most doubts about von Frisch\'s theory disappeared when',a:'H',why:'"robotic bees… sending recruits to locations chosen by the scientists".'},
- {st:'The number of circuits in a dance indicates',a:'B',why:'"reflects the quality of the food source". <b>Trap G:</b> more recruits is the <i>result</i>, not what the circuits show.'},
- {st:'How useful the dance is to a colony',a:'E',why:'"depends on how food is distributed in the landscape".'}
+ {st:'The distance to the food is shown by',a:'F',why:'"the length of the run tells… how far". Length = how long it lasts. <b>Trap D:</b> the sun is mentioned, but no light gets into the dark hive.'},
+ {st:'How useful the dance is to a colony',a:'E',why:'Hardest one: "depends on how food is distributed in the landscape". distributed = spread; landscape = area.'}
 ],END.map(e=>e[0]),'Sentence endings','scE');
 
 /* completion */
@@ -362,10 +370,10 @@ const wc=s=>s.trim()?s.trim().split(/\s+/).length:0;
 const gap=(id,n)=>`<span class="gap" data-g="${id}"><span class="n">${n}</span><input autocomplete="off" spellcheck="false"><span class="warn">over limit</span><span class="fix"></span></span>`;
 function gradeGaps(prefix,ans,lim){let g=0;ans.forEach((a,i)=>{const el=document.querySelector(`[data-g="${prefix}${i}"]`),v=el.querySelector('input').value,over=wc(v)>lim,ok=!over&&a.map(norm).includes(norm(v));el.classList.toggle('over',over);el.classList.toggle('ok',ok);el.classList.toggle('bad',!ok);if(ok)g++});return g}
 function showGaps(prefix,ans){ans.forEach((a,i)=>{const el=document.querySelector(`[data-g="${prefix}${i}"]`);el.querySelector('.fix').textContent='→ '+a[0];el.classList.add('shown')})}
-const CS=[['The waggle dance is performed on the ',' of the honeycomb.',['vertical surface']],['During the straight run, the bee shakes her ',' from side to side.',['body']],['After the straight run, the bee makes a ',' to her starting point.',['loop']],['Von Frisch spent ',' working out the meaning of the dance.',['decades']],['A bee that dances for a long time adjusts for the movement of the ','.',['sun','the sun']],['Bees cannot see the sky because the hive is ',' inside.',['dark']]];
+const CS=[['Von Frisch spent ',' working out the meaning of the dance.',['decades']],['After the straight run, the bee makes a ',' to her starting point.',['loop']],['Bees cannot see the sky because the hive is ',' inside.',['dark']],['A bee that dances for a long time adjusts for the movement of the ','.',['sun','the sun']],['During the straight run, the bee shakes her ',' from side to side.',['body']],['The waggle dance is performed on the ',' of the honeycomb.',['vertical surface']]];
 document.getElementById('taskC').innerHTML=`<div class="gl">${CS.map((c,i)=>`<div>${i+1}. ${c[0]}${gap('c'+i,i+1)}${c[1]}</div>`).join('')}</div>
 <div class="bar2"><button class="btn" id="chkC">Check</button><button class="btn ghost" id="shwC">Show answers</button><span class="score" id="scC"></span></div>
-<div class="explain" id="exC"><b>1</b> "surface" alone is incomplete, because the text stresses that it is <i>vertical</i>. <b>2</b> "vibrates" is already paraphrased as "shakes" in the sentence, so the gap needs the noun: body. <b>5</b> "the sun" = 2 words, so it's fine. <b>6</b> The gap needs an adjective: dark.</div>`;
+<div class="explain" id="exC"><b>3</b> The gap needs an adjective: dark. <b>4</b> "the sun" = 2 words, so it's fine. <b>5</b> "vibrates" is already paraphrased as "shakes" in the sentence, so the gap needs the noun: body. <b>6</b> The hardest one: "surface" alone is incomplete, because the text stresses that it is <i>vertical</i>. Note: in the real exam the questions follow the text order; here they go from easy to hard.</div>`;
 document.getElementById('chkC').onclick=()=>{const g=gradeGaps('c',CS.map(c=>c[2]),2);SC['Sentence completion']=[g,CS.length];document.getElementById('scC').textContent=`${g}/${CS.length}`;click()};
 document.getElementById('shwC').onclick=()=>{showGaps('c',CS.map(c=>c[2]));document.getElementById('exC').classList.add('on');click()};
 
@@ -376,8 +384,8 @@ document.getElementById('pF').innerHTML=`<h3>City Foxes</h3>
 <p><span class="pl">C</span>Dr Yuki Sato has studied fox behaviour rather than numbers. Her experiments with unfamiliar objects placed in gardens found that urban foxes approached them much more quickly than rural foxes did, which she interprets as evidence that city life has made the animals bolder. Sato is careful, however, to say that this boldness may be learned rather than inherited, and calls for long-term studies to settle the question.</p>
 <p><span class="pl">D</span>Public attitudes are the focus of Dr Owen Price. His surveys show that most residents enjoy seeing foxes, but a vocal minority regard them as pests. Price argues that councils should provide clear information instead of carrying out culls, which, he says, rarely reduce numbers for long because new foxes quickly move into empty territories.</p>
 <p style="font-size:14px;color:#8b8170">(The researchers in this text are fictional.)</p>`;
-const F1=[['Removing foxes only solves the problem for a short time.','D'],['Traffic is the biggest danger to urban foxes.','A'],['It is unclear whether a certain trait is passed from parents to young.','C'],['City foxes tend to live longer than country foxes.','B']];
-const FE=[['A','food is found in high concentrations.'],['B','were less cautious with new objects.'],['C','should focus on informing the public.'],['D','are rarely killed by cars.'],['E','should reduce fox numbers quickly.'],['F','avoid gardens with bird feeders.']];
+const F1=[['A common method of population control has only a short-term effect.','D'],['Vehicles pose the greatest risk to foxes living in towns.','A'],['A behavioural difference may be the result of experience rather than genes.','C'],['Despite one particular hazard, urban foxes outlive their rural counterparts.','B']];
+const FE=[['A','food is found in high concentrations.'],['B','were less cautious with new objects.'],['C','should focus on informing the public.'],['D','are rarely killed by cars.'],['E','should reduce fox numbers quickly.'],['F','avoid gardens with bird feeders.'],['G','have learned to fear people.'],['H','face more predators than rural foxes.']];
 const F2=[['Urban foxes have small territories because','A'],['Sato\'s experiments showed that city foxes','B'],['Price believes that councils','C']];
 const F3=[['Benn has followed foxes using ','.',['GPS collars']],['A city fox territory may cover just a few ','.',['streets']],['Most residents like foxes, but a ',' see them as pests.',['vocal minority']]];
 const selBox=(id,i,n,st,opts)=>`<div class="q" id="${id}${i}"><div class="st"><i>${n}</i>${st}</div><div class="opts">${opts.map(o=>`<button>${o}</button>`).join('')}</div></div>`;
@@ -387,7 +395,7 @@ document.getElementById('f2').innerHTML=F2.map((q,i)=>selBox('fb',i,i+5,q[0]+' �
 document.getElementById('f3').innerHTML=F3.map((c,i)=>`<div>${i+8}. ${c[0]}${gap('fc'+i,i+8)}${c[1]}</div>`).join('');
 document.querySelectorAll('#final .opts').forEach(o=>o.querySelectorAll('button').forEach(b=>b.onclick=()=>{o.querySelectorAll('button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');click()}));
 let tk=null,el=0;const fmt=s=>`${String(Math.floor(Math.abs(s)/60)).padStart(2,'0')}:${String(Math.abs(s)%60).padStart(2,'0')}`;
-document.getElementById('startF').onclick=function(){if(tk)return;this.textContent='Timer running…';document.getElementById('final').classList.remove('locked');click();const c=document.getElementById('clock');tk=setInterval(()=>{el++;const l=720-el;c.textContent=(l<0?'+':'')+fmt(l);c.classList.toggle('over',l<0)},1000)};
+document.getElementById('startF').onclick=function(){if(tk)return;this.textContent='Timer running…';document.getElementById('final').classList.remove('locked');click();const c=document.getElementById('clock');tk=setInterval(()=>{el++;const l=600-el;c.textContent=(l<0?'+':'')+fmt(l);c.classList.toggle('over',l<0)},1000)};
 document.getElementById('checkF').onclick=()=>{
   clearInterval(tk);let g=0;
   const mark=(id,a)=>{const q=document.getElementById(id),s=q.querySelector('.sel');q.querySelectorAll('button').forEach(b=>{b.classList.remove('right','wrong');if(b.textContent===a)b.classList.add('right')});if(s&&s.textContent===a)g++;else if(s)s.classList.add('wrong');q.querySelectorAll('button').forEach(b=>b.classList.remove('sel'))};
@@ -395,11 +403,11 @@ document.getElementById('checkF').onclick=()=>{
   g+=gradeGaps('fc',F3.map(c=>c[2]),2);showGaps('fc',F3.map(c=>c[2]));
   SC['Final mission (timed)']=[g,10,fmt(el)];document.getElementById('scF').textContent=`${g}/10 · ${fmt(el)}`;
   const ex=document.getElementById('exF');ex.classList.add('on');
-  ex.innerHTML='<b>2</b> Hale mentions traffic, but it is <i>Benn</i> who "repeatedly stressed" that it is the largest cause of death. This is the "two people, one topic" trap. <b>3</b> "learned rather than inherited" = it is unclear if it is passed from parents. <b>5</b> "concentrated" = high concentrations. <b>6</b> "approached them much more quickly" = less cautious; "bolder" is Sato\'s interpretation. <b>7</b> D and E are traps. <b>8</b> "GPS collars" = 2 words, so "collars" alone is incomplete. <b>10</b> "minority" alone loses meaning, because the text says <i>vocal</i>.';
+  ex.innerHTML='<b>1</b> "culls" = a method of population control; "rarely reduce numbers for long" = short-term. <b>2</b> Hale mentions traffic, but it is <i>Benn</i> who "repeatedly stressed" that it is the largest cause of death. This is the "two people, one topic" trap. <b>3</b> "learned rather than inherited" = experience rather than genes. <b>4</b> "despite the dangers of traffic" = one particular hazard. <b>5</b> "concentrated" = high concentrations. <b>6</b> "approached them much more quickly" = less cautious; "bolder" is Sato\'s interpretation. <b>7</b> D, E, G and H are traps: H is the opposite of what Hale says. <b>8</b> "GPS collars" = 2 words, so "collars" alone is incomplete. <b>10</b> "minority" alone loses meaning, because the text says <i>vocal</i>.';
   click();
 };
 
-function results(){const O=['Claim strength','Matching features A','Matching features B','Paraphrase quick-fire','Sentence endings','Sentence completion','Final mission (timed)'];let a=0,b=0;
+function results(){const O=['Paraphrase quick-fire','Claim strength','Sentence completion','Sentence endings','Matching features A','Matching features B','Final mission (timed)'];let a=0,b=0;
  const rows=O.map(k=>{const s=SC[k];if(s){a+=s[0];b+=s[1]}return[k,s?`${s[0]}/${s[1]}${s[2]?' · '+s[2]:''}`:'—']});
  document.getElementById('resT').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')+`<tr><td><b>TOTAL</b></td><td>${a}/${b}</td></tr>`;
  document.getElementById('copyT').textContent='🦊 Matching Lab: results\nSaturday, the nineteenth of December\n\n'+rows.map(r=>`* ${r[0]}: ${r[1]}`).join('\n')+`\nTOTAL: ${a}/${b}`}
