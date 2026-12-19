@@ -15,6 +15,7 @@ lessons/YYYY-MM-DD-topic/          one folder per lesson
 
 | # | Date | Lesson | Focus |
 |---|------|--------|-------|
+| 5 | 2026-12-19 | [Weak Spot Gym](lessons/2026-12-19-weak-spot-gym/) | Trainer for weak spots: headings, paraphrase, sentence endings, T/F/NG & Y/N/NG, matching features, word limit, timed boss |
 | 4 | 2026-12-19 | [Matching Lab](lessons/2026-12-19-matching-lab/) | Matching features, claim strength, sentence endings & completion |
 | 3 | 2026-12-19 | [Diagram Lab](lessons/2026-12-19-diagram-lab/) | Diagram & flow-chart completion, word limits, T/F/NG & Y/N/NG, headings |
 | 2 | 2026-12-14 | [Reading Lab](lessons/2026-12-14-reading-lab/) | IELTS Reading: all question types, 3 full passages, results to copy |

@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weak Spot Gym · Lesson 5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root{--bg:#131313;--bg2:#1d1d1d;--bg3:#272727;--line:#353535;--chalk:#f1eee8;--muted:#a8a39a;--yel:#ffd23f;--org:#ff5a36;--ok:#3ccf7e;--bad:#ff4d4d;--paper:#f5f1e8;--ink:#1a1a1a}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--chalk);font:18px/1.55 Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer}h1,h2,h3{margin:0;letter-spacing:-.02em}
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;padding:10px 18px;background:rgba(19,19,19,.96);border-bottom:2px solid var(--yel)}
+.brand{font:800 16px "JetBrains Mono";color:var(--yel);text-decoration:none;white-space:nowrap}
+.dots{display:flex;gap:6px;flex:1;overflow-x:auto;padding:2px;scrollbar-width:none}
+.dots button{flex:0 0 auto;min-width:34px;height:34px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg2);color:var(--muted);font:700 13px "JetBrains Mono";padding:0 8px}
+.dots button.on{background:var(--yel);border-color:var(--yel);color:var(--ink)}
+.dots button.done{border-color:var(--ok);color:var(--ok)}
+.dots button.on.done{color:var(--ink)}
+.nav{display:flex;gap:6px}
+.nav button{border:1.5px solid var(--chalk);background:transparent;color:var(--chalk);border-radius:8px;padding:6px 14px;font-weight:800}
+main{max-width:1280px;margin:0 auto;padding:24px 20px 90px}
+.stage{display:none}.stage.on{display:block;animation:f .22s ease}
+@keyframes f{from{opacity:0;transform:translateY(5px)}to{opacity:1}}
+.tag{display:inline-block;font:700 13px "JetBrains Mono";color:var(--ink);background:var(--yel);padding:3px 10px;border-radius:4px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px}
+.tag.o{background:var(--org);color:#fff}
+.stage>h2{font:900 clamp(32px,4.4vw,56px)/1 Archivo;text-transform:uppercase;margin-bottom:10px}
+.lead{color:var(--muted);font-size:19px;max-width:900px;margin:0 0 18px}.lead b{color:var(--chalk)}
+.weight{font:700 13px "JetBrains Mono";color:var(--org);margin-left:8px;letter-spacing:.06em}
+/* cover */
+.cover{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:30px;align-items:start}
+.cover h1{font:900 clamp(54px,8vw,108px)/.88 Archivo;text-transform:uppercase}.cover h1 span{color:var(--yel)}
+.date{font:700 15px "JetBrains Mono";color:var(--yel);margin:0 0 14px;letter-spacing:.05em}
+.hero{width:100%;height:230px;object-fit:cover;border-radius:12px;margin:18px 0 10px;filter:grayscale(.3) contrast(1.1)}
+.credit{font-size:12px;color:var(--muted)}.credit a{color:var(--muted)}
+.box{background:var(--bg2);border:1.5px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:14px}
+.box h3{font:800 14px "JetBrains Mono";color:var(--yel);letter-spacing:.08em;margin-bottom:10px;text-transform:uppercase}
+.scores{width:100%;border-collapse:collapse;font-size:16.5px}
+.scores td{padding:6px 4px;border-bottom:1px solid var(--line)}
+.scores td:last-child{text-align:right;font:700 15px "JetBrains Mono"}
+.scores tr.w td{color:var(--org)}.scores tr.w td:first-child::before{content:"▲ ";font-size:11px}
+.route{margin:0;padding-left:22px}.route li{padding:3px 0}.route b{color:var(--yel)}
+.note{background:rgba(255,90,54,.12);border-left:5px solid var(--org);padding:12px 16px;border-radius:0 10px 10px 0;font-size:17px;margin:14px 0}
+.note a{color:var(--yel)}
+/* tips */
+.tips{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.tip{background:var(--bg2);border:1.5px solid var(--line);border-top:4px solid var(--yel);border-radius:10px;padding:14px 16px}
+.tip b{display:block;font-weight:800;font-size:18px;margin-bottom:4px}
+.tip span{color:var(--muted);font-size:16px}
+/* layout */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.passage{background:var(--paper);color:var(--ink);border-radius:12px;padding:20px 24px;font:17.5px/1.62 "Source Serif 4",Georgia,serif;position:sticky;top:70px;max-height:calc(100vh - 90px);overflow:auto}
+.passage h3{font:900 24px Archivo;text-transform:uppercase;margin-bottom:10px}
+.passage p{margin:0 0 12px}
+.passage .pl{font:700 14px "JetBrains Mono";background:var(--ink);color:var(--yel);padding:1px 7px;border-radius:4px;margin-right:6px}
+.passage .nm{background:#ffe48a;padding:0 2px;border-radius:2px}
+.legend{background:var(--bg2);border:1.5px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:12px;font-size:16.5px}
+.legend .t{font:700 12px "JetBrains Mono";color:var(--muted);letter-spacing:.06em;margin-bottom:4px}
+.legend div{padding:2px 0}.legend b{display:inline-block;min-width:48px;font-family:"JetBrains Mono";color:var(--yel)}
+.q{background:var(--bg2);border:1.5px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:10px}
+.q .st{margin-bottom:8px;font-size:17.5px}
+.q .st i{font-style:normal;font:700 13px "JetBrains Mono";background:var(--bg3);color:var(--yel);padding:2px 7px;border-radius:4px;margin-right:8px}
+.q .para{font:16.5px/1.6 "Source Serif 4",Georgia,serif;background:var(--paper);color:var(--ink);border-radius:8px;padding:12px 14px;margin-bottom:10px}
+.opts{display:flex;gap:7px;flex-wrap:wrap}
+.opts.col{flex-direction:column;align-items:stretch}
+.opts button{border:1.5px solid var(--chalk);background:transparent;color:var(--chalk);border-radius:8px;padding:7px 13px;font-weight:700;font-size:16.5px;text-align:left;min-width:46px}
+.opts button:hover{background:var(--bg3)}
+.opts button.sel{background:var(--yel);border-color:var(--yel);color:var(--ink)}
+.opts button.right{background:var(--ok);border-color:var(--ok);color:#04210f}
+.opts button.wrong{background:var(--bad);border-color:var(--bad);color:#2a0303}
+.done .opts button{pointer-events:none}
+.why{display:none;margin-top:8px;font-size:16px;color:var(--muted)}.why b{color:var(--chalk)}
+.done .why{display:block}
+.mark{font:700 13px "JetBrains Mono";margin-left:6px}.mark.ok{color:var(--ok)}.mark.no{color:var(--bad)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.pair div{background:var(--bg3);border-radius:8px;padding:8px 12px;font-size:17px}
+.pair small{display:block;font:700 11px "JetBrains Mono";color:var(--muted);letter-spacing:.06em}
+.quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.quick .st{font-size:20px}.quick .st em{font-style:normal;color:var(--yel);font-weight:800}
+.bar{display:flex;gap:10px;margin:14px 0 4px;flex-wrap:wrap;align-items:center}
+.btn{border:0;background:var(--yel);color:var(--ink);font-weight:900;border-radius:8px;padding:10px 20px;text-transform:uppercase;letter-spacing:.02em}
+.btn.ghost{background:transparent;color:var(--chalk);border:1.5px solid var(--line)}
+.btn.o{background:var(--org);color:#fff}
+.score{font:700 17px "JetBrains Mono";color:var(--yel);margin-left:auto}
+.sub{font:700 14px "JetBrains Mono";color:var(--yel);margin:16px 0 8px;letter-spacing:.05em;text-transform:uppercase}
+.endlist{background:var(--bg2);border:1.5px solid var(--line);border-radius:12px;padding:10px 16px;margin-bottom:12px;font-size:16.5px}
+.endlist div{padding:3px 0}.endlist b{display:inline-block;width:28px;font-family:"JetBrains Mono";color:var(--yel)}
+/* gaps */
+.gap{display:flex;flex-wrap:wrap;align-items:center;gap:6px;background:var(--bg2);border:1.5px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:8px;font-size:17px}
+.gap .n{font:700 12px "JetBrains Mono";background:var(--yel);color:var(--ink);border-radius:4px;padding:1px 6px}
+.gap input{font:600 17px Archivo;width:150px;background:var(--chalk);color:var(--ink);border:2px solid transparent;border-radius:6px;padding:4px 8px}
+.gap input:focus{outline:none;border-color:var(--yel)}
+.gap.ok input{border-color:var(--ok);background:#dff6e8}.gap.bad input{border-color:var(--bad);background:#fde2e2}
+.gap .warn{display:none;font:700 12px "JetBrains Mono";color:var(--bad)}.gap.over .warn{display:inline}
+.gap .fix{display:none;width:100%;font-size:15.5px;color:var(--muted)}.gap.shown .fix{display:block}
+.gap .fix b{color:var(--ok)}
+.limit{display:inline-block;font:800 15px "JetBrains Mono";border:2px solid var(--org);color:var(--org);padding:4px 10px;border-radius:6px;margin-bottom:12px}
+/* boss */
+.clockrow{display:flex;align-items:center;gap:14px;margin-bottom:14px;flex-wrap:wrap}
+.clock{font:700 32px "JetBrains Mono";background:var(--chalk);color:var(--ink);padding:4px 16px;border-radius:8px;min-width:140px;text-align:center}
+.clock.over{background:var(--bad);color:#fff}
+.locked{filter:blur(8px);pointer-events:none;user-select:none}
+/* results */
+.res{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+pre.copy{white-space:pre-wrap;background:var(--paper);color:var(--ink);border-radius:10px;padding:14px;font:14px/1.5 "JetBrains Mono";margin:0 0 10px}
+.hw li{margin:6px 0}
+.reset{font-size:13px;padding:6px 12px}
+@media(max-width:960px){.split,.cover,.res{grid-template-columns:1fr}.tips{grid-template-columns:1fr 1fr}.quick{grid-template-columns:1fr}.passage{position:static;max-height:none}.pair{grid-template-columns:1fr}}
+@media(max-width:560px){body{font-size:17px}.tips{grid-template-columns:1fr}.brand{display:none}.nav button{padding:6px 10px}main{padding:18px 12px 80px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../../">◀ LESSONS</a>
+  <nav class="dots" id="dots"></nav>
+  <div class="nav"><button id="prev">◀</button><button id="next">▶</button></div>
+</header>
+<main id="main">
+
+<!-- 0 COVER -->
+<section class="stage" data-name="Start">
+  <div class="cover">
+    <div>
+      <p class="date" id="today"></p>
+      <h1>Weak<br>Spot <span>Gym</span></h1>
+      <img class="hero" src="img/gym.jpg" alt="A row of metal dumbbells in a gym">
+      <p class="credit">Photo: Jason Grant / <a href="https://unsplash.com/photos/m4Jqyv5VwqY" target="_blank" rel="noopener">Unsplash</a></p>
+      <p class="lead">Today you scored <b>38/45</b> and <b>35/43</b>. Good — but some muscles are weaker than others. This gym trains <b>only</b> them. Work through the stations in order. Your progress is saved on this device.</p>
+    </div>
+    <div>
+      <div class="box">
+        <h3>Your results today</h3>
+        <table class="scores">
+          <tr class="w"><td>Matching headings</td><td>2/4</td></tr>
+          <tr class="w"><td>Paraphrase quick-fire</td><td>5/8</td></tr>
+          <tr class="w"><td>Sentence endings</td><td>4/6</td></tr>
+          <tr class="w"><td>Matching features A</td><td>7/9</td></tr>
+          <tr class="w"><td>T/F/NG &amp; Y/N/NG</td><td>10/12</td></tr>
+          <tr class="w"><td>Word-limit trap</td><td>5/6</td></tr>
+          <tr><td>Claim strength · Features B · Final mission (Diagram)</td><td>full marks</td></tr>
+        </table>
+      </div>
+      <div class="box">
+        <h3>The route · about 80 min</h3>
+        <ol class="route">
+          <li><b>Headings ×3</b> — your weakest point, so three stations</li>
+          <li><b>Paraphrase</b> — the skill behind every question type</li>
+          <li><b>Sentence endings</b></li>
+          <li><b>T/F/NG + Y/N/NG</b></li>
+          <li><b>Matching features</b></li>
+          <li><b>Word limit</b></li>
+          <li><b>Boss passage</b> — 14 mixed questions, 20 minutes</li>
+          <li><b>Results</b> → copy and send to your teacher</li>
+        </ol>
+      </div>
+      <div class="note">You didn’t do the <b>Final mission</b> in Matching Lab. Do it after this gym: <a href="../2026-12-19-matching-lab/" target="_blank" rel="noopener">open Matching Lab</a>.</div>
+      <button class="btn" onclick="go(1)">Start training ▶</button>
+    </div>
+  </div>
+</section>
+
+<!-- 1 GIST -->
+<section class="stage" data-name="H1">
+  <span class="tag">Station 1 · Headings</span><span class="weight">LIGHT WEIGHT</span>
+  <h2>Gist or trap?</h2>
+  <p class="lead">You got <b>2/4</b> on headings. The usual reason: choosing a heading that matches a <b>detail</b> or a <b>word</b>, not the whole paragraph. Learn the three traps, then pick the real heading.</p>
+  <div class="tips">
+    <div class="tip"><b>1 · First + last</b><span>Read the first and last sentences. The main idea is usually there.</span></div>
+    <div class="tip"><b>2 · Watch for “But / Yet / However”</b><span>The idea after the turn is often the real topic.</span></div>
+    <div class="tip"><b>3 · Detail trap</b><span>A heading about one example is too small. Ask: does it cover <b>every</b> sentence?</span></div>
+    <div class="tip"><b>4 · Word-match trap</b><span>Same word as the paragraph ≠ same meaning. Real headings are usually paraphrased.</span></div>
+  </div>
+  <div id="gistQ"></div>
+  <div class="bar"><button class="btn ghost reset" onclick="resetSec('gist')">↺ Reset station</button><span class="score" id="sc-gist"></span></div>
+</section>
+
+<!-- 2 VAULT -->
+<section class="stage" data-name="H2">
+  <span class="tag">Station 2 · Headings</span><span class="weight">MEDIUM WEIGHT</span>
+  <h2>The Doomsday Vault</h2>
+  <p class="lead">Exam format: 6 paragraphs, 9 headings. Three headings are traps. Before choosing, <b>say the gist in 5 words</b> in your head.</p>
+  <div class="split">
+    <div class="passage" id="vaultP"></div>
+    <div><div class="legend" id="vaultL"></div><div id="vaultQ"></div>
+      <div class="bar"><button class="btn ghost reset" onclick="resetSec('vault')">↺ Reset station</button><span class="score" id="sc-vault"></span></div></div>
+  </div>
+</section>
+
+<!-- 3 QUEUE -->
+<section class="stage" data-name="H3">
+  <span class="tag o">Station 3 · Headings</span><span class="weight">HEAVY WEIGHT</span>
+  <h2>The Psychology of Waiting</h2>
+  <p class="lead">Harder: every paragraph has a trap heading that sounds almost right. Some are the <b>opposite</b> of the text, some are <b>too narrow</b>.</p>
+  <div class="split">
+    <div class="passage" id="queueP"></div>
+    <div><div class="legend" id="queueL"></div><div id="queueQ"></div>
+      <div class="bar"><button class="btn ghost reset" onclick="resetSec('queue')">↺ Reset station</button><span class="score" id="sc-queue"></span></div></div>
+  </div>
+</section>
+
+<!-- 4 PARAPHRASE -->
+<section class="stage" data-name="Para">
+  <span class="tag">Station 4 · Paraphrase</span><span class="weight">SPEED</span>
+  <h2>Paraphrase gym</h2>
+  <p class="lead">You got <b>5/8</b>. In IELTS the question almost never uses the text’s words. Part 1: find the phrase with <b>the same meaning</b>. Part 2: decide if two sentences say <b>exactly</b> the same thing — watch quantity, certainty, order and cause.</p>
+  <div class="sub">Part 1 · Same meaning (12)</div>
+  <div class="quick" id="paraQ"></div>
+  <div class="bar"><button class="btn ghost reset" onclick="resetSec('para')">↺ Reset part 1</button><span class="score" id="sc-para"></span></div>
+  <div class="sub">Part 2 · Same or different? (8)</div>
+  <div class="quick" id="sameQ"></div>
+  <div class="bar"><button class="btn ghost reset" onclick="resetSec('same')">↺ Reset part 2</button><span class="score" id="sc-same"></span></div>
+</section>
+
+<!-- 5 SENTENCE ENDINGS -->
+<section class="stage" data-name="SE">
+  <span class="tag">Station 5 · Sentence endings</span><span class="weight">MEDIUM WEIGHT</span>
+  <h2>The Penny Universities</h2>
+  <p class="lead">You got <b>4/6</b>. Two checks for every ending: <b>1)</b> does it fit the grammar? <b>2)</b> does the text say it? Some endings pass check 1 but fail check 2 — those are the traps.</p>
+  <div class="split">
+    <div class="passage" id="seP"></div>
+    <div><div class="endlist" id="seL"></div><div id="seQ"></div>
+      <div class="bar"><button class="btn ghost reset" onclick="resetSec('se')">↺ Reset station</button><span class="score" id="sc-se"></span></div></div>
+  </div>
+</section>
+
+<!-- 6 TFNG -->
+<section class="stage" data-name="T/F">
+  <span class="tag">Station 6 · T/F/NG &amp; Y/N/NG</span><span class="weight">MEDIUM WEIGHT</span>
+  <h2>The Case for Handwriting</h2>
+  <p class="lead">You got <b>10/12</b> — close. One rule: <b>FALSE / NO</b> = the text says the opposite. <b>NOT GIVEN</b> = the text doesn’t say. Facts → T/F/NG. The writer’s opinions → Y/N/NG.</p>
+  <div class="split">
+    <div class="passage" id="handP"></div>
+    <div>
+      <div class="sub">Part A · Facts · TRUE / FALSE / NOT GIVEN</div><div id="tfQ"></div>
+      <div class="bar"><button class="btn ghost reset" onclick="resetSec('tf')">↺ Reset A</button><span class="score" id="sc-tf"></span></div>
+      <div class="sub">Part B · The writer’s views · YES / NO / NOT GIVEN</div><div id="ynQ"></div>
+      <div class="bar"><button class="btn ghost reset" onclick="resetSec('yn')">↺ Reset B</button><span class="score" id="sc-yn"></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 MATCHING FEATURES -->
+<section class="stage" data-name="MF">
+  <span class="tag">Station 7 · Matching features</span><span class="weight">MEDIUM WEIGHT</span>
+  <h2>Why Do Cats Purr?</h2>
+  <p class="lead">You got <b>7/9</b> on set A. Names are highlighted. Read <b>around</b> each name, and remember: <b>letters can be used more than once</b>. (All researchers are fictional.)</p>
+  <div class="split">
+    <div class="passage" id="purrP"></div>
+    <div><div class="legend" id="purrL"></div><div id="purrQ"></div>
+      <div class="bar"><button class="btn ghost reset" onclick="resetSec('mf')">↺ Reset station</button><span class="score" id="sc-mf"></span></div></div>
+  </div>
+</section>
+
+<!-- 8 WORD LIMIT -->
+<section class="stage" data-name="WL">
+  <span class="tag">Station 8 · Word limit</span><span class="weight">PRECISION</span>
+  <h2>The Last Lighthouse Keepers</h2>
+  <p class="lead">You got <b>5/6</b>. One extra word = zero marks. Don’t repeat words that are already in the gap sentence (like “the”). A number counts as one item.</p>
+  <div class="split">
+    <div class="passage" id="lightP"></div>
+    <div><div class="limit" id="lightLim"></div><div id="lightQ"></div>
+      <div class="bar"><button class="btn" id="lightCheck">Check answers</button><button class="btn ghost reset" onclick="resetSec('wl')">↺ Reset station</button><span class="score" id="sc-wl"></span></div></div>
+  </div>
+</section>
+
+<!-- 9 BOSS -->
+<section class="stage" data-name="Boss">
+  <span class="tag o">Station 9 · Boss passage</span><span class="weight">MAX WEIGHT</span>
+  <h2>The Frozen Water Trade</h2>
+  <p class="lead">Exam conditions: 14 mixed questions, <b>20 minutes</b>, no answers until you submit. The text opens when you press Start.</p>
+  <div class="clockrow"><div class="clock" id="clock">20:00</div><button class="btn o" id="bossStart">Start ▶</button><span class="score" id="sc-boss"></span></div>
+  <div class="split" id="bossWrap">
+    <div class="passage" id="bossP"></div>
+    <div id="bossQ"></div>
+  </div>
+  <div class="bar"><button class="btn" id="bossSubmit">Submit</button><button class="btn ghost reset" onclick="resetSec('boss')">↺ Reset boss</button></div>
+</section>
+
+<!-- 10 RESULTS -->
+<section class="stage" data-name="Results">
+  <span class="tag">Results</span>
+  <h2>Your training log</h2>
+  <div class="res">
+    <div class="box"><h3>Scores</h3><table class="scores" id="resT"></table></div>
+    <div class="box"><h3>Send this to your teacher</h3><pre class="copy" id="resC"></pre><button class="btn" id="copyBtn">Copy results</button></div>
+  </div>
+  <div class="box hw"><h3>Homework</h3><ol>
+    <li>Do the <b>Final mission</b> in <a href="../2026-12-19-matching-lab/" style="color:var(--yel)">Matching Lab</a> and send the results.</li>
+    <li>Take any English article (BBC, Guardian, National Geographic). Choose <b>4 paragraphs</b>. For each one write the <b>real heading</b> (max 6 words) and <b>one trap heading</b> (a detail or a word-match). Send them — I’ll try to find the right ones.</li>
+    <li>Tomorrow, press <b>↺ Reset</b> on any station where you lost points and do it again without looking at the explanations.</li>
+  </ol></div>
+</section>
+</main>
+
+<script src="data.js"></script>
+<script>
+const KEY="wsg-2026-12-19";
+let S={a:{},c:{},boss:{start:null,done:false,secs:0}};
+try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.a)S=Object.assign(S,x)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+
+/* date in words */
+const ORD=["","first","second","third","fourth","fifth","sixth","seventh","eighth","ninth","tenth","eleventh","twelfth","thirteenth","fourteenth","fifteenth","sixteenth","seventeenth","eighteenth","nineteenth","twentieth","twenty-first","twenty-second","twenty-third","twenty-fourth","twenty-fifth","twenty-sixth","twenty-seventh","twenty-eighth","twenty-ninth","thirtieth","thirty-first"];
+function dateWords(d=new Date()){return d.toLocaleDateString("en-GB",{weekday:"long"})+", the "+ORD[d.getDate()]+" of "+d.toLocaleDateString("en-GB",{month:"long"})}
+$("#today").textContent=dateWords(new Date(2026,11,19)).toUpperCase()+" · LESSON 5";
+
+/* stages */
+const stages=[...document.querySelectorAll(".stage")];let cur=0;
+const secOfStage=[[],["gist"],["vault"],["queue"],["para","same"],["se"],["tf","yn"],["mf"],["wl"],["boss"],[]];
+function drawDots(){$("#dots").innerHTML=stages.map((s,i)=>{const done=secOfStage[i].length&&secOfStage[i].every(full);return `<button class="${i===cur?"on":""} ${done?"done":""}" onclick="go(${i})">${s.dataset.name}</button>`}).join("")}
+function go(i){cur=Math.max(0,Math.min(stages.length-1,i));stages.forEach((s,k)=>s.classList.toggle("on",k===cur));drawDots();window.scrollTo(0,0);if(cur===10)drawResults();try{localStorage.setItem(KEY+"-st",cur)}catch(e){}}
+$("#prev").onclick=()=>go(cur-1);$("#next").onclick=()=>go(cur+1);
+
+/* scoring registry */
+const REG={}; // sec -> [{id,a}]
+function score(sec){const it=REG[sec]||[];let n=0,t=0;it.forEach(q=>{if(S.a[q.id]!==undefined){t++;if(q.ok(S.a[q.id]))n++}});return{n,t,max:it.length}}
+function full(sec){if(sec==="boss")return S.boss.done;if(sec==="wl")return !!S.c.wl;const s=score(sec);return s.t===s.max}
+function attempted(sec){if(sec==="boss")return S.boss.done;if(sec==="wl")return !!S.c.wl;return score(sec).t>0}
+function upd(sec){const s=score(sec),el=$("#sc-"+sec);if(el)el.textContent=(sec==="wl"&&!S.c.wl)?"":`${s.n}/${s.max}`+(s.t<s.max&&sec!=="wl"?` · ${s.max-s.t} left`:"");drawDots()}
+
+/* instant-feedback MC */
+function mc(sec,box,items,cfg){
+  REG[sec]=items.map((it,k)=>({id:sec+"-"+k,ok:v=>v===it.a}));
+  box.innerHTML=items.map((it,k)=>{
+    const lbl=cfg.labels||it.opts;
+    return `<div class="q" id="${sec}-${k}"><div class="st"><i>${cfg.num?cfg.num(k):k+1}</i>${cfg.stem(it,k)}<span class="mark"></span></div>
+    <div class="opts ${cfg.col?"col":""}">${lbl.map((o,j)=>`<button data-j="${j}">${cfg.labels?esc(o):esc(o)}</button>`).join("")}</div>
+    <div class="why">${it.why}</div></div>`}).join("");
+  items.forEach((it,k)=>{
+    const q=$("#"+sec+"-"+k);
+    const paint=()=>{const v=S.a[sec+"-"+k];if(v===undefined){q.classList.remove("done");q.querySelectorAll("button").forEach(b=>b.className="");q.querySelector(".mark").textContent="";return}
+      q.classList.add("done");q.querySelectorAll("button").forEach(b=>{const j=+b.dataset.j;b.className=j===it.a?"right":(j===v?"wrong":"")});
+      const m=q.querySelector(".mark");m.className="mark "+(v===it.a?"ok":"no");m.textContent=v===it.a?"✓":"✗"+(cfg.labels?" → "+cfg.labels[it.a]:"")};
+    q.querySelectorAll("button").forEach(b=>b.onclick=()=>{if(S.a[sec+"-"+k]!==undefined)return;S.a[sec+"-"+k]=+b.dataset.j;save();paint();upd(sec)});
+    q._paint=paint;paint()});
+  upd(sec);
+}
+function resetSec(sec){
+  if(sec==="boss"){Object.keys(S.a).filter(k=>k.startsWith("boss-")).forEach(k=>delete S.a[k]);S.boss={start:null,done:false,secs:0};save();buildBoss();upd("boss");return}
+  Object.keys(S.a).filter(k=>k.startsWith(sec+"-")).forEach(k=>delete S.a[k]);delete S.c[sec];save();BUILD[sec]();}
+
+const passageHTML=(title,paras)=>`<h3>${title}</h3>`+paras.map(p=>`<p>${p.L?`<span class="pl">${p.L}</span>`:""}${p.t}</p>`).join("");
+const legendHTML=(t,list,lab)=>`<div class="t">${t}</div>`+list.map((h,i)=>`<div><b>${lab(i)}</b>${esc(h)}</div>`).join("");
+const LET=i=>String.fromCharCode(65+i);
+
+const BUILD={
+ gist(){mc("gist",$("#gistQ"),GIST,{col:true,stem:(it)=>`<div class="para">${it.p}</div>Choose the best heading:`})},
+ vault(){$("#vaultP").innerHTML=passageHTML(VAULT.title,VAULT.paras);$("#vaultL").innerHTML=legendHTML("LIST OF HEADINGS",VAULT.heads,i=>ROMAN[i]);
+   mc("vault",$("#vaultQ"),VAULT.paras,{labels:ROMAN.slice(0,VAULT.heads.length),num:k=>"Para "+VAULT.paras[k].L,stem:()=>""})},
+ queue(){$("#queueP").innerHTML=passageHTML(QUEUE.title,QUEUE.paras);$("#queueL").innerHTML=legendHTML("LIST OF HEADINGS",QUEUE.heads,i=>ROMAN[i]);
+   mc("queue",$("#queueQ"),QUEUE.paras,{labels:ROMAN.slice(0,QUEUE.heads.length),num:k=>"Para "+QUEUE.paras[k].L,stem:()=>""})},
+ para(){mc("para",$("#paraQ"),PARA,{col:true,stem:it=>`<em>${it.q}</em> =`})},
+ same(){mc("same",$("#sameQ"),SAME,{labels:["SAME","DIFFERENT"],stem:it=>`<div class="pair"><div><small>TEXT</small>${it.a1}</div><div><small>QUESTION</small>${it.b}</div></div>`})},
+ se(){$("#seP").innerHTML=passageHTML(SE.title,SE.text.map(t=>({t})));$("#seL").innerHTML=SE.ends.map((e,i)=>`<div><b>${LET(i)}</b>${esc(e)}</div>`).join("");
+   mc("se",$("#seQ"),SE.items,{labels:SE.ends.map((e,i)=>LET(i)),stem:it=>it.q+" …"})},
+ tf(){mc("tf",$("#tfQ"),HAND.tf,{labels:TFNG,stem:it=>it.q})},
+ yn(){mc("yn",$("#ynQ"),HAND.yn,{labels:YNNG,num:k=>k+7,stem:it=>it.q})},
+ mf(){$("#purrP").innerHTML=passageHTML(PURR.title,PURR.text.map(t=>({t})));$("#purrL").innerHTML=legendHTML("LIST OF RESEARCHERS",PURR.people,LET);
+   mc("mf",$("#purrQ"),PURR.items,{labels:PURR.people.map((p,i)=>LET(i)),stem:it=>it.q})},
+ wl(){buildGaps()}
+};
+
+/* word-limit gaps */
+const norm=s=>s.toLowerCase().replace(/[.,;:!?"“”]/g,"").replace(/\s+/g," ").trim();
+const wc=s=>norm(s)?norm(s).split(" ").length:0;
+function buildGaps(){
+  $("#lightP").innerHTML=`<h3>${LIGHT.title}</h3><p>${LIGHT.text}</p>`;
+  $("#lightLim").textContent=LIGHT.limit;
+  REG.wl=LIGHT.gaps.map((g,k)=>({id:"wl-"+k,ok:v=>wc(v)<=LIGHT.max&&g.acc.includes(norm(v))}));
+  $("#lightQ").innerHTML=LIGHT.gaps.map((g,k)=>`<div class="gap" id="wl-${k}"><span class="n">${k+1}</span>${g.pre} <input autocomplete="off" spellcheck="false" value="${esc(S.a["wl-"+k]||"")}"> ${g.post}<span class="warn">TOO MANY WORDS</span><div class="fix">Answer: <b>${g.acc[0]}</b> — ${g.why}</div></div>`).join("");
+  LIGHT.gaps.forEach((g,k)=>{const el=$("#wl-"+k),inp=el.querySelector("input");
+    inp.oninput=()=>{S.a["wl-"+k]=inp.value;if(!inp.value)delete S.a["wl-"+k];el.classList.toggle("over",wc(inp.value)>LIGHT.max);save()};
+    el.classList.toggle("over",wc(inp.value)>LIGHT.max)});
+  paintGaps();
+}
+function paintGaps(){const on=!!S.c.wl;LIGHT.gaps.forEach((g,k)=>{const el=$("#wl-"+k),inp=el.querySelector("input"),v=S.a["wl-"+k]||"";
+  el.classList.toggle("shown",on);inp.disabled=on;el.classList.remove("ok","bad");if(on)el.classList.add(REG.wl[k].ok(v)?"ok":"bad")});
+  const s=LIGHT.gaps.filter((g,k)=>REG.wl[k].ok(S.a["wl-"+k]||"")).length;
+  $("#sc-wl").textContent=on?`${s}/${LIGHT.gaps.length}`:"";$("#lightCheck").style.display=on?"none":"";drawDots()}
+$("#lightCheck").onclick=()=>{S.c.wl=true;save();paintGaps()};
+
+/* boss */
+let tick=null;
+function bossItems(){
+  const q=[];
+  BOSS.paras.forEach((p,k)=>q.push({kind:"mc",labels:ROMAN.slice(0,BOSS.heads.length),stem:"Paragraph "+p.L,a:BOSS.headAns[k],why:BOSS.headWhy[k]}));
+  BOSS.tf.forEach(t=>q.push({kind:"mc",labels:TFNG,stem:t.q,a:t.a,why:t.why}));
+  BOSS.se.forEach(t=>q.push({kind:"mc",labels:BOSS.ends.map((e,i)=>LET(i)),stem:t.q+" …",a:t.a,why:t.why}));
+  BOSS.gaps.forEach(g=>q.push({kind:"gap",stem:g.pre,acc:g.acc,why:g.why}));
+  return q;
+}
+const BQ=bossItems();
+REG.boss=BQ.map((q,k)=>({id:"boss-"+k,ok:v=>q.kind==="gap"?(wc(v||"")<=BOSS.max&&q.acc.includes(norm(v||""))):v===q.a}));
+function bossScore(){return BQ.filter((q,k)=>REG.boss[k].ok(S.a["boss-"+k])).length}
+function fmt(s){s=Math.max(0,Math.round(s));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+function buildBoss(){
+  $("#bossP").innerHTML=passageHTML(BOSS.title,BOSS.paras);
+  const head=(t)=>`<div class="sub">${t}</div>`;
+  let h=head("Questions 1–5 · Choose the correct heading for paragraphs A–E")+`<div class="legend">${legendHTML("LIST OF HEADINGS",BOSS.heads,i=>ROMAN[i])}</div>`;
+  BQ.forEach((q,k)=>{
+    if(k===5)h+=head("Questions 6–9 · TRUE / FALSE / NOT GIVEN");
+    if(k===9)h+=head("Questions 10–12 · Complete each sentence with the correct ending A–F")+`<div class="endlist">${BOSS.ends.map((e,i)=>`<div><b>${LET(i)}</b>${esc(e)}</div>`).join("")}</div>`;
+    if(k===12)h+=head("Questions 13–14 · "+BOSS.limit);
+    if(q.kind==="mc")h+=`<div class="q" id="boss-${k}"><div class="st"><i>${k+1}</i>${q.stem}<span class="mark"></span></div><div class="opts">${q.labels.map((l,j)=>`<button data-j="${j}">${l}</button>`).join("")}</div><div class="why">${q.why}</div></div>`;
+    else h+=`<div class="gap" id="boss-${k}"><span class="n">${k+1}</span>${q.stem} <input autocomplete="off" spellcheck="false" value="${esc(S.a["boss-"+k]||"")}"><span class="warn">TOO MANY WORDS</span><div class="fix">Answer: <b>${q.acc[0]}</b> — ${q.why}</div></div>`;
+  });
+  $("#bossQ").innerHTML=h;
+  BQ.forEach((q,k)=>{const el=$("#boss-"+k);
+    if(q.kind==="mc")el.querySelectorAll("button").forEach(b=>b.onclick=()=>{if(S.boss.done)return;S.a["boss-"+k]=+b.dataset.j;save();paintBoss()});
+    else{const inp=el.querySelector("input");inp.oninput=()=>{S.a["boss-"+k]=inp.value;el.classList.toggle("over",wc(inp.value)>BOSS.max);save()}}});
+  paintBoss();
+}
+function paintBoss(){
+  const started=!!S.boss.start,done=S.boss.done;
+  $("#bossWrap").classList.toggle("locked",!started&&!done);
+  $("#bossStart").style.display=started||done?"none":"";
+  $("#bossSubmit").style.display=started&&!done?"":"none";
+  BQ.forEach((q,k)=>{const el=$("#boss-"+k),v=S.a["boss-"+k];
+    if(q.kind==="mc"){el.classList.toggle("done",done);el.querySelectorAll("button").forEach(b=>{const j=+b.dataset.j;b.className=done?(j===q.a?"right":(j===v?"wrong":"")):(j===v?"sel":"")});
+      const m=el.querySelector(".mark");m.className="mark "+(done?(v===q.a?"ok":"no"):"");m.textContent=done?(v===q.a?"✓":"✗"):""}
+    else{const inp=el.querySelector("input");inp.disabled=done;el.classList.toggle("shown",done);el.classList.remove("ok","bad");if(done)el.classList.add(REG.boss[k].ok(v)?"ok":"bad")}});
+  if(done){$("#clock").textContent=fmt(S.boss.secs);$("#sc-boss").textContent=`${bossScore()}/14 · ${fmt(S.boss.secs)}`}else $("#sc-boss").textContent="";
+  clearInterval(tick);
+  if(started&&!done){const t=()=>{const el=(Date.now()-S.boss.start)/1000,left=BOSS.minutes*60-el;const c=$("#clock");c.textContent=(left<0?"+":"")+fmt(Math.abs(left));c.classList.toggle("over",left<0)};t();tick=setInterval(t,500)}
+  else if(!done){$("#clock").textContent=fmt(BOSS.minutes*60);$("#clock").classList.remove("over")}
+  drawDots();
+}
+$("#bossStart").onclick=()=>{S.boss.start=Date.now();save();paintBoss()};
+$("#bossSubmit").onclick=()=>{const miss=BQ.filter((q,k)=>S.a["boss-"+k]===undefined||S.a["boss-"+k]==="").length;
+  if(miss&&!confirm(miss+" question(s) unanswered. Submit anyway?"))return;
+  S.boss.done=true;S.boss.secs=(Date.now()-S.boss.start)/1000;save();paintBoss()};
+
+/* results */
+function secScore(sec){if(sec==="boss")return bossScore();if(sec==="wl")return LIGHT.gaps.filter((g,k)=>REG.wl[k].ok(S.a["wl-"+k]||"")).length;return score(sec).n}
+function drawResults(){
+  let tn=0,tm=0,rows="",lines=[];
+  SECTIONS.forEach(s=>{const at=attempted(s.id);let val="—";
+    if(at){const n=secScore(s.id);const m=s.max;tn+=n;tm+=m;val=`${n}/${m}`;
+      if(s.id!=="boss"&&s.id!=="wl"){const sc=score(s.id);if(sc.t<sc.max)val+=` (${sc.t} done)`}
+      if(s.id==="boss")val+=" · "+fmt(S.boss.secs)}
+    rows+=`<tr><td>${s.name}</td><td>${val}</td></tr>`;lines.push(`* ${s.name}: ${val}`)});
+  rows+=`<tr><td><b>TOTAL</b></td><td>${tn}/${tm}</td></tr>`;
+  $("#resT").innerHTML=rows;
+  $("#resC").textContent=`🏋️ Weak Spot Gym: results\n${dateWords()}\n\n${lines.join("\n")}\nTOTAL: ${tn}/${tm}`;
+}
+$("#copyBtn").onclick=async()=>{const t=$("#resC").textContent;let ok=false;
+  try{await navigator.clipboard.writeText(t);ok=true}catch(e){const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();try{ok=document.execCommand("copy")}catch(_){}ta.remove()}
+  $("#copyBtn").textContent=ok?"Copied ✓":"Select the text and copy";setTimeout(()=>$("#copyBtn").textContent="Copy results",2000)};
+
+Object.values(BUILD).forEach(f=>f());buildBoss();
+let st0=0;try{st0=+localStorage.getItem(KEY+"-st")||0}catch(e){}
+go(st0);
+</script>
+</body>
+</html>
